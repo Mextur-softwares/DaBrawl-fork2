@@ -260,7 +260,15 @@
     <h2>FRIENDS &amp; ROOM CODES</h2>
     <div id="onlineStatus" style="max-width:560px;font:16px Arial,sans-serif;color:#cbd5e1">Sign in with Google to create a room code, add friends, and save progress.</div>
     <div id="onlineSignedOut" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(92vw,520px)">
-      <button class="btn y" id="onlineGoogleSignIn" style="font-size:24px;padding:10px 26px">SIGN IN WITH GOOGLE</button>
+      <div style="width:100%;display:flex;flex-direction:column;gap:9px">
+        <input id="accountUsernameInput" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="USERNAME (3-20 letters, numbers, _) " style="padding:11px;border:3px solid #000;border-radius:10px;font:18px Arial,sans-serif">
+        <input id="accountPasswordInput" type="password" maxlength="128" autocomplete="current-password" placeholder="PASSWORD (at least 6 characters)" style="padding:11px;border:3px solid #000;border-radius:10px;font:18px Arial,sans-serif">
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn y" id="accountCreateBtn" style="font-size:21px;padding:10px 20px">CREATE ACCOUNT</button>
+          <button class="btn" id="accountLoginBtn" style="font-size:21px;padding:10px 20px">LOG IN</button>
+        </div>
+        <div style="font:13px Arial,sans-serif;color:#cbd5e1;text-align:center">No email address needed. Use your username and password.</div>
+      </div>
     </div>
     <div id="roomControls" style="display:none;flex-direction:column;align-items:center;gap:10px;width:min(92vw,520px)">
       <div id="onlineUser" style="font:16px Arial,sans-serif;color:#93c5fd;overflow-wrap:anywhere"></div>
@@ -437,11 +445,16 @@
           </section>
 
           <section class="settings-card">
-            <h3 class="settings-card-title">GOOGLE ACCOUNT</h3>
-            <p class="settings-subtext">Sign in with Google to sync trophies, touch layout, friends, and party rooms.</p>
-            <div id="settingsSignedOut" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><button type="button" class="btn y settings-btn-sm" id="settingsGoogleSignIn">SIGN IN WITH GOOGLE</button></div>
+            <h3 class="settings-card-title">DABRAWL ACCOUNT</h3>
+            <p class="settings-subtext">Use a username and password to sync trophies, touch layout, friends, and party rooms. No email needed.</p>
+            <div id="settingsSignedOut" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><button type="button" class="btn y settings-btn-sm" id="settingsOpenAccount">CREATE ACCOUNT / LOG IN</button></div>
             <div id="settingsSignedIn" style="display:none;flex-direction:column;gap:8px">
               <div id="settingsAccountName" class="settings-subtext" style="color:#93c5fd;overflow-wrap:anywhere"></div>
+              <div id="legacyPasswordSetup" style="display:none;flex-direction:column;gap:8px">
+                <div class="settings-subtext">Keep your existing account and progress: add a password so you can log in without Google next time.</div>
+                <input id="legacyAccountPassword" class="settings-input" type="password" maxlength="128" autocomplete="new-password" placeholder="New password (6+ characters)">
+                <button type="button" class="btn y settings-btn-sm" id="linkLegacyPasswordBtn">ADD USERNAME PASSWORD</button>
+              </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <input id="settingsUsername" class="settings-input" type="text" maxlength="20" placeholder="Handle (3-20 a-z, 0-9, _)" style="flex:1;min-width:160px">
                 <button type="button" class="btn settings-btn-sm" id="settingsSaveUsername">SAVE HANDLE</button>
@@ -4239,9 +4252,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
     import {
       getAuth,
-      GoogleAuthProvider,
       onAuthStateChanged,
-      signInWithPopup,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      EmailAuthProvider,
+      linkWithCredential,
       signOut,
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
     import {
@@ -4284,7 +4299,6 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     let app = null;
     let auth = null;
     let db = null;
-    let googleProvider = null;
     let firebaseUnavailableReason = '';
 
     try {
@@ -4295,7 +4309,6 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = firebaseConfig.firestoreDatabaseId ? getFirestore(app, firebaseConfig.firestoreDatabaseId) : getFirestore(app);
-        googleProvider = new GoogleAuthProvider();
       }
     } catch (err) {
       firebaseUnavailableReason = 'Online backend could not start: ' + (err?.message || String(err));
@@ -4663,18 +4676,68 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     };
 
     // --- Auth UI & Sign-in/Sign-out ---
-    async function signInWithGoogle() {
-      if (!auth || !googleProvider) {
-        const msg = firebaseUnavailableReason || 'Google sign-in is unavailable right now.';
+    const ACCOUNT_EMAIL_DOMAIN = 'accounts.dabrawl.invalid';
+    const accountEmailForUsername = username => username + '@' + ACCOUNT_EMAIL_DOMAIN;
+
+    async function authenticateUsernamePassword(createAccount) {
+      if (!auth) {
+        const msg = firebaseUnavailableReason || 'Account service is unavailable right now.';
         status(msg, true);
         if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
         return;
       }
+      const username = String(el('accountUsernameInput')?.value || '').trim().toLowerCase();
+      const password = String(el('accountPasswordInput')?.value || '');
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        status('Username must be 3–20 characters: lowercase letters, numbers, or underscores.', true);
+        return;
+      }
+      if (password.length < 6 || password.length > 128) {
+        status('Password must be at least 6 characters.', true);
+        return;
+      }
       try {
-        status('Opening Google sign-in…');
-        await signInWithPopup(auth, googleProvider);
+        status(createAccount ? 'Creating your account…' : 'Logging in…');
+        const email = accountEmailForUsername(username);
+        if (createAccount) await createUserWithEmailAndPassword(auth, email, password);
+        else await signInWithEmailAndPassword(auth, email, password);
+        if (el('accountPasswordInput')) el('accountPasswordInput').value = '';
+        status(createAccount ? 'Account created. Welcome to DaBrawl!' : 'Logged in successfully.');
       } catch (err) {
-        const msg = err?.message || 'Google sign-in failed.';
+        const code = err?.code || '';
+        let msg = err?.message || 'Could not complete account sign-in.';
+        if (code === 'auth/email-already-in-use') msg = 'That username is already taken. Try logging in instead.';
+        else if (['auth/invalid-credential', 'auth/user-not-found', 'auth/wrong-password'].includes(code)) msg = 'Incorrect username or password.';
+        else if (code === 'auth/weak-password') msg = 'Choose a stronger password with at least 6 characters.';
+        else if (code === 'auth/operation-not-allowed') msg = 'Username/password login is not enabled yet. The Firebase Email/Password sign-in provider must be enabled.';
+        status(msg, true);
+        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
+      }
+    }
+
+    async function setPasswordForCurrentAccount() {
+      if (!currentUser) return;
+      const username = currentUserProfile?.username || currentAccountDoc?.username || '';
+      const password = String(el('legacyAccountPassword')?.value || '');
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        status('Save a valid username before setting your password.', true);
+        return;
+      }
+      if (password.length < 6 || password.length > 128) {
+        status('Password must be at least 6 characters.', true);
+        return;
+      }
+      try {
+        const credential = EmailAuthProvider.credential(accountEmailForUsername(username), password);
+        await linkWithCredential(currentUser, credential);
+        el('legacyAccountPassword').value = '';
+        if (el('legacyPasswordSetup')) el('legacyPasswordSetup').style.display = 'none';
+        status('Password added. You can now log in with your username and password.');
+        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = 'Password added. Your existing progress is preserved.';
+      } catch (err) {
+        const msg = err?.code === 'auth/email-already-in-use'
+          ? 'That username is already linked to another account. Contact support before changing accounts.'
+          : (err?.message || 'Could not add a password.');
         status(msg, true);
         if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
       }
@@ -4712,9 +4775,13 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if (el('settingsSignedIn')) el('settingsSignedIn').style.display = user ? 'flex' : 'none';
       if (el('settingsAccountName')) el('settingsAccountName').textContent = user ? `Signed in as ${displayName}${handle ? ' (@' + handle + ')' : ''}` : '';
       if (el('settingsUsername') && handle) el('settingsUsername').value = handle;
+      if (el('legacyPasswordSetup')) {
+        const providers = user?.providerData?.map(p => p.providerId) || [];
+        el('legacyPasswordSetup').style.display = user && providers.includes('google.com') && !providers.includes('password') ? 'flex' : 'none';
+      }
       if (!db && firebaseUnavailableReason) status(firebaseUnavailableReason, true);
       else if (user && !currentRoom) status('Signed in. Create a room or enter a friend’s room code.');
-      else if (!user) status('Sign in with Google to create a room code, add friends, and save progress.');
+      else if (!user) status('Log in or create an account with a username and password. No email needed.');
       syncRoomActions();
       if (user && db) void loadLobbyFriends(user);
     }
@@ -6162,8 +6229,10 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     };
 
     // --- Event Bindings ---
-    el('onlineGoogleSignIn').addEventListener('click', () => void signInWithGoogle());
-    el('settingsGoogleSignIn').addEventListener('click', () => void signInWithGoogle());
+    el('accountCreateBtn').addEventListener('click', () => void authenticateUsernamePassword(true));
+    el('accountLoginBtn').addEventListener('click', () => void authenticateUsernamePassword(false));
+    el('settingsOpenAccount').addEventListener('click', () => show('onlineLobby'));
+    el('linkLegacyPasswordBtn').addEventListener('click', () => void setPasswordForCurrentAccount());
     el('settingsSignOut').addEventListener('click', () => void signOutUser());
     el('saveUsernameBtn').addEventListener('click', () => void updateUsernameHandle(el('onlineUsernameInput').value));
     el('settingsSaveUsername').addEventListener('click', () => void updateUsernameHandle(el('settingsUsername').value));
