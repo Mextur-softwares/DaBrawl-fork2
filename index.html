@@ -258,7 +258,7 @@
 
   <div class="scr" id="onlineLobby" style="z-index:500;background:radial-gradient(circle at 50% 20%,#26365d,#080d1d 82%);">
     <h2>FRIENDS &amp; ROOM CODES</h2>
-    <div id="onlineStatus" style="max-width:560px;font:16px Arial,sans-serif;color:#cbd5e1">Sign in with Google to create a room code, add friends, and save progress.</div>
+    <div id="onlineStatus" style="max-width:560px;font:16px Arial,sans-serif;color:#cbd5e1">Log in or create an account with a username and password. No email needed.</div>
     <div id="onlineSignedOut" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(92vw,520px)">
       <div style="width:100%;display:flex;flex-direction:column;gap:9px">
         <input id="accountUsernameInput" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="USERNAME (3-20 letters, numbers, _) " style="padding:11px;border:3px solid #000;border-radius:10px;font:18px Arial,sans-serif">
@@ -451,7 +451,7 @@
             <div id="settingsSignedIn" style="display:none;flex-direction:column;gap:8px">
               <div id="settingsAccountName" class="settings-subtext" style="color:#93c5fd;overflow-wrap:anywhere"></div>
               <div id="legacyPasswordSetup" style="display:none;flex-direction:column;gap:8px">
-                <div class="settings-subtext">Keep your existing account and progress: add a password so you can log in without Google next time.</div>
+                <div class="settings-subtext">Keep your existing account and progress: add a password so you can log in with a username and password next time.</div>
                 <input id="legacyAccountPassword" class="settings-input" type="password" maxlength="128" autocomplete="new-password" placeholder="New password (6+ characters)">
                 <button type="button" class="btn y settings-btn-sm" id="linkLegacyPasswordBtn">ADD USERNAME PASSWORD</button>
               </div>
@@ -5041,7 +5041,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         return;
       }
       if (!authReady || !currentUser) {
-        el('friendRequests').textContent = 'Sign in with Google first.';
+        el('friendRequests').textContent = 'Log in or create an account first.';
         el('friendList').textContent = 'You need an account to add friends.';
         friendsMsg('Sign in to use friends.', true);
         return;
@@ -5696,7 +5696,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function createRoom() {
-      if (!currentUser) { status('Sign in with Google first.', true); return; }
+      if (!currentUser) { status('Log in or create an account first.', true); return; }
       if (currentRoom) { status('You are already in a room.', true); return; }
       const btn = el('createRoomBtn');
       if (btn) btn.disabled = true;
@@ -5746,7 +5746,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function joinRoom() {
-      if (!currentUser) { status('Sign in with Google first.', true); return; }
+      if (!currentUser) { status('Log in or create an account first.', true); return; }
       const code = el('roomCodeInput').value.trim().toUpperCase();
       if (!/^[A-Z2-9]{6}$/.test(code)) { status('Enter a valid 6-character room code.', true); return; }
       status('Joining room…');
