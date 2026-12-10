@@ -3313,6 +3313,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       else if(b.id === 'bk1') { show('menu'); e.preventDefault(); }
       else if(b.id === 'bk3') { show('brs'); e.preventDefault(); }
       else if(b.id === 'onlineBack') { show('menu'); e.preventDefault(); }
+      else if(b.id === 'friendsBack') { show('menu'); e.preventDefault(); }
     }, true);
     window.onload = () => { initLogos(); updateMenuUI(); try { startMenuMusic(); } catch(err) { console.warn('Menu audio unavailable:', err); } requestAnimationFrame(loop); };
   
@@ -3604,14 +3605,37 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if (n) { n.textContent = msg; n.style.color = bad ? '#fca5a5' : '#cbd5e1'; }
     };
 
-    const firebaseConfig = await fetch('/firebase-applet-config.json').then(r => {
-      if (!r.ok) throw new Error('Could not load /firebase-applet-config.json');
-      return r.json();
-    });
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-    const googleProvider = new GoogleAuthProvider();
+    async function loadFirebaseConfig() {
+      for (const candidate of ['./firebase-applet-config.json', '/firebase-applet-config.json']) {
+        try {
+          const r = await fetch(candidate, { cache: 'no-store' });
+          if (r.ok) return await r.json();
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    let firebaseConfig = null;
+    let app = null;
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+    let firebaseUnavailableReason = '';
+
+    try {
+      firebaseConfig = await loadFirebaseConfig();
+      if (!firebaseConfig) {
+        firebaseUnavailableReason = 'Online backend unavailable: deploy firebase-applet-config.json alongside index.html.';
+      } else {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = firebaseConfig.firestoreDatabaseId ? getFirestore(app, firebaseConfig.firestoreDatabaseId) : getFirestore(app);
+        googleProvider = new GoogleAuthProvider();
+      }
+    } catch (err) {
+      firebaseUnavailableReason = 'Online backend could not start: ' + (err?.message || String(err));
+      console.error(firebaseUnavailableReason);
+    }
 
     const OperationType = {
       CREATE: 'create',
@@ -3626,12 +3650,12 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const errInfo = {
         error: error instanceof Error ? error.message : String(error),
         authInfo: {
-          userId: auth.currentUser?.uid ?? null,
-          email: auth.currentUser?.email ?? null,
-          emailVerified: auth.currentUser?.emailVerified ?? null,
-          isAnonymous: auth.currentUser?.isAnonymous ?? null,
-          tenantId: auth.currentUser?.tenantId ?? null,
-          providerInfo: auth.currentUser?.providerData?.map(provider => ({
+          userId: auth?.currentUser?.uid ?? null,
+          email: auth?.currentUser?.email ?? null,
+          emailVerified: auth?.currentUser?.emailVerified ?? null,
+          isAnonymous: auth?.currentUser?.isAnonymous ?? null,
+          tenantId: auth?.currentUser?.tenantId ?? null,
+          providerInfo: auth?.currentUser?.providerData?.map(provider => ({
             providerId: provider.providerId,
             email: provider.email,
           })) || [],
@@ -3644,6 +3668,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function testConnection() {
+      if (!db) return;
       try {
         await getDocFromServer(doc(db, 'test', 'connection'));
       } catch (error) {
@@ -3652,7 +3677,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         }
       }
     }
-    void testConnection();
+    if (db) void testConnection();
 
     const VALID_BRAWLERS = ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker'];
     const VALID_MODES = ['knockout', 'showdown', 'duo', 'duel'];
@@ -3974,6 +3999,12 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
 
     // --- Auth UI & Sign-in/Sign-out ---
     async function signInWithGoogle() {
+      if (!auth || !googleProvider) {
+        const msg = firebaseUnavailableReason || 'Google sign-in is unavailable right now.';
+        status(msg, true);
+        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
+        return;
+      }
       try {
         status('Opening Google sign-in…');
         await signInWithPopup(auth, googleProvider);
@@ -3985,8 +4016,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function signOutUser() {
+      if (!auth) return;
       try {
-        if (currentUser) {
+        if (currentUser && db) {
           try {
             await updateDoc(doc(db, 'playerProfiles', currentUser.uid), {
               online: false,
@@ -4015,10 +4047,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if (el('settingsSignedIn')) el('settingsSignedIn').style.display = user ? 'flex' : 'none';
       if (el('settingsAccountName')) el('settingsAccountName').textContent = user ? `Signed in as ${displayName}${handle ? ' (@' + handle + ')' : ''}` : '';
       if (el('settingsUsername') && handle) el('settingsUsername').value = handle;
-      if (user && !currentRoom) status('Signed in. Create a room or enter a friend’s room code.');
-      if (!user) status('Sign in with Google to create a room code, add friends, and save progress.');
+      if (!db && firebaseUnavailableReason) status(firebaseUnavailableReason, true);
+      else if (user && !currentRoom) status('Signed in. Create a room or enter a friend’s room code.');
+      else if (!user) status('Sign in with Google to create a room code, add friends, and save progress.');
       syncRoomActions();
-      if (user) void loadLobbyFriends(user);
+      if (user && db) void loadLobbyFriends(user);
     }
 
     function syncRoomActions() {
@@ -4269,6 +4302,12 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
 
     async function loadFriendsScreen() {
       show('friendsScreen');
+      if (!db || !auth) {
+        el('friendRequests').textContent = 'Online friends service unavailable.';
+        el('friendList').textContent = 'Make sure firebase-applet-config.json is deployed with index.html.';
+        friendsMsg(firebaseUnavailableReason || 'Online backend not configured.', true);
+        return;
+      }
       if (!authReady || !currentUser) {
         el('friendRequests').textContent = 'Sign in with Google first.';
         el('friendList').textContent = 'You need an account to add friends.';
@@ -4430,7 +4469,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
 
     function subscribeRoomChat(roomCode) {
       stopRoomChatListener();
-      if (!roomCode || chatScope !== 'party') return;
+      if (!db || !roomCode || chatScope !== 'party') return;
       const q = query(collection(db, 'rooms', roomCode, 'messages'), orderBy('createdAt', 'asc'), limit(40));
       unsubRoomChat = onSnapshot(q, (snap) => {
         if (chatScope !== 'party') return;
@@ -4446,6 +4485,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function loadChatFriends() {
+      if (!db) { el('dabrawlChatStatus').textContent = firebaseUnavailableReason || 'Chat backend unavailable.'; return; }
       if (!currentUser) { el('dabrawlChatStatus').textContent = 'Sign in to chat with friends.'; return; }
       const select = el('dabrawlChatFriend');
       if (!select) return;
@@ -4702,9 +4742,15 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         const opening = panel.style.display !== 'flex';
         syncChatExpanded(opening);
         if (opening) {
-          if (chatScope === 'friend') void loadChatFriends();
-          else if (currentRoom) subscribeRoomChat(currentRoom.roomCode);
-          else {
+          if (!db) {
+            el('dabrawlChatLog').replaceChildren();
+            chatAppend(firebaseUnavailableReason || 'Online chat is unavailable on this host.', '#fca5a5');
+            el('dabrawlChatStatus').textContent = firebaseUnavailableReason || 'Online backend not configured.';
+          } else if (chatScope === 'friend') {
+            void loadChatFriends();
+          } else if (currentRoom) {
+            subscribeRoomChat(currentRoom.roomCode);
+          } else {
             el('dabrawlChatLog').replaceChildren();
             chatAppend('Join or create a party room to chat with your squad.', '#94a3b8');
           }
@@ -4729,6 +4775,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         el('dabrawlChatTabFriend').setAttribute('aria-selected', String(isFriend));
         el('dabrawlChatFriend').style.display = isFriend ? 'block' : 'none';
         el('dabrawlChatLog').replaceChildren();
+        if (!db) {
+          chatAppend(firebaseUnavailableReason || 'Online chat is unavailable on this host.', '#fca5a5');
+          el('dabrawlChatStatus').textContent = firebaseUnavailableReason || 'Online backend not configured.';
+          return;
+        }
         if (isFriend) {
           stopRoomChatListener();
           await loadChatFriends();
@@ -4758,6 +4809,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         e.preventDefault();
         const input = el('dabrawlChatInput'), text = input.value.trim();
         if (!text || chatBusy) return;
+        if (!db) { el('dabrawlChatStatus').textContent = firebaseUnavailableReason || 'Chat backend unavailable.'; return; }
         if (!currentUser) { el('dabrawlChatStatus').textContent = 'Sign in to send messages.'; return; }
         chatBusy = true;
         try {
@@ -5452,29 +5504,35 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     el('leaveRoomLobbyBtn').addEventListener('click', () => void leaveParty());
 
     // --- Auth Readiness Gate ---
-    onAuthStateChanged(auth, async (user) => {
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        authReady = true;
+        currentUser = user || null;
+        if (user) {
+          await ensureAccountAndProfile(user);
+          loadTrophiesForAccount('user_' + user.uid, 'user_' + (currentUserProfile?.username || ''));
+          initAccountControlPositions();
+          startSocialListeners(user);
+        } else {
+          currentAccountDoc = null;
+          currentUserProfile = null;
+          stopSocialListeners();
+          stopFriendChatListener();
+          if (currentRoom) resetLocalRoomState('');
+          loadTrophiesForAccount('guest');
+          activeFriendRequest = null;
+          if (el('friendRequestPopup')) el('friendRequestPopup').style.display = 'none';
+        }
+        await updateAuthUI();
+      });
+    } else {
       authReady = true;
-      currentUser = user || null;
-      if (user) {
-        await ensureAccountAndProfile(user);
-        loadTrophiesForAccount('user_' + user.uid, 'user_' + (currentUserProfile?.username || ''));
-        initAccountControlPositions();
-        startSocialListeners(user);
-      } else {
-        currentAccountDoc = null;
-        currentUserProfile = null;
-        stopSocialListeners();
-        stopFriendChatListener();
-        if (currentRoom) resetLocalRoomState('');
-        loadTrophiesForAccount('guest');
-        activeFriendRequest = null;
-        if (el('friendRequestPopup')) el('friendRequestPopup').style.display = 'none';
-      }
-      await updateAuthUI();
-    });
+      loadTrophiesForAccount('guest');
+      void updateAuthUI();
+    }
 
     window.addEventListener('beforeunload', () => {
-      if (currentUser) {
+      if (currentUser && db) {
         try {
           void updateDoc(doc(db, 'playerProfiles', currentUser.uid), {
             online: false,
@@ -5485,7 +5543,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       }
     });
 
-    window.__daBrawlAuthReady = true;
+    window.__daBrawlAuthReady = !!auth;
   </script>
 
   <script>
