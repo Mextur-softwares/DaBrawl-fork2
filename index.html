@@ -5893,20 +5893,42 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       show('mm');
       $('mmTxt').textContent = 'CONNECTING TO PLAYERS…';
       $('mmHint').textContent = 'Connecting to DaBrawl online matchmaking…';
+      // If the relay never connects, don't leave PLAY stuck on this screen.
+      let offlineFallbackStarted = false;
+      let relayFallbackTimer = setTimeout(() => startOfflineFallback(), 6000);
+      function startOfflineFallback(message = 'Online matchmaking is unavailable. Starting a match with bots…') {
+        if (offlineFallbackStarted || queueDone || activeMatchId) return;
+        offlineFallbackStarted = true;
+        queueDone = true;
+        clearTimeout(relayFallbackTimer);
+        clearInterval(queueTimer);
+        queueTimer = null;
+        if (queueRelay) {
+          const relay = queueRelay;
+          queueRelay = null;
+          relay.close();
+        }
+        $('mmTxt').textContent = 'STARTING OFFLINE MATCH…';
+        $('mmHint').textContent = message;
+        setTimeout(() => {
+          if ($('mm')?.classList.contains('on') && !activeMatchId) startLoadingScreen(false);
+        }, 350);
+      }
       localDisplayName = normalizeDisplayName(currentUserProfile?.username || currentUser?.displayName, 'Brawler-' + clientId.slice(0, 4));
       queueRelay = openRelayChannel('quickplay:' + queueMode, clientId);
       queueRelay.on('broadcast', 'match-start', ({ payload }) => {
         if (activeMatchId || !payload || !Array.isArray(payload.roster) || !payload.roster.some(p => p.id === clientId)) return;
         queueDone = true;
+        clearTimeout(relayFallbackTimer);
         clearInterval(queueTimer);
         queueTimer = null;
         void startOnlineMatch(payload.roster, payload.matchId, payload.mode, clientId, payload.hostId || payload.roster.find(p => !p.bot)?.id);
       });
       queueRelay.on('error', () => {
-        $('mmTxt').textContent = 'CONNECTION ERROR';
-        $('mmHint').textContent = 'Could not reach the DaBrawl match relay. Try again.';
+        startOfflineFallback('Could not reach the online match server. Starting a match with bots instead…');
       });
       queueRelay.on('subscribed', () => {
+        clearTimeout(relayFallbackTimer);
         queueRelay.track({ clientId, name: localDisplayName, brawler: localStorage.getItem('dabrawl_b') || 'kuku', joinedAt: queueStartedAt });
         $('mmHint').textContent = 'Waiting up to 10 seconds for real players. Bots fill every remaining slot.';
         const target = queueTarget();
