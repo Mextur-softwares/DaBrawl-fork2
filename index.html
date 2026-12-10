@@ -1522,8 +1522,9 @@
     function degesAimTarget(p,maxRange){
       const sx=p.x+Math.cos(p.a)*24,sy=p.y+Math.sin(p.a)*24;
       let tx=sx+Math.cos(p.a)*maxRange,ty=sy+Math.sin(p.a)*maxRange;
-      if(p===me&&touch&&ts.a.active){const dx=ts.a.x-ts.a.ox,dy=ts.a.y-ts.a.oy,stickDistance=Math.hypot(dx,dy),strength=Math.max(0,Math.min(1,stickDistance/60));if(stickDistance>1){tx=sx+dx/stickDistance*maxRange*strength;ty=sy+dy/stickDistance*maxRange*strength;}}
-      else if(p===me&&!touch&&p.autoAimTimer<=0&&scr==='game'&&Number.isFinite(mx)&&Number.isFinite(my)){tx=mx/Math.max(.01,z)+cam.x;ty=my/Math.max(.01,z)+cam.y;}
+      const isControlledByMe = (p===me || (p.hackedById && p.hackedById === (me.netId || me.id)) || (hackerHackTimer > 0 && hackerHackTarget === p));
+      if(isControlledByMe && touch && ts.a.active){const dx=ts.a.x-ts.a.ox,dy=ts.a.y-ts.a.oy,stickDistance=Math.hypot(dx,dy),strength=Math.max(0,Math.min(1,stickDistance/60));if(stickDistance>1){tx=sx+dx/stickDistance*maxRange*strength;ty=sy+dy/stickDistance*maxRange*strength;}}
+      else if(isControlledByMe && !touch && p.autoAimTimer<=0 && scr==='game' && Number.isFinite(mx) && Number.isFinite(my)){tx=mx/Math.max(.01,z)+cam.x;ty=my/Math.max(.01,z)+cam.y;}
       else if(p.remoteBeerTarget&&Number.isFinite(p.remoteBeerTarget.x)&&Number.isFinite(p.remoteBeerTarget.y)){tx=p.remoteBeerTarget.x;ty=p.remoteBeerTarget.y;}
       const dx=tx-sx,dy=ty-sy,dist=Math.hypot(dx,dy),ux=dx/(dist||1),uy=dy/(dist||1),range=Math.max(0,Math.min(maxRange,dist));
       // Allow close/self-targeted pools instead of forcing every bottle to travel at least 70px.
@@ -1688,8 +1689,9 @@
       if(G.ph!='play'||!p.alive||(!ramuFlame&&p.am<1)||(!ramuFlame&&p.cd>0)||p.lp||p.k.sy||p.tf>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
       if(ramuFlame){if((p.fireEnergy||0)>0&&(p.fireLock||0)<=0){p.nh=0;p.hc=0;}if(p!==me&&p.aiFireHeld&&(p.fireLock||0)<=0&&(p.fireEnergy||0)>0)p.ramuFireActive=true;return;}
       p.nh=0;p.hc=0;
-      if(p.b==='deges'){const target=degesAimTarget(p,300);p.a=target.angle;if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',target.angle,{targetX:target.x,targetY:target.y,beerRange:target.range});}
-      else if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',p.a);
+      const isMyControlled = (p===me || (me.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget===p));
+      if(p.b==='deges'){const target=degesAimTarget(p,300);p.a=target.angle;if(networkMode&&isMyControlled&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',target.angle,{targetX:target.x,targetY:target.y,beerRange:target.range,controlledPlayerId:p.netId||p.id});}
+      else if(networkMode&&isMyControlled&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',p.a,{controlledPlayerId:p.netId||p.id});
       fire(p,0);p.cd=p.b==='deges' ? .75 : p.b==='ramu' ? .75 : .38;
     }
     function sup(p, allowHijacked = false){
@@ -2205,7 +2207,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             const ti=Math.floor(b.x/T), tj=Math.floor(b.y/T);
             if(b.r<=0){ dead=true; if(b.remoteVisual){degesImpactVisual(b.x,b.y,b);if(b.beer){const now=Date.now();Z.push({x:b.x,y:b.y,radius:b.splashRadius||(b.superBeer?110:72),owner:b.o,team:b.o?.t??b.t,damage:0,heal:0,superBeer:!!b.superBeer,expires:now+1800,nextTick:now+500,tickMs:1000,lastHit:new Map(),remoteVisual:true});}}else if(b.beer)degesSplash(b.x,b.y,b); else puff(b.x,b.y,1,'#ffe9a0',.3); }
             else if(b.bn>0 && tile(b.x,b.y)=='#'){ b.x-=b.vx*k; b.y-=b.vy*k; if(tile(b.x+b.vx*k,b.y)=='#') b.vx=-b.vx; else b.vy=-b.vy; b.bn--; }
-            else if(!b.beer&&tile(b.x,b.y)=='#'){
+            else if(!b.beer&&!b.malware&&tile(b.x,b.y)=='#'){
               dead=true;
               if(b.iceBall){if((!networkMode||isNetworkHost)&&registerLocalIceWallHit(ti,tj))puff(b.x,b.y,4,'#9cf4ff',.6);else puff(b.x,b.y,2,'#cfffff',.35);}
               else if(b.s&&breakLocalWall(ti,tj)){if(networkMode&&b.o===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('wall-break',0,{i:ti,j:tj});puff(ti*T+T/2,tj*T+T/2,8,'#8a5a2b',1.2);beep(80,.2,.2,'sawtooth',-40);}
