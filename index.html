@@ -625,7 +625,7 @@
       window.__daBrawlOnScreenChange?.(s);
     }
     let tr = 0; try { tr = +localStorage.getItem('dabrawl_tr') || 0; } catch(e){}
-    let bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0};
+    let bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0};
     try { const savedBT = localStorage.getItem('dabrawl_bt'); if(savedBT) bTrophies = Object.assign(bTrophies, JSON.parse(savedBT)); } catch(e){}
     let trophyAccountKey = 'guest';
     function loadTrophiesForAccount(key,legacyKey=''){
@@ -638,16 +638,16 @@
         if(saved){
           const profile=JSON.parse(saved);
           tr=Math.max(0,Number(profile.tr)||0);
-          bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0},profile.bt||{});
+          bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0},profile.bt||{});
           loaded=true;
         }
       }catch(_){}
       if(!loaded&&trophyAccountKey==='guest'){
-        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0},legacy?JSON.parse(legacy):{});}catch(_){}
+        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0},legacy?JSON.parse(legacy):{});}catch(_){}
       }else if(!loaded&&trophyAccountKey!=='guest'){
         // One-time recovery for progress saved by the older, non-account-scoped build.
         // Save it under this signed-in account immediately so other accounts cannot inherit it later.
-        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0},legacy?JSON.parse(legacy):{});}catch(_){tr=0;bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0};}
+        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0},legacy?JSON.parse(legacy):{});}catch(_){tr=0;bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0};}
       }
       $('tro').textContent=tr;
       saveTrophies();
@@ -1067,7 +1067,7 @@
       saiyan: {nm:'SAIYAN', rarity:'LEGENDARY', rarityCol:'#fff024', sy:1, mode:0, hp:6500, spd:150, pel:1, dmg:400, spr:0, rng:65, bs:600, rel:1.2, sd:200, sr:0, w:65, z:5, kd:700, kmax:2200, cm:0.18, cls:'TRANSFORMER', atkNm:'400 / KAME', supNm:'TRANSFORM', info:'Transforms through Dragon Ball forms!'},
       deges: {nm:'DEGEŠ', rarity:'EPIC', rarityCol:'#b16cff', hp:7600, spd:138, pel:1, dmg:1062, spr:0, rng:300, bs:430, rel:2.4, sd:1375.5, sr:110, w:95, z:5, cm:0.55, cls:'SUPPORT', atkNm:'1062 DMG', supNm:'BEER BARRAGE', gadgetNm:'2s SMOKE · FULL HEAL', info:'Hooded masked gangster in a black puffer and grey joggers. His gadget is a stationary two-second smoke channel that fully heals him; he remains vulnerable.'},
       ramu: {nm:'RAMU', rarity:'MYTHIC', rarityCol:'#ef4444', hp:8000, spd:142, pel:1, dmg:1000, spr:0, rng:250, bs:480, rel:1.25, mode:1, sd:2000, sr:110, w:120, z:12, cm:0.55, freezeHits:8, fireDamage:1000, fireTickMs:350, fireInitialReach:.4, fireRange:285, fireEnergyDrain:.18, fireSuperCharge:6.6, freezeDuration:2, gadgetDiveCooldown:20, cls:'TRANSFORMER', atkNm:'ICE BURST / FIRE LANCE', supNm:'TRANSFORM MODE', gadgetNm:'ICE CUBE / FLAME DIVE', info:'Transform into fire or ice.'},
-      hacker: {nm:'HACKER', rarity:'LEGENDARY', rarityCol:'#39ffb6', hp:6800, spd:125, pel:1, dmg:620, spr:0, rng:280, bs:520, rel:1.0, sd:0, sr:0, w:74, z:5, cm:0.45, cls:'CONTROL / DAMAGE', atkNm:'MALWARE INSTALL', supNm:'SYSTEM TAKEOVER', gadgetNm:'REMOTE LINK · 2S', info:'Move and park the drone, then select a target to install increasingly powerful malware. A rare System Crash freezes enemies for 2 seconds.'}
+      hacker: {nm:'HACKER', rarity:'LEGENDARY', rarityCol:'#39ffb6', hp:6800, spd:132, dmg:680, rng:310, bs:650, rel:1.15, sr:520, w:190, z:6, cm:0.55, cls:'CONTROL / CYBER', atkNm:'MALWARE PULSE', supNm:'SYSTEM TAKEOVER · 4S', gadgetNm:'DRONE PILOT / RECALL', info:'Hacks the battlefield with remote cyber drones and hijacks enemies for 4 seconds of total control.'}
     };
     const FM = [
       {},
@@ -1108,7 +1108,7 @@
         if(!valid){ xPos = 2.5 * T; yPos = 2.5 * T; }
       } else { xPos = (t?26.5:1.5)*T; yPos = ([5,7,10][i%3]+.5)*T; }
       const maxH = BR[b].hp;
-      return {b, k:BR[b], hackerDroneX:xPos+44, hackerDroneY:yPos-24, hackerDroneControl:false, hackerUpgrades:0, hackerMalwareTimer:0, hackerAmmoReloadTimer:0, lp:null, h:0, ramuWaterHop:0, form:0, ramuMode:'ice', ramuTransform:b==='ramu'?1.05:0, ramuTransformTarget:b==='ramu'?'ice':'none', fireEnergy:1, fireLock:0, ramuDiveTimer:0, ramuDiveLift:0, ramuFireActive:false, ramuFireTick:0, ramuFireLength:0, ramuFireLengthMax:0, ramuWallSyncTimer:0, ramuIceBurstRemaining:0, ramuIceBurstTimer:0, ramuIceBurstIndex:0, ramuIceBurstAim:0, ramuShieldTimer:0, smokeTimer:0, freezeMeter:0, frozenTimer:0, burnTimer:0, burnTick:0, burnOwner:null, burst:0, holdT:0, chg:0, dodge:0, dodgeFx:0, tf:0, kcd:0, bt:0, kmt:0, hw:0, alt:0, t, human, name, x:xPos, y:yPos, hp:isDummy?99999:maxH, mh:isDummy?99999:maxH, am:b==='hacker'?2:3, sc:0, a:t?Math.PI:0, alive:true, dt:0, fl:0, dash:0, dd:0, gcd:0, cd:0, nh:9, mx:0, my:0, walk:0, rec:0, sw:0, sd:1, isDummy, autoAimTimer:0, wasOnCd:false, gasTimer:0, muiCharging:0, kaioken:0, ss2:0, ss2Cooldown:0, afterimages:[]};
+      return {b, k:BR[b], hackerDroneX:xPos+44, hackerDroneY:yPos-24, hackerDroneControl:false, hackerDroneParked:true, hackerUpgrades:0, hackerMalwareTimer:0, hackerAmmoReloadTimer:0, lp:null, h:0, ramuWaterHop:0, form:0, ramuMode:'ice', ramuTransform:b==='ramu'?1.05:0, ramuTransformTarget:b==='ramu'?'ice':'none', fireEnergy:1, fireLock:0, ramuDiveTimer:0, ramuDiveLift:0, ramuFireActive:false, ramuFireTick:0, ramuFireLength:0, ramuFireLengthMax:0, ramuWallSyncTimer:0, ramuIceBurstRemaining:0, ramuIceBurstTimer:0, ramuIceBurstIndex:0, ramuIceBurstAim:0, ramuShieldTimer:0, smokeTimer:0, freezeMeter:0, frozenTimer:0, burnTimer:0, burnTick:0, burnOwner:null, burst:0, holdT:0, chg:0, dodge:0, dodgeFx:0, tf:0, kcd:0, bt:0, kmt:0, hw:0, alt:0, t, human, name, x:xPos, y:yPos, hp:isDummy?99999:maxH, mh:isDummy?99999:maxH, am:3, sc:0, a:t?Math.PI:0, alive:true, dt:0, fl:0, dash:0, dd:0, gcd:0, cd:0, nh:9, mx:0, my:0, walk:0, rec:0, sw:0, sd:1, isDummy, autoAimTimer:0, wasOnCd:false, gasTimer:0, muiCharging:0, kaioken:0, ss2:0, ss2Cooldown:0, afterimages:[]};
     }
     let activeLoadingTimer=null, loadingGeneration=0;
     function startLoadingScreen(test=false){
@@ -1145,21 +1145,22 @@
         G = {ph:'play',t:0,w:[0,0],r:1,res:''};
       } else if(gameMode === 'duel'){
         // Offline fallback for 1v1: exactly one opponent, never a full 3v3 roster.
-        P.push(mk(1,0,0,n.pop()||'Duel Bot',['kuku','shachi','saiyan','deges','ramu'][Math.random()*5|0]));
+        P.push(mk(1,0,0,n.pop()||'Duel Bot',['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0]));
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       } else if(gameMode === 'duo'){
-        for(let i=1; i<10; i++) P.push(mk(Math.floor(i/2), i%2, 0, n.pop()||('Bot'+i), ['kuku','shachi','saiyan','deges','ramu'][Math.random()*5|0]));
+        for(let i=1; i<10; i++) P.push(mk(Math.floor(i/2), i%2, 0, n.pop()||('Bot'+i), ['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0]));
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       } else if(gameMode == 'showdown'){
-        for(let i=1; i<10; i++) P.push(mk(i, i, 0, n.pop()||('Bot'+i), ['kuku','shachi','saiyan','deges','ramu'][Math.random()*5|0]));
+        for(let i=1; i<10; i++) P.push(mk(i, i, 0, n.pop()||('Bot'+i), ['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0]));
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       } else {
-        for(let t=0;t<2;t++)for(let i=0;i<3;i++){ if(!t&&!i) continue; P.push(mk(t,i,0,n.pop(),['kuku','shachi','saiyan','deges','ramu'][Math.random()*5|0])); }
+        for(let t=0;t<2;t++)for(let i=0;i<3;i++){ if(!t&&!i) continue; P.push(mk(t,i,0,n.pop(),['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0])); }
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       }
       B=[]; F=[]; Z=[]; MT=[]; KM=[]; show('game');
     }
     function resetRound(){
+      hackerSelectedTarget=null;hackerHackTarget=null;hackerHackTimer=0;hackerBinaryRain=0;
       const savedSc = me ? me.sc : 0; build(); B=[]; F=[]; Z=[]; MT=[]; KM=[];
       P.forEach(p => Object.assign(p, mk(p.t,0,p.human,p.name,p.b,p.isDummy), {sc:p.human?savedSc:0}));
       G.ph='count'; G.t=3.2; G.endAt=Date.now()+3200;
@@ -1203,9 +1204,19 @@
         keyBinds[waitingForBind]=next;waitingForBind=null;$('keybindHint').textContent='Controls saved on this device.';saveKeyBinds();return;
       }
       keys[e.key.toLowerCase()] = 1; if(scr != 'game') return;
-      if(e.key.toLowerCase() === keyBinds.super){ e.preventDefault(); sup(me); }
-      if(e.key.toLowerCase() === keyBinds.gadget) { e.preventDefault(); gadget(me); }
-      if(e.key.toLowerCase() === keyBinds.autoAim){ e.preventDefault(); if(autoAimTarget(me)){mdown=true;tryFire(me);} }
+      const actor = (me?.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive)?hackerHackTarget:me;
+      if(e.key.toLowerCase() === keyBinds.super){ e.preventDefault(); sup(actor, actor!==me); }
+      if(e.key.toLowerCase() === keyBinds.gadget) { e.preventDefault(); gadget(actor, actor!==me); }
+      if(e.key.toLowerCase() === keyBinds.autoAim){ e.preventDefault(); if(autoAimTarget(actor)){mdown=true;tryFire(actor);} }
+      if(e.key.toLowerCase() === 'tab'){
+        e.preventDefault();
+        if(me?.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive){
+          const target=hackerHackTarget;
+          me.hackTargetId=null;me.hackUntil=0;
+          target.hackerControlledBy=null;target.hackerControlTimer=0;target.hackedById=null;target.hackUntil=0;
+          hackerHackTimer=0;hackerBinaryRain=0;hackerHackTarget=null;
+        }
+      }
     });
     addEventListener('keyup', e => {keys[e.key.toLowerCase()] = 0;if(e.key.toLowerCase()===keyBinds.autoAim)mdown=false;});
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; touch = false; if(scr==='game'&&me&&me.alive&&me.smokeTimer<=0&&me.ramuShieldTimer<=0){const wx=mx/Math.max(.01,z)+cam.x,wy=my/Math.max(.01,z)+cam.y;me.a=Math.atan2(wy-me.y,wx-me.x);me.autoAimTimer=0;me.autoAimTarget=null;} });
@@ -1310,28 +1321,25 @@
           // A system interruption (notification, app switch, gesture) must release the
           // joystick cleanly and must never fire an accidental shot or Super.
           if(!cancelled&&scr==='game'&&me&&(me.smokeTimer||0)<=0&&(me.ramuShieldTimer||0)<=0){
-            if(me.b==='hacker'&&Math.hypot(state.x-state.ox,state.y-state.oy)>18){const wx=state.x/z+cam.x,wy=state.y/z+cam.y;let target=null,bestDistance=38;for(const q of P){if(q===me||!q.alive||(gameMode!=='showdown'&&q.t===me.t))continue;const d=Math.hypot(q.x-wx,q.y-wy);if(d<bestDistance){bestDistance=d;target=q;}}if(target){hackerSelectedTarget=target;me.a=Math.atan2(target.y-me.y,target.x-me.x);beep(680,.08,.03,'triangle',100);state.active=false;state.id=null;continue;}}
+            const actor = (me.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive)?hackerHackTarget:me;
             if(k==='a'){
               if(Math.hypot(state.x-state.ox,state.y-state.oy)>18){
-                me.a=Math.atan2(state.y-state.oy,state.x-state.ox);
-                // Release-to-fire: aiming never fires continuously.
-                if(me.k.sy){
-                  // Touchend can arrive between simulation frames. Resolve a charged
-                  // Saiyan blast here so the release cannot be lost before syU sees it.
-                  if(me.hw){
-                    const charge=me.chg||0, held=me.holdT||0, mode=me.k.mode==1;
-                    if(charge>0){ if(mode) bigK(me,charge); else kame(me,charge); }
-                    else if(held<=.3) sTap(me);
-                    me.chg=0; me.holdT=0; me.hw=false;
-                  }
+                actor.a=Math.atan2(state.y-state.oy,state.x-state.ox);
+                if(actor===hackerHackTarget) me.a=actor.a;
+                if(actor.k?.sy){
+                  if(actor.hw){
+                    const charge=actor.chg||0, held=actor.holdT||0, mode=actor.k.mode==1;
+                    if(charge>0){ if(mode) bigK(actor,charge); else kame(actor,charge); }
+                    else if(held<=.3) sTap(actor);
+                    actor.chg=0; actor.holdT=0; actor.hw=false;
+                  } else sTap(actor);
                 }
-                else if(me.muiCharging<=0&&!KM.some(km=>km.o===me)){if(me.sc>0&&me.k.lg){}else tryFire(me);}
+                else if(actor.muiCharging<=0&&!KM.some(km=>km.o===actor)){if(actor.sc>0&&actor.k?.lg){}else tryFire(actor);}
               }else{
-                // A centre tap auto-aims and fires, matching the mobile auto-aim control.
-                if(autoAimTarget(me)){const target=me.autoAimTarget;if(me.b==='ramu'&&target?.alive)me.a=Math.atan2(target.y-me.y,target.x-me.x);if(me.muiCharging<=0&&!KM.some(km=>km.o===me)&&!(me.b==='ramu'&&me.ramuMode==='fire'))tryFire(me);}
+                if(autoAimTarget(actor)){const target=actor.autoAimTarget;if(actor.b==='ramu'&&target?.alive)actor.a=Math.atan2(target.y-actor.y,target.x-actor.x);if(actor.muiCharging<=0&&!KM.some(km=>km.o===actor)&&!(actor.b==='ramu'&&actor.ramuMode==='fire'))tryFire(actor);}
               }
             }
-            }
+          }
           state.active=false;state.id=null;
         }
       }
@@ -1435,17 +1443,52 @@
     });
     $('modePickerBack').onclick=()=>show('menu');
     $('bk2').onclick = () => { clearInterval(mmI); clearTimeout(mmTimeout); mmI=null; mmTimeout=null; if(window.DaBrawlNet) window.DaBrawlNet.cancelMatchmaking(); show('menu'); };
+    function getHijacker(p) {
+      if (!p) return null;
+      if (p.hackedById) {
+        return P.find(q => (q.netId === p.hackedById || q.id === p.hackedById)) || null;
+      }
+      if (p.hackerControlledBy) return p.hackerControlledBy;
+      return null;
+    }
+    function isHijacked(p) {
+      return !!(p && (p.hackedById || p.hackerControlledBy));
+    }
+    function canHitEnemy(attacker, target, hijacker = null) {
+      if (!attacker || !target || !target.alive) return false;
+      if (attacker === target) return false;
+      const atkHijacker = hijacker || getHijacker(attacker);
+      const tgtHijacker = getHijacker(target);
+      if (atkHijacker) {
+        if (target === atkHijacker) return false;
+        if (target.t === atkHijacker.t) return false;
+        return true;
+      }
+      if (tgtHijacker) {
+        if (attacker.t === tgtHijacker.t) return false;
+        return true;
+      }
+      return attacker.t !== target.t;
+    }
     function aimAtNearestEnemy(p){
-      // Mobile auto-aim must select a target the current attack can realistically reach,
-      // not snap across the whole map (especially with Ramu's old map-wide search).
       const range=p.b==='ramu'?(p.ramuMode==='fire'?(p.k?.fireRange||285):(p.k?.rng||250))
         :p.b==='deges'?430:Math.max(80,p.k?.rng||230);
       let bestDistance=range,bestEnemy=null;
       for(const enemy of P){
-        if(enemy===p||!enemy.alive||enemy.lp||enemy.tf>0||(gameMode!=='showdown'&&enemy.t===p.t)||!sees(p.t,enemy))continue;
+        if(enemy===p||!enemy.alive||enemy.lp||enemy.tf>0||!canHitEnemy(p,enemy)||!sees(p.t,enemy))continue;
         if(aiLineBlocked(p.x,p.y,enemy.x,enemy.y))continue;
         const distance=Math.hypot(enemy.x-p.x,enemy.y-p.y);
         if(distance<bestDistance){bestDistance=distance;bestEnemy=enemy;}
+      }
+      if(p.b==='hacker'){
+        const droneX=Number.isFinite(p.hackerDroneX)?p.hackerDroneX:p.x,droneY=Number.isFinite(p.hackerDroneY)?p.hackerDroneY:p.y;
+        let bestDroneDist=p.k?.rng||310,bestDroneEnemy=null;
+        for(const enemy of P){
+          if(enemy===p||!enemy.alive||enemy.lp||enemy.tf>0||!canHitEnemy(p,enemy))continue;
+          const d=Math.hypot(enemy.x-droneX,enemy.y-droneY);
+          if(d<bestDroneDist){bestDroneDist=d;bestDroneEnemy=enemy;}
+        }
+        if(bestDroneEnemy) hackerSelectedTarget=bestDroneEnemy;
       }
       if(bestEnemy){
         if(p.b==='deges'){const lead=aiPredictPoint(p,bestEnemy,430,.45);p.a=Math.atan2(lead.y-p.y,lead.x-p.x);p.remoteBeerTarget={x:lead.x,y:lead.y};}
@@ -1649,10 +1692,32 @@
       else if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',p.a);
       fire(p,0);p.cd=p.b==='deges' ? .75 : p.b==='ramu' ? .75 : .38;
     }
-    function sup(p){
-      if(G.ph!='play'||!p.alive||p.sc<1||p.tf>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
+    function sup(p, allowHijacked = false){
+      if(G.ph!='play'||!p.alive||(!allowHijacked&&p.sc<1)||p.tf>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
       p.nh=0;p.hc=0;
-      if(p.b==='hacker'){const target=hackerSelectedTarget;if(!target||!target.alive||target===p||(gameMode!=='showdown'&&target.t===p.t)||Math.hypot(target.x-p.x,target.y-p.y)>430){beep(160,.16,.05,'square',-30);return;}if(networkMode&&window.DaBrawlNet)window.DaBrawlNet.sendAction('super',p.a,{targetId:target.netId||target.id});hackerHackTarget=target;hackerHackTimer=4;hackerBinaryRain=4;p.hackTargetId=target.netId||target.id;p.hackUntil=Date.now()+4000;target.hackerControlledBy=p;target.hackerControlTimer=4;target.hackedById=p.netId||p.id;target.hackUntil=Date.now()+4000;F.push({k:'t',x:target.x,y:target.y-48,vx:0,vy:-24,l:1.8,m:1.8,tx:'CONTROLLED 0101',c:'#39ffb6'});p.hackerDroneControl=false;p.sc=0;p.chg=0;p.holdT=0;shake=Math.max(shake,12);beep(880,.22,.06,'sawtooth',-260);for(let i=0;i<30;i++)puff(target.x+(Math.random()-.5)*36,target.y+(Math.random()-.5)*42,1,'#39ffb6',1.4);return;}
+      if(p.b==='hacker'&&!allowHijacked){
+        const droneX=Number.isFinite(p.hackerDroneX)?p.hackerDroneX:p.x,droneY=Number.isFinite(p.hackerDroneY)?p.hackerDroneY:p.y;
+        let target=hackerSelectedTarget;
+        if(!target||!target.alive||target===p||!canHitEnemy(p,target)||(Math.hypot(target.x-p.x,target.y-p.y)>520&&Math.hypot(target.x-droneX,target.y-droneY)>520)){
+          let best=null, bd=520;
+          for(const e of P){
+            if(e===p||!e.alive||!canHitEnemy(p,e))continue;
+            const d1=Math.hypot(e.x-p.x,e.y-p.y), d2=Math.hypot(e.x-droneX,e.y-droneY);
+            if(Math.min(d1,d2)<bd){bd=Math.min(d1,d2);best=e;}
+          }
+          target=best;
+        }
+        if(!target||!target.alive||target===p||!canHitEnemy(p,target)){beep(160,.16,.05,'square',-30);return;}
+        if(networkMode&&window.DaBrawlNet)window.DaBrawlNet.sendAction('super',p.a,{targetId:target.netId||target.id});
+        hackerHackTarget=target;hackerHackTimer=4.0;hackerBinaryRain=4.0;
+        p.hackTargetId=target.netId||target.id;p.hackUntil=Date.now()+4000;
+        target.hackerControlledBy=p;target.hackerControlTimer=4.0;target.hackedById=p.netId||p.id;target.hackUntil=Date.now()+4000;
+        F.push({k:'t',x:target.x,y:target.y-48,vx:0,vy:-24,l:1.8,m:1.8,tx:'SYSTEM TAKEOVER 0101',c:'#39ffb6'});
+        p.hackerDroneControl=false;p.sc=0;p.chg=0;p.holdT=0;
+        shake=Math.max(shake,14);beep(880,.22,.06,'sawtooth',-260);
+        for(let i=0;i<35;i++)puff(target.x+(Math.random()-.5)*36,target.y+(Math.random()-.5)*42,1,'#39ffb6',1.4);
+        return;
+      }
       if(p.b==='ramu'){
         const nextMode=p.ramuMode==='fire'?'ice':'fire';
         if(networkMode&&window.DaBrawlNet){if(p===me)window.DaBrawlNet.sendAction('super',p.a,{ramuMode:nextMode});else if(isNetworkHost&&p.isBot)window.DaBrawlNet.sendAction('super',p.a,{playerId:p.netId,ramuMode:nextMode});}
@@ -1673,7 +1738,31 @@
     }
     function fire(p,s){
       p.nh=0;p.hc=0;
-      if(p.b==='hacker'&&!s){if(p.hackerDroneControl||p.am<1||p.cd>0||p.tf>0)return;const target=hackerSelectedTarget;if(!target||!target.alive||target===p||(gameMode!=='showdown'&&target.t===p.t)||Math.hypot(target.x-p.hackerDroneX,target.y-p.hackerDroneY)>p.k.rng){beep(160,.13,.04,'square',-30);return;}const ox=p.hackerDroneX,oy=p.hackerDroneY,level=p.hackerUpgrades||0,malwareType='MALWARE INSTALL',damage=Math.max(1,Math.round(p.k.dmg*(1+level*.04))),systemCrash=Math.random()<.08;if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',Math.atan2(target.y-oy,target.x-ox),{targetId:target.netId||target.id,droneX:ox,droneY:oy,damage,malwareType,systemCrash});dmg(target,{d:damage,o:p,malware:true,malwareType,systemCrash});p.am=Math.max(0,p.am-1);if(p.am===0)p.hackerAmmoReloadTimer=1.0;p.hackerUpgrades=Math.min(10,level+1);p.cd=p.k.rel;p.rec=.12;shake=Math.max(shake,2);beep(520,.08,.035,'square',90);for(let i=0;i<16;i++)puff(target.x+(Math.random()-.5)*28,target.y+(Math.random()-.5)*30,1,'#39ffb6',.8);return;}
+      if(p.b==='hacker'&&!s){
+        if(p.am<1||p.cd>0||p.tf>0)return;
+        const ox=p.hackerDroneX,oy=p.hackerDroneY;
+        let target=hackerSelectedTarget;
+        if(!target||!target.alive||target===p||!canHitEnemy(p,target)||Math.hypot(target.x-ox,target.y-oy)>p.k.rng){
+          let best=null, bd=p.k.rng||310;
+          for(const e of P){
+            if(e===p||!e.alive||!canHitEnemy(p,e))continue;
+            const d=Math.hypot(e.x-ox,e.y-oy);
+            if(d<bd){bd=d;best=e;}
+          }
+          target=best;
+        }
+        if(!target||!target.alive||target===p||!canHitEnemy(p,target)){beep(160,.13,.04,'square',-30);return;}
+        const level=p.hackerUpgrades||0,malwareType='MALWARE PULSE',damage=Math.max(1,Math.round(p.k.dmg*(1+level*.05))),systemCrash=(level+1)%5===0||Math.random()<.12;
+        const angle=Math.atan2(target.y-oy,target.x-ox);
+        if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('fire',angle,{targetId:target.netId||target.id,droneX:ox,droneY:oy,damage,malwareType,systemCrash});
+        B.push({x:ox,y:oy,vx:Math.cos(angle)*650,vy:Math.sin(angle)*650,r:p.k.rng,d:damage,t:p.t,o:p,s:false,z:6,col:'#39ffb6',malware:true,malwareType,systemCrash});
+        p.am=Math.max(0,p.am-1);
+        p.hackerUpgrades=Math.min(10,level+1);
+        p.cd=p.k.rel;p.rec=.12;shake=Math.max(shake,3);
+        beep(520,.08,.035,'square',90);
+        for(let i=0;i<12;i++)puff(ox+Math.cos(angle)*(i*18),oy+Math.sin(angle)*(i*18),1,'#39ffb6',.7);
+        return;
+      }
       if(!s && networkMode && isNetworkHost && p.isBot && !p.netRemote && window.DaBrawlNet){
         const target=p.b==='deges'?degesAimTarget(p,300):null;
         window.DaBrawlNet.sendAction('bot-fire',p.a,{playerId:p.netId,...(target?{targetX:target.x,targetY:target.y,beerRange:target.range}:{})});
@@ -1752,9 +1841,21 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         if(networkMode&&window.DaBrawlNet&&(p===me||(isNetworkHost&&p.isBot)))window.DaBrawlNet.sendAction('wall-break',0,{...(p!==me?{playerId:p.netId}:{}),i,j});
       }
     }
-    function gadget(p){
-      if(G.ph!='play'||!p.alive||p.gcd>0||p.dash>0||p.lp||p.tf>0||p.muiCharging>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
-      if(p.b==='hacker'){if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('gadget',p.a);p.hackerDroneControl=!p.hackerDroneControl;p.gcd=2;p.chg=0;p.holdT=0;beep(p.hackerDroneControl?720:420,.12,.04,'triangle',p.hackerDroneControl?180:-100);return;}
+    function gadget(p, allowHijacked = false){
+      if(G.ph!='play'||!p.alive||(!allowHijacked&&p.gcd>0)||p.dash>0||p.lp||p.tf>0||p.muiCharging>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
+      if(p.b==='hacker'&&!allowHijacked){
+        if(networkMode&&p===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('gadget',p.a);
+        const nearHacker=Math.hypot(p.x-p.hackerDroneX,p.y-p.hackerDroneY)<90;
+        if(p.hackerDroneControl){
+          p.hackerDroneControl=false;
+          if(nearHacker) p.hackerDroneParked=false;
+          else p.hackerDroneParked=true;
+        } else {
+          p.hackerDroneControl=true;
+          p.hackerDroneParked=true;
+        }
+        p.gcd=2;p.chg=0;p.holdT=0;beep(p.hackerDroneControl?720:420,.12,.04,'triangle',p.hackerDroneControl?180:-100);return;
+      }
       if(networkMode&&(p===me||(isNetworkHost&&p.isBot&&p.netId))&&window.DaBrawlNet){const extra=p!==me?{playerId:p.netId}:{};window.DaBrawlNet.sendAction('gadget',p.a,extra);}
       p.chg=0; p.holdT=0;
       if(p.b==='ramu'){
@@ -1937,7 +2038,17 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     function upd(dt){
       const aiFramePositions=new Map(P.map(p=>[p,{x:p.x,y:p.y}]));
       if(hackerHackTimer>0){hackerHackTimer=Math.max(0,hackerHackTimer-dt);hackerBinaryRain=Math.max(0,hackerBinaryRain-dt);if(hackerHackTarget){hackerHackTarget.hackerControlTimer=Math.max(0,(hackerHackTarget.hackerControlTimer||0)-dt);if(hackerHackTarget.hackerControlTimer<=0){const controller=hackerHackTarget.hackerControlledBy;if(controller){controller.hackTargetId=null;controller.hackUntil=0;}hackerHackTarget.hackerControlledBy=null;hackerHackTarget.hackedById=null;hackerHackTarget.hackUntil=0;hackerHackTarget=null;}}}
-      for(const q of P){if(q.b==='hacker'){q.hackerDroneX=Math.max(18,Math.min(MW*T-18,q.hackerDroneX));q.hackerDroneY=Math.max(18,Math.min(MH*T-18,q.hackerDroneY));if(q===me&&hackerHackTimer>0&&hackerHackTarget&&Math.hypot(hackerHackTarget.x-q.hackerDroneX,hackerHackTarget.y-q.hackerDroneY)>q.k.rng){const target=hackerHackTarget;q.hackTargetId=null;q.hackUntil=0;target.hackerControlledBy=null;target.hackerControlTimer=0;target.hackedById=null;target.hackUntil=0;hackerHackTimer=0;hackerBinaryRain=0;hackerHackTarget=null;F.push({k:'t',x:q.x,y:q.y-42,vx:0,vy:-22,l:1.2,m:1.2,tx:'DRONE RANGE LOST',c:'#ff6060'});}}}
+      for(const q of P){
+        if(q.b==='hacker'){
+          if(!q.hackerDroneControl && !q.hackerDroneParked && q.alive){
+            const tx = q.x + Math.cos(q.a + 0.5) * 38, ty = q.y + Math.sin(q.a + 0.5) * 38;
+            q.hackerDroneX += (tx - q.hackerDroneX) * Math.min(1, dt * 7);
+            q.hackerDroneY += (ty - q.hackerDroneY) * Math.min(1, dt * 7);
+          }
+          q.hackerDroneX=Math.max(18,Math.min(MW*T-18,q.hackerDroneX));
+          q.hackerDroneY=Math.max(18,Math.min(MH*T-18,q.hackerDroneY));
+        }
+      }
       shake = Math.max(0, shake - dt*30);
       if(G.ph=='play' && !isTestMode){ gasDist += (Math.max(MW, MH) / 960) * dt; }
       for(const p of P){
@@ -2038,7 +2149,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             else if(p.k?.sy && p.burst>0) burstU(p,dt); // Remote Saiyans must animate their released ki-blast burst too.
             continue;
           }
-          K=p.k; if(p.b==='hacker'){if(p.am<2&&(p.hackerAmmoReloadTimer||0)>0){p.hackerAmmoReloadTimer-=dt;if(p.hackerAmmoReloadTimer<=0){p.am=Math.min(2,p.am+1);p.hackerAmmoReloadTimer=p.am<2?p.k.rel:0;}}}else p.am=Math.min(3,p.am+dt/K.rel); p.nh+=dt;
+          K=p.k; p.am = Math.min(3, p.am + dt / K.rel); p.nh+=dt;
           if(p.nh>3.5 && p.hp<p.mh && !p.isDummy){
             p.hc = (p.hc||0) + dt;
             if(p.hc>=.7){ p.hc=0; const h=Math.min(p.mh-p.hp, p.mh*.2); p.hp+=h; F.push({k:'t',x:p.x,y:p.y-30,vx:0,vy:-50,l:.7,m:.7,tx:'+'+Math.round(h),c:'#5f5'}); puff(p.x,p.y,6,'#7f7',.6); beep(700,.12,.06,'triangle',200); }
@@ -2064,9 +2175,21 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
               }
               if(p.b==='hacker'&&p.hackerDroneControl)step(p,ix,iy,dt);
               else if(p.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive){
-                const controlled=hackerHackTarget,droneX=Number.isFinite(p.hackerDroneX)?p.hackerDroneX:p.x,droneY=Number.isFinite(p.hackerDroneY)?p.hackerDroneY:p.y;
-                if(Math.hypot(controlled.x-droneX,controlled.y-droneY)>p.k.rng){p.hackTargetId=null;p.hackUntil=0;controlled.hackerControlledBy=null;controlled.hackerControlTimer=0;controlled.hackedById=null;controlled.hackUntil=0;hackerHackTimer=0;hackerBinaryRain=0;hackerHackTarget=null;step(p,0,0,dt);}
-                else {step(p,0,0,dt);const inputLen=Math.hypot(ix,iy);p.mx=inputLen?ix/inputLen:0;p.my=inputLen?iy/inputLen:0;step(controlled,ix,iy,dt);const aimX=mx/z+cam.x,aimY=my/z+cam.y;controlled.a=Math.atan2(aimY-controlled.y,aimX-controlled.x);p.a=controlled.a;if(mdown&&!touch){if(networkMode)window.DaBrawlNet?.sendAction?.('fire',controlled.a,{controlledPlayerId:controlled.netId||controlled.id});tryFire(controlled);}}
+                const controlled=hackerHackTarget;
+                step(p,0,0,dt);
+                const inputLen=Math.hypot(ix,iy);
+                p.mx=inputLen?ix/inputLen:0;
+                p.my=inputLen?iy/inputLen:0;
+                step(controlled,ix,iy,dt);
+                const aimX=mx/z+cam.x,aimY=my/z+cam.y;
+                controlled.a=Math.atan2(aimY-controlled.y,aimX-controlled.x);
+                p.a=controlled.a;
+                if(mdown&&!touch){
+                  if(networkMode)window.DaBrawlNet?.sendAction?.('fire',controlled.a,{controlledPlayerId:controlled.netId||controlled.id});
+                  if(controlled.k?.sy) sTap(controlled);
+                  else tryFire(controlled);
+                }
+                if(controlled.k?.sy) syU(controlled,dt);
               }else if(p===me&&p.hackedById&&p.hackUntil>Date.now()){const controller=P.find(q=>(q.netId||q.id)===p.hackedById);step(p,controller?.mx||0,controller?.my||0,dt);if(controller)p.a=controller.a;}
               else step(p,ix,iy,dt);
             }else step(p,0,0,dt);
@@ -2090,9 +2213,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             }
             else if(networkMode && b.o?.netRemote){ /* remote owner's browser resolves hits */ }
           else for(const e of P){ if(!b.beer&&e!==b.o && e.alive && !e.lp && !(e.tf>0) && !(e.ramuDiveTimer>0) && Math.hypot(e.x-b.x,e.y-b.y)<20+(b.z>9?b.z-9:0)){
-            const sameTeam=e.t===b.t;
+            if(!canHitEnemy(b.o||{t:b.t}, e, getHijacker(b.o)))continue;
             if(b.beer){degesSplash(b.x,b.y,b);}
-            else if(!sameTeam && e.t!==b.t) dmg(e,b);
+            else dmg(e,b);
             dead=true; break;
           } }
           }
@@ -2470,17 +2593,75 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     };
     function drawSh(p){
       const ca=Math.cos(p.a),sa=Math.sin(p.a),u=p.rec>0?1-p.rec/.22:1;
-      g.scale(1,1+Math.sin(p.walk)*.05);
-      g.fillStyle='#243049';g.beginPath();g.moveTo(-9,-20);g.lineTo(1,-44);g.lineTo(10,-20);g.closePath();g.fill();g.lineWidth=3;g.strokeStyle='#000';g.stroke();
-      circ(0,0,25,'#243049',1);g.beginPath();g.ellipse(0,6,15,16,0,0,6.283);g.fillStyle='#fff';g.fill();
-      for(const o of[-9,9]){circ(o,-6,7,'#fff',1);circ(o+ca*2.5,-6+sa*2.5,3,'#000');}
-      // Keep Shachi's original orange ball-arms; the showcase only lifts one ball.
+      g.scale(1,1+Math.sin((p.walk||0))*.045);
+      // Swept 3D Dorsal Fin pointing backward
+      const finGradL=g.createLinearGradient(-10,-32,0,-48);
+      finGradL.addColorStop(0,'#334155');finGradL.addColorStop(1,'#64748b');
+      g.fillStyle=finGradL;g.beginPath();g.moveTo(-10,-20);g.lineTo(0,-48);g.lineTo(0,-20);g.closePath();g.fill();
+      const finGradR=g.createLinearGradient(0,-20,10,-48);
+      finGradR.addColorStop(0,'#090d16');finGradR.addColorStop(1,'#1e293b');
+      g.fillStyle=finGradR;g.beginPath();g.moveTo(0,-20);g.lineTo(0,-48);g.lineTo(10,-20);g.closePath();g.fill();
+      g.strokeStyle='#05070d';g.lineWidth=2.4;g.beginPath();g.moveTo(-10,-20);g.lineTo(0,-48);g.lineTo(10,-20);g.stroke();
+      g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.2;g.beginPath();g.moveTo(-8,-21);g.lineTo(0,-46);g.stroke();
+      // Pectoral side flippers
+      for(const side of[-1,1]){
+        g.save();g.translate(side*21,-2);g.rotate(side*0.35);
+        const flipperGrad=g.createLinearGradient(-side*6,-4,side*6,12);
+        flipperGrad.addColorStop(0,'#334155');flipperGrad.addColorStop(0.5,'#1e293b');flipperGrad.addColorStop(1,'#090d16');
+        g.fillStyle=flipperGrad;g.strokeStyle='#05070d';g.lineWidth=2;
+        g.beginPath();g.ellipse(0,3,7,12,side*0.2,0,Math.PI*2);g.fill();g.stroke();
+        g.restore();
+      }
+      // Volumetric Orca Torso
+      const orcaBody=g.createRadialGradient(-7,-8,3,0,1,28);
+      orcaBody.addColorStop(0,'#475569');orcaBody.addColorStop(0.35,'#1e293b');orcaBody.addColorStop(0.75,'#0f172a');orcaBody.addColorStop(1,'#05070d');
+      g.fillStyle=orcaBody;g.strokeStyle='#03050a';g.lineWidth=2.8;g.beginPath();g.arc(0,0,25,0,Math.PI*2);g.fill();g.stroke();
+      // Glossy wet-skin rim sheen on back
+      g.strokeStyle='rgba(255,255,255,.32)';g.lineWidth=2;g.beginPath();g.arc(0,0,23,Math.PI*0.95,Math.PI*1.55);g.stroke();
+      // Porcelain-white ventral belly patch
+      const bellyGrad=g.createLinearGradient(0,-2,0,22);
+      bellyGrad.addColorStop(0,'#ffffff');bellyGrad.addColorStop(0.7,'#f1f5f9');bellyGrad.addColorStop(1,'#cbd5e1');
+      g.fillStyle=bellyGrad;g.beginPath();g.ellipse(0,7,15,16,0,0,Math.PI*2);g.fill();
+      g.strokeStyle='rgba(15,23,42,.15)';g.lineWidth=1.5;g.stroke();
+      // Orca white eye markings
+      for(const side of[-1,1]){
+        g.save();g.translate(side*12,-8);g.rotate(side*0.25);
+        g.fillStyle='#ffffff';g.beginPath();g.ellipse(0,0,6.5,4,0,0,Math.PI*2);g.fill();
+        g.restore();
+      }
+      // Piercing glowing aquatic eyes
+      for(const o of[-8.5,8.5]){
+        g.strokeStyle='#090d16';g.lineWidth=2;g.beginPath();g.moveTo(o-(o>0?4:3),-9.5);g.lineTo(o+(o>0?3:4),-8);g.stroke();
+        circ(o,-5,5.2,'#ffffff',1,'#05070d');
+        circ(o+ca*2,-5+sa*2,2.8,'#38bdf8');
+        circ(o+ca*2.3,-5+sa*2.3,1.2,'#ffffff');
+      }
+      // 3D Spiked Knuckleduster Power-Fists
       for(const side of[-1,1]){
         const q=Math.max(0,Math.min(1,side<0?u*2:u*2-1)),dist=20+Math.sin(q*Math.PI)*135;
         const x=ca*dist-sa*side*16;
         let y=sa*dist+ca*side*16;
         if(side===1&&Number.isFinite(p.showcasePose))y-=38*Math.max(0,Math.min(1,p.showcasePose));
-        circ(x,y,13,'#ff8a1c',1);
+        // Spherical 3D orange fist
+        const fistGrad=g.createRadialGradient(x-3,y-4,2,x,y,14);
+        fistGrad.addColorStop(0,'#ffedd5');fistGrad.addColorStop(0.25,'#fb923c');fistGrad.addColorStop(0.7,'#ea580c');fistGrad.addColorStop(1,'#9a3412');
+        g.fillStyle=fistGrad;g.strokeStyle='#431407';g.lineWidth=2.4;
+        g.beginPath();g.arc(x,y,13.5,0,Math.PI*2);g.fill();g.stroke();
+        // Bolted metallic knuckle guard across the front
+        g.save();g.translate(x,y);g.rotate(p.a);
+        const guardGrad=g.createLinearGradient(0,-10,0,10);
+        guardGrad.addColorStop(0,'#94a3b8');guardGrad.addColorStop(0.5,'#475569');guardGrad.addColorStop(1,'#1e293b');
+        g.fillStyle=guardGrad;g.strokeStyle='#0f172a';g.lineWidth=1.5;
+        g.beginPath();g.roundRect(5,-9,6,18,2);g.fill();g.stroke();
+        // 3 Conical metallic spikes protruding from knuckle bar
+        for(const sy of[-6,0,6]){
+          g.fillStyle='#f8fafc';g.strokeStyle='#334155';g.lineWidth=1;
+          g.beginPath();g.moveTo(11,sy-2.5);g.lineTo(16,sy);g.lineTo(11,sy+2.5);g.closePath();g.fill();g.stroke();
+        }
+        // Brass rivets on knuckle plate
+        g.fillStyle='#fbbf24';
+        g.beginPath();g.arc(8,-7,1.2,0,Math.PI*2);g.arc(8,7,1.2,0,Math.PI*2);g.fill();
+        g.restore();
       }
     }
     function drawSa(p){
@@ -2562,31 +2743,78 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       }
 
       g.save();
-      if(isUIorMUI){
-        g.strokeStyle = '#000'; g.lineWidth = 3;
-        g.shadowColor = 'transparent'; g.shadowBlur = 0;
-      } else {
-        g.strokeStyle = '#000'; g.lineWidth = 3; g.shadowBlur = 0;
+      // 3D Boots
+      for(const bSide of[-1,1]){
+        const bx=bSide*7,by=18;
+        const bootGrad=g.createLinearGradient(bx-5,by-3,bx+5,by+6);
+        bootGrad.addColorStop(0,'#334155');bootGrad.addColorStop(0.6,'#1e293b');bootGrad.addColorStop(1,'#090d16');
+        g.fillStyle=bootGrad;g.strokeStyle='#05070d';g.lineWidth=1.8;
+        g.beginPath();g.roundRect(bx-5.5,by,11,6.5,2.5);g.fill();g.stroke();
+        // Red/Yellow trim stripes
+        g.fillStyle='#ef4444';g.fillRect(bx-4,by+1.5,8,1.2);
+        g.fillStyle='#eab308';g.fillRect(bx-4,by+3.2,8,1);
       }
-      circ(0, 4, 19, '#ff7a00', 1, '#000');
-      g.fillStyle = '#1d4fd8'; g.fillRect(-9, 8, 18, 6);
-      
-      circ(0, -6, 15, '#ffd9b0', 1, '#000');
+      // Volumetric Orange Martial Arts Gi
+      const giGrad=g.createLinearGradient(-16,-6,16,16);
+      giGrad.addColorStop(0,'#fb923c');giGrad.addColorStop(0.35,'#ea580c');giGrad.addColorStop(0.85,'#c2410c');giGrad.addColorStop(1,'#7c2d12');
+      g.fillStyle=giGrad;g.strokeStyle='#431407';g.lineWidth=2.6;
+      g.beginPath();g.arc(0,4,19,0,Math.PI*2);g.fill();g.stroke();
+      // Navy Blue Undershirt at V-Neck
+      const shirtGrad=g.createLinearGradient(-9,-2,9,8);
+      shirtGrad.addColorStop(0,'#3b82f6');shirtGrad.addColorStop(0.5,'#1d4ed8');shirtGrad.addColorStop(1,'#1e3a8a');
+      g.fillStyle=shirtGrad;g.beginPath();g.moveTo(-9,-2);g.lineTo(0,7);g.lineTo(9,-2);g.closePath();g.fill();
+      // Navy Obi Belt Sash with hanging ribbons
+      const beltGrad=g.createLinearGradient(-10,8,10,14);
+      beltGrad.addColorStop(0,'#60a5fa');beltGrad.addColorStop(0.5,'#2563eb');beltGrad.addColorStop(1,'#1e40af');
+      g.fillStyle=beltGrad;g.strokeStyle='#172554';g.lineWidth=1.8;
+      g.beginPath();g.roundRect(-10,8,20,6,2);g.fill();g.stroke();
+      // Sash knot and flowing sash tails
+      g.fillStyle='#1d4ed8';g.beginPath();g.ellipse(-4,11,2.5,2.5,0,0,Math.PI*2);g.fill();
+      g.beginPath();g.moveTo(-5,11);g.quadraticCurveTo(-7+Math.sin((p.walk||0))*2,16,-6,21);g.lineTo(-2,20);g.quadraticCurveTo(-3,15,-3,11);g.closePath();g.fill();
+      // Volumetric Anime Face
+      const skinGrad=g.createRadialGradient(-3,-9,2,0,-6,16);
+      skinGrad.addColorStop(0,'#ffedd5');skinGrad.addColorStop(0.4,'#fed7aa');skinGrad.addColorStop(0.85,'#fba779');skinGrad.addColorStop(1,'#c2410c');
+      g.fillStyle=skinGrad;g.strokeStyle='#78350f';g.lineWidth=2.4;
+      g.beginPath();g.arc(0,-6,15,0,Math.PI*2);g.fill();g.stroke();
 
-      // Original shared Saiyan spike silhouette restored; form-specific hair colors stay in FM.
-      g.fillStyle = fm.hair || '#1a1a1a';
+      // Form Hair Palettes
+      let hLight='#334155', hMid='#0f172a', hDark='#020617', hRim='#94a3b8';
+      if(f===1){ hLight='#fef08a'; hMid='#eab308'; hDark='#854d0e'; hRim='#ffffff'; }
+      else if(f===2){ hLight='#fca5a5'; hMid='#ef4444'; hDark='#7f1d1d'; hRim='#fed7aa'; }
+      else if(f===3){ hLight='#a5f3fc'; hMid='#0284c7'; hDark='#082f49'; hRim='#e0f2fe'; }
+      else if(f===4){ hLight='#e2e8f0'; hMid='#1e293b'; hDark='#020617'; hRim='#cbd5e1'; }
+      else if(f===5){ hLight='#ffffff'; hMid='#e2e8f0'; hDark='#64748b'; hRim='#ffffff'; }
+
+      // 3D Multi-Layered Manga Spiky Hair
+      // Tier 1: Shadowed rear spikes (adds 3D thickness behind)
+      g.fillStyle=hDark;
       g.beginPath();
-      [[-15,-8],[-22,-28],[-10,-20],[-7,-40],[0,-22],[8,-42],[11,-20],[22,-28],[15,-8],[0,-16]].forEach(q=>g.lineTo(q[0],q[1]));
-      g.closePath(); g.fill();
-      g.strokeStyle='#000'; g.lineWidth=3; g.shadowBlur=0;
+      [[-17,-9],[-26,-28],[-14,-22],[-10,-42],[0,-25],[10,-44],[14,-22],[26,-28],[17,-9],[0,-18]].forEach((q,idx)=>idx===0?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1]));
+      g.closePath();g.fill();
+
+      // Tier 2: Primary directional spikes
+      const hairGrad=g.createLinearGradient(-15,-40,15,0);
+      hairGrad.addColorStop(0,hLight);hairGrad.addColorStop(0.45,hMid);hairGrad.addColorStop(1,hDark);
+      g.fillStyle=hairGrad;
+      g.beginPath();
+      [[-15,-8],[-22,-28],[-10,-20],[-7,-40],[0,-22],[8,-42],[11,-20],[22,-28],[15,-8],[0,-16]].forEach((q,idx)=>idx===0?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1]));
+      g.closePath();g.fill();
+      g.strokeStyle='#05070d';g.lineWidth=2.6;g.stroke();
+
+      // Tier 3: Specular rim light on primary spikes
+      g.strokeStyle=hRim;g.lineWidth=1.4;
+      g.beginPath();
+      g.moveTo(-13,-18);g.lineTo(-21,-27);g.moveTo(-9,-28);g.lineTo(-6,-39);
+      g.moveTo(1,-28);g.lineTo(7,-40);g.moveTo(13,-24);g.lineTo(21,-27);
       g.stroke();
-      // UI/MUI edge aura is drawn LAST, as strokes on the outside edge only.
-      // No filled neon shapes and no zig-zag tracing inside the hair/body.
-      // SS2 electrical sparks: bright, short lightning bolts around the outside silhouette.
+
+      // Forehead bangs
+      g.fillStyle=hMid;g.strokeStyle='#05070d';g.lineWidth=1.5;
+      g.beginPath();g.moveTo(-8,-16);g.lineTo(-5,-9);g.lineTo(-2,-15);g.lineTo(3,-8);g.lineTo(6,-16);g.closePath();g.fill();g.stroke();
+
+      // SS2 electrical sparks
       if(f===1 && p.ss2>0){
-        g.save(); g.globalCompositeOperation='lighter';
-        // Lightweight SS2 lightning: six small outer-edge sparks, no canvas blur filters.
-        g.shadowBlur=0;
+        g.save(); g.globalCompositeOperation='lighter'; g.shadowBlur=0;
         for(let i=0;i<6;i++){
           const ph=t*5+i*2.41, side=i%2?-1:1, x=side*(22+(i%2)*2)+Math.sin(ph)*1.5;
           const y=-30+((i*19+Math.floor(t*8))%58);
@@ -2595,24 +2823,36 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         }
         g.restore();
       }
-      // Kaioken overlays SS Blue's blue fire aura with a red outer flame edge.
+      // Kaioken overlay
       if(f===3 && p.kaioken>0){
         g.save(); g.globalCompositeOperation='lighter';
         for(let i=0;i<22;i++){ const ph=t*9+i*2.4, side=i%2?-1:1, x=side*(17+(i%4)*2)+Math.sin(ph)*3, y=-31+((i*13+Math.floor(t*24))%62); g.globalAlpha=.45+.4*(.5+.5*Math.sin(ph)); g.strokeStyle=i%2?'#ff2020':'#ff8585'; g.lineWidth=2.4; g.beginPath(); g.moveTo(x,y+8); g.quadraticCurveTo(x+Math.sin(ph)*4,y,x+Math.cos(ph)*3,y-12); g.stroke(); }
         g.restore();
       }
-      g.shadowBlur=0;
+      // Eyes
       for(const o of[-6,6]){
         if(isUIorMUI){ g.save(); g.globalCompositeOperation='lighter'; g.globalAlpha=.68+.22*Math.sin(t*4+o); g.shadowColor=mui?'#f4fbff':'#56dfff'; g.shadowBlur=8; circ(o,-3,5.5,mui?'#eaf5ff':'#b8f3ff'); g.restore(); }
         circ(o,-3,4.5,'#fff',1,'#000');
-        circ(o+ca*1.5,-3+sa*1.5,2.2,fm.eye||'#000');
+        circ(o+ca*1.5,-3+sa*1.5,2.4,fm.eye||'#000');
+        circ(o+ca*1.8,-3+sa*1.8,1.1,'#ffffff');
       }
+      // Clenched Martial Arts Fists with Navy Wrist Wraps
       const ex = Math.max(0, p.rec)*260;
       for(const side of[-1,1]){
         const d = 18 + ((side>0) == !!p.alt ? ex : 0);
-        circ(ca*d-sa*side*14, sa*d+ca*side*14, 7, '#ffd9b0', 1, '#000');
+        const hx = ca*d - sa*side*14, hy = sa*d + ca*side*14;
+        // Navy blue wristband
+        g.fillStyle='#1d4ed8';g.strokeStyle='#0f172a';g.lineWidth=1.8;
+        g.beginPath();g.arc(hx-ca*3,hy-sa*3,5.5,0,Math.PI*2);g.fill();g.stroke();
+        // Clenched skin fist
+        const fGrad=g.createRadialGradient(hx-2,hy-2,1,hx,hy,8);
+        fGrad.addColorStop(0,'#ffedd5');fGrad.addColorStop(0.5,'#fed7aa');fGrad.addColorStop(1,'#ea580c');
+        g.fillStyle=fGrad;g.strokeStyle='#78350f';g.lineWidth=2;
+        g.beginPath();g.arc(hx,hy,7.5,0,Math.PI*2);g.fill();g.stroke();
+        // Knuckle crease
+        g.strokeStyle='#c2410c';g.lineWidth=1;
+        g.beginPath();g.moveTo(hx-2,hy-1);g.lineTo(hx+2,hy-1);g.stroke();
       }
-
       g.restore();
       if(p.muiCharging > 0){
         const chgRatio = (1.2 - p.muiCharging) / 1.2, chargeRad = 15 + chgRatio * 45;
@@ -2625,11 +2865,24 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       }
     }
     function paintRamuHands(skin,fire,base,ca,sa,px,py){
-      // Keep this tiny aim-dependent layer live instead of baking it into the 30 Hz body sprite.
       for(const side of[-1,1]){
         const hx=ca*23+px*side*10,hy=sa*23+py*side*10-3;
-        g.fillStyle=skin;g.strokeStyle='#151923';g.lineWidth=2;g.beginPath();g.arc(hx,hy,6.1,0,Math.PI*2);g.fill();g.stroke();
-        g.strokeStyle=fire?'#ffb76b':base?'#80604b':'#b6f9ff';g.lineWidth=1;g.beginPath();g.moveTo(hx-2,hy-1);g.lineTo(hx+2,hy-1);g.moveTo(hx-1,hy+1);g.lineTo(hx+2,hy+1);g.stroke();
+        // Volumetric 3D elemental fist
+        const fistGrad=g.createRadialGradient(hx-2,hy-2,1,hx,hy,7.5);
+        fistGrad.addColorStop(0,fire?'#ffedd5':base?'#ffedd5':'#e0f2fe');
+        fistGrad.addColorStop(0.45,skin);
+        fistGrad.addColorStop(1,fire?'#9a3412':base?'#78350f':'#0369a1');
+        g.fillStyle=fistGrad;g.strokeStyle='#151923';g.lineWidth=2;
+        g.beginPath();g.arc(hx,hy,6.5,0,Math.PI*2);g.fill();g.stroke();
+        if(fire){
+          // Molten knuckle ring
+          g.strokeStyle='#fbbf24';g.lineWidth=1.5;
+          g.beginPath();g.arc(hx,hy,4.5,-Math.PI*0.4,Math.PI*0.4);g.stroke();
+        } else if(!base){
+          // Sharp translucent 3D ice shard on knuckles
+          g.fillStyle='#e0f2fe';g.strokeStyle='#ffffff';g.lineWidth=1;
+          g.beginPath();g.moveTo(hx+ca*2,hy+sa*2-2.5);g.lineTo(hx+ca*5.5,hy+sa*5.5);g.lineTo(hx+ca*2,hy+sa*2+2.5);g.closePath();g.fill();g.stroke();
+        }
       }
     }
     function drawRamuHandsOverlay(p){
@@ -2767,6 +3020,458 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       for(const [x,y] of [[-24,-23],[0,-37],[24,-23],[-24,12],[24,12],[0,27]]){g.beginPath();g.moveTo(x,y-4);g.lineTo(x+2,y);g.lineTo(x,y+4);g.lineTo(x-2,y);g.closePath();g.fill();}
       g.restore();
     }
+    function draw3DDropShadow(x,y,rx,ry,alpha=0.38){
+      g.save();
+      const shGrad=g.createRadialGradient(x,y,1,x,y,Math.max(rx,ry));
+      shGrad.addColorStop(0,`rgba(0,0,0,${alpha})`);
+      shGrad.addColorStop(0.55,`rgba(0,0,0,${alpha*0.45})`);
+      shGrad.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=shGrad;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();
+      g.restore();
+    }
+    function drawKuku(p){
+      const bob = 1 + Math.sin((p.walk||0))*.045; g.scale(1, bob);
+      const ca=Math.cos(p.a), sa=Math.sin(p.a);
+      const rec = Math.max(0, p.rec||0);
+      // 3D Leather Boots with Steel Toe and Spurs
+      for(const side of[-1,1]){
+        const bx=side*9, by=14;
+        const bGrad=g.createLinearGradient(bx-4,by-3,bx+4,by+5);
+        bGrad.addColorStop(0,'#78350f');bGrad.addColorStop(0.6,'#451a03');bGrad.addColorStop(1,'#1c0a00');
+        g.fillStyle=bGrad;g.strokeStyle='#1c0a00';g.lineWidth=1.8;
+        g.beginPath();g.roundRect(bx-5,by,10,6.5,2.5);g.fill();g.stroke();
+        // Steel toe cap
+        g.fillStyle='#cbd5e1';g.fillRect(bx-4,by+4,8,1.5);
+        // Brass spur
+        g.fillStyle='#f59e0b';g.beginPath();g.arc(bx-side*4,by+2,1.4,0,Math.PI*2);g.fill();
+      }
+      // Denim trousers
+      g.fillStyle='#1e293b';g.strokeStyle='#0f172a';g.lineWidth=2;
+      g.beginPath();g.roundRect(-12,6,24,10,3);g.fill();g.stroke();
+      // Heavy Western Belt with Embossed Brass Buckle
+      g.fillStyle='#78350f';g.fillRect(-12,6,24,4);
+      const bclGrad=g.createLinearGradient(-3,6,3,10);
+      bclGrad.addColorStop(0,'#fef08a');bclGrad.addColorStop(0.5,'#f59e0b');bclGrad.addColorStop(1,'#b45309');
+      g.fillStyle=bclGrad;g.strokeStyle='#451a03';g.lineWidth=1.2;
+      g.beginPath();g.roundRect(-4,5,8,6,1.5);g.fill();g.stroke();
+      // Outlaw Leather Vest
+      const vestGrad=g.createLinearGradient(-15,-6,15,12);
+      vestGrad.addColorStop(0,'#b45309');vestGrad.addColorStop(0.35,'#9a3412');vestGrad.addColorStop(0.85,'#78350f');vestGrad.addColorStop(1,'#451a03');
+      g.fillStyle=vestGrad;g.strokeStyle='#270e02';g.lineWidth=2.6;
+      g.beginPath();g.arc(0,2,17,0,Math.PI*2);g.fill();g.stroke();
+      // Lapels
+      g.strokeStyle='#d97706';g.lineWidth=1.5;
+      g.beginPath();g.moveTo(-11,-3);g.lineTo(-4,8);g.moveTo(11,-3);g.lineTo(4,8);g.stroke();
+      // Cross-body Leather Bandolier with loaded brass/crimson shells
+      g.save();
+      g.strokeStyle='#451a03';g.lineWidth=3.8;
+      g.beginPath();g.moveTo(-13,-6);g.lineTo(13,9);g.stroke();
+      for(let i=0;i<4;i++){
+        const sx=-8+i*5.2, sy=-3+i*3.2;
+        // Brass base
+        g.fillStyle='#fbbf24';g.fillRect(sx-1.5,sy-2.5,3,2);
+        // Red shell body
+        g.fillStyle='#dc2626';g.fillRect(sx-1.5,sy-0.5,3,3.5);
+      }
+      g.restore();
+      // Cheek feather tufts
+      for(const side of[-1,1]){
+        const tuftGrad=g.createLinearGradient(side*12,-8,side*22,-2);
+        tuftGrad.addColorStop(0,'#f59e0b');tuftGrad.addColorStop(1,'#fef08a');
+        g.fillStyle=tuftGrad;g.strokeStyle='#78350f';g.lineWidth=1.8;
+        g.beginPath();g.moveTo(side*14,-10);g.lineTo(side*22,-4);g.lineTo(side*14,1);g.closePath();g.fill();g.stroke();
+      }
+      // Volumetric Rooster Head
+      const headGrad=g.createRadialGradient(-4,-10,2,0,-6,21);
+      headGrad.addColorStop(0,'#fef08a');headGrad.addColorStop(0.3,'#f59e0b');headGrad.addColorStop(0.85,'#d97706');headGrad.addColorStop(1,'#92400e');
+      g.fillStyle=headGrad;g.strokeStyle='#451a03';g.lineWidth=2.5;
+      g.beginPath();g.arc(0,-6,19,0,Math.PI*2);g.fill();g.stroke();
+      // 3D Rooster Comb (Crest)
+      for(const [cx,cy,cr] of [[-10,-22,6.2],[0,-26,7.8],[10,-22,6.2]]){
+        const combGrad=g.createRadialGradient(cx-1,cy-2,1,cx,cy,cr);
+        combGrad.addColorStop(0,'#fca5a5');combGrad.addColorStop(0.3,'#ef4444');combGrad.addColorStop(0.8,'#b91c1c');combGrad.addColorStop(1,'#7f1d1d');
+        g.fillStyle=combGrad;g.strokeStyle='#450a0a';g.lineWidth=2;
+        g.beginPath();g.arc(cx,cy,cr,0,Math.PI*2);g.fill();g.stroke();
+        // Top specular highlight arc
+        g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;
+        g.beginPath();g.arc(cx,cy,cr-1.5,Math.PI*1.1,Math.PI*1.9);g.stroke();
+      }
+      // Crimson Wattles under beak
+      for(const side of[-1,1]){
+        const wGrad=g.createRadialGradient(side*3,4,1,side*3,4,4.5);
+        wGrad.addColorStop(0,'#f87171');wGrad.addColorStop(0.6,'#dc2626');wGrad.addColorStop(1,'#7f1d1d');
+        g.fillStyle=wGrad;g.strokeStyle='#450a0a';g.lineWidth=1.5;
+        g.beginPath();g.ellipse(side*3.2,4,3.5,5.5,side*0.2,0,Math.PI*2);g.fill();g.stroke();
+      }
+      // Bandit Eyes
+      for(const o of[-6,6]){
+        circ(o,-6,5.5,'#ffffff',1,'#261005');
+        circ(o+ca*2,-6+sa*2,2.8,'#78350f');
+        circ(o+ca*2.3,-6+sa*2.3,1.6,'#000000');
+        circ(o+ca*2.5,-6+sa*2.5,0.9,'#ffffff');
+        // Cocky brow
+        g.strokeStyle='#451a03';g.lineWidth=1.8;
+        g.beginPath();g.moveTo(o-(o>0?4:3),-11);g.lineTo(o+(o>0?3:4),-9);g.stroke();
+      }
+      // 3D Curved Golden Beak
+      g.save();
+      g.translate(ca*13,-5+sa*11);
+      g.rotate(p.a);
+      const beakGrad=g.createLinearGradient(0,-5,13,5);
+      beakGrad.addColorStop(0,'#fdba74');beakGrad.addColorStop(0.4,'#ea580c');beakGrad.addColorStop(1,'#9a3412');
+      g.fillStyle=beakGrad;g.strokeStyle='#431407';g.lineWidth=2;
+      g.beginPath();g.moveTo(0,-5);g.lineTo(13,0);g.lineTo(0,4.5);g.closePath();g.fill();g.stroke();
+      // Nostril line & highlight
+      g.strokeStyle='#ffedd5';g.lineWidth=1;
+      g.beginPath();g.moveTo(2,-2.5);g.lineTo(9,-0.5);g.stroke();
+      g.restore();
+      // 3D Twin-Barrel Heavy Shotgun
+      g.save();
+      const gunRecoil = rec * 16;
+      g.translate(ca*(12-gunRecoil), sa*(12-gunRecoil)+4);
+      g.rotate(p.a);
+      // Walnut Wooden Fore-end
+      const woodGrad=g.createLinearGradient(0,2,0,11);
+      woodGrad.addColorStop(0,'#9a3412');woodGrad.addColorStop(0.5,'#78350f');woodGrad.addColorStop(1,'#451a03');
+      g.fillStyle=woodGrad;g.strokeStyle='#1c0a00';g.lineWidth=2;
+      g.beginPath();g.roundRect(-2,3,14,8,3);g.fill();g.stroke();
+      // Steel Receiver & Hammer
+      g.fillStyle='#334155';g.strokeStyle='#0f172a';g.lineWidth=1.6;
+      g.fillRect(11,3.5,7,7);g.strokeRect(11,3.5,7,7);
+      // Twin Steel Barrels
+      const steelGrad=g.createLinearGradient(0,3,0,11);
+      steelGrad.addColorStop(0,'#94a3b8');steelGrad.addColorStop(0.25,'#ffffff');steelGrad.addColorStop(0.5,'#475569');steelGrad.addColorStop(0.85,'#1e293b');steelGrad.addColorStop(1,'#0f172a');
+      g.fillStyle=steelGrad;g.strokeStyle='#0f172a';g.lineWidth=1.8;
+      g.fillRect(18,2.5,26,9);g.strokeRect(18,2.5,26,9);
+      // Center Rib
+      g.strokeStyle='#0f172a';g.lineWidth=1;
+      g.beginPath();g.moveTo(18,7);g.lineTo(44,7);g.stroke();
+      // Brass Bead Sight
+      g.fillStyle='#fbbf24';g.beginPath();g.arc(42,2,1.8,0,Math.PI*2);g.fill();
+      // Dark Muzzle Bores
+      g.fillStyle='#020617';
+      g.beginPath();g.ellipse(44,4.5,1.4,2,0,0,Math.PI*2);g.ellipse(44,9.5,1.4,2,0,0,Math.PI*2);g.fill();
+      // Smoke wisps when firing
+      if(rec>0.04){
+        g.fillStyle='rgba(255,255,255,.75)';
+        g.beginPath();g.arc(48,5,3.5,0,Math.PI*2);g.arc(52,8,2.5,0,Math.PI*2);g.fill();
+      }
+      g.restore();
+    }
+    function drawDeges(p){
+      const bob = 1 + Math.sin((p.walk||0))*.045; g.scale(1, bob);
+      // Heather-grey tapered fleece joggers
+      for(const side of[-1,1]){
+        const jx=side*7, jy=14;
+        const jogGrad=g.createLinearGradient(jx-side*6,jy-4,jx+side*6,jy+8);
+        jogGrad.addColorStop(0,'#f1f5f9');jogGrad.addColorStop(0.4,'#cbd5e1');jogGrad.addColorStop(1,'#94a3b8');
+        g.fillStyle=jogGrad;g.strokeStyle='#475569';g.lineWidth=2;
+        g.beginPath();g.roundRect(jx-5,jy,10,8,2.5);g.fill();g.stroke();
+        // Charcoal outer side piping
+        g.strokeStyle='#334155';g.lineWidth=1.2;
+        g.beginPath();g.moveTo(jx+side*4.5,jy);g.lineTo(jx+side*4.5,jy+8);g.stroke();
+      }
+      // High-Top Streetwear Sneakers
+      for(const side of[-1,1]){
+        const sx=side*7, sy=20;
+        // White rubber bumper midsole
+        g.fillStyle='#f8fafc';g.strokeStyle='#334155';g.lineWidth=1.5;
+        g.beginPath();g.roundRect(sx-6,sy,12,5.5,2);g.fill();g.stroke();
+        // Black toe cap
+        g.fillStyle='#090d16';g.fillRect(sx-side*2,sy+2,6,3);
+      }
+      // Quilted Puffer Jacket Baffles (4 curved horizontal tiers)
+      const baffles = [[-12,8],[-4,8],[4,8],[12,7.5]];
+      for(const [by,bh] of baffles){
+        const puffGrad=g.createLinearGradient(0,by,0,by+bh);
+        puffGrad.addColorStop(0,'#475569');puffGrad.addColorStop(0.25,'#334155');puffGrad.addColorStop(0.7,'#1e293b');puffGrad.addColorStop(1,'#020617');
+        g.fillStyle=puffGrad;g.strokeStyle='#020617';g.lineWidth=1.8;
+        g.beginPath();g.roundRect(-16,by,32,bh,3.8);g.fill();g.stroke();
+      }
+      // Quilted Puffy Sleeves
+      for(const side of[-1,1]){
+        const slvGrad=g.createLinearGradient(side*12,-6,side*20,10);
+        slvGrad.addColorStop(0,'#475569');slvGrad.addColorStop(0.5,'#1e293b');slvGrad.addColorStop(1,'#020617');
+        g.fillStyle=slvGrad;g.strokeStyle='#020617';g.lineWidth=2.2;
+        g.beginPath();g.roundRect(side>0?14:-21,-6,7,16,3.5);g.fill();g.stroke();
+        // Gathered elastic cuff
+        g.fillStyle='#0f172a';g.fillRect(side>0?14:-21,8,7,2.5);
+      }
+      // Heavy Front Metal Zipper
+      g.strokeStyle='#94a3b8';g.lineWidth=1.8;
+      g.beginPath();g.moveTo(0,-12);g.lineTo(0,18);g.stroke();
+      // Dangling metallic zipper pull tab
+      g.fillStyle='#cbd5e1';g.strokeStyle='#0f172a';g.lineWidth=1;
+      g.beginPath();g.roundRect(-1.5,11,3,6,1);g.fill();g.stroke();
+      // Raised Puffer Hood
+      const hoodGrad=g.createRadialGradient(-4,-12,2,0,-8,20);
+      hoodGrad.addColorStop(0,'#334155');hoodGrad.addColorStop(0.5,'#1e293b');hoodGrad.addColorStop(1,'#090d16');
+      g.fillStyle=hoodGrad;g.strokeStyle='#020617';g.lineWidth=2.6;
+      g.beginPath();g.ellipse(0,-8,18,20,0,0,Math.PI*2);g.fill();g.stroke();
+      // Dark balaclava ski mask covering nose & mouth
+      g.fillStyle='#090d16';g.strokeStyle='#020617';g.lineWidth=2;
+      g.beginPath();g.arc(0,-6,14.5,0,Math.PI*2);g.fill();g.stroke();
+      // Raised hood rim low over forehead
+      g.fillStyle='#1e293b';g.strokeStyle='#020617';g.lineWidth=2;
+      g.beginPath();g.moveTo(-15,-8);g.quadraticCurveTo(-14,-24,0,-27);g.quadraticCurveTo(14,-24,15,-8);g.quadraticCurveTo(7,-6,0,-6);g.quadraticCurveTo(-7,-6,-15,-8);g.closePath();g.fill();g.stroke();
+      // Focused eyes peering through mask opening
+      for(const o of[-6,6]){
+        circ(o,-1,4.5,'#ffffff',1,'#000000');
+        circ(o+Math.cos(p.a)*1.5,-1+Math.sin(p.a)*1.5,2.2,'#0f172a');
+        circ(o+Math.cos(p.a)*1.8,-1+Math.sin(p.a)*1.8,1,'#ffffff');
+      }
+      // Lower mask covering with fabric folds
+      g.fillStyle='#020617';g.strokeStyle='#1e293b';g.lineWidth=1.4;
+      g.beginPath();g.moveTo(-11,5);g.quadraticCurveTo(0,2,11,5);g.lineTo(9,14);g.quadraticCurveTo(0,17,-9,14);g.closePath();g.fill();g.stroke();
+      // 3D Glass Beer Bottle or Smoking Gadget
+      if(p.smokeTimer>0){
+        const breath=performance.now()*.001, handX=Math.cos(p.smokeAim||p.a)*16, handY=Math.sin(p.smokeAim||p.a)*12+5;
+        g.save();g.translate(handX,handY);g.rotate(p.smokeAim||p.a);
+        // Cigarette cylinder
+        g.fillStyle='#f8fafc';g.strokeStyle='#cbd5e1';g.lineWidth=1;
+        g.fillRect(-2,-1.5,10,3);
+        // Tan filter
+        g.fillStyle='#d97706';g.fillRect(-2,-1.5,3,3);
+        // Glowing hot ash with amber halo
+        g.fillStyle='#ff5722';g.shadowColor='#ea580c';g.shadowBlur=8;
+        g.beginPath();g.arc(8,0,1.8,0,Math.PI*2);g.fill();g.shadowBlur=0;
+        // Rising animated smoke plumes
+        for(let j=0;j<3;j++){
+          const rise=((breath*18+j*7)%26), wobble=Math.sin(breath*4+j)*2.2;
+          g.globalAlpha=Math.max(0,.75-rise/34);g.strokeStyle='#e2e8f0';g.lineWidth=1.6;
+          g.beginPath();g.moveTo(4+wobble,-5-rise);g.quadraticCurveTo(8-wobble,-9-rise,4+wobble,-13-rise);g.stroke();
+        }
+        g.restore();
+      } else {
+        g.save();
+        g.translate(Math.cos(p.a)*17, Math.sin(p.a)*14+4);
+        g.rotate(p.a);
+        // Emerald-green/amber glass bottle cylinder
+        const glassGrad=g.createLinearGradient(0,-7,0,10);
+        glassGrad.addColorStop(0,'#10b981');glassGrad.addColorStop(0.3,'#059669');glassGrad.addColorStop(0.8,'#047857');glassGrad.addColorStop(1,'#064e3b');
+        g.fillStyle=glassGrad;g.strokeStyle='#022c22';g.lineWidth=1.6;
+        g.beginPath();g.roundRect(-3,-7,9,18,2.5);g.fill();g.stroke();
+        // Translucent golden beer liquid
+        g.fillStyle='rgba(245, 158, 11, 0.75)';g.fillRect(-1.5,-2,6,11);
+        // Foamy head
+        g.fillStyle='#ffffff';g.fillRect(-1.5,-4,6,2);
+        // Graphic label
+        g.fillStyle='#fef3c7';g.fillRect(-2,1,7,5);g.strokeStyle='#b45309';g.lineWidth=0.8;g.strokeRect(-2,1,7,5);
+        // Crimped metallic crown cap
+        g.fillStyle='#fbbf24';g.fillRect(0,-8.5,3.5,2);
+        // Specular light streak
+        g.strokeStyle='rgba(255,255,255,.65)';g.lineWidth=1;
+        g.beginPath();g.moveTo(0,-6);g.lineTo(0,9);g.stroke();
+        g.restore();
+      }
+    }
+    function drawHacker(p){
+      const bob = 1 + Math.sin((p.walk||0))*.035; g.scale(1, bob);
+      // Cyber Combat Boots with glowing neon-cyan grip soles
+      for(const side of[-1,1]){
+        const bx=side*8, by=14;
+        const bGrad=g.createLinearGradient(bx-5,by-3,bx+5,by+6);
+        bGrad.addColorStop(0,'#334155');bGrad.addColorStop(0.6,'#0f172a');bGrad.addColorStop(1,'#020617');
+        g.fillStyle=bGrad;g.strokeStyle='#020617';g.lineWidth=2;
+        g.beginPath();g.roundRect(bx-5,by,10,7,2.5);g.fill();g.stroke();
+        // Glowing neon grip sole
+        g.fillStyle='#39ffb6';g.fillRect(bx-4.5,by+5.5,9,1.5);
+      }
+      // Tactical Cyber Trench Coat
+      const coatGrad=g.createLinearGradient(-16,-12,16,14);
+      coatGrad.addColorStop(0,'#334155');coatGrad.addColorStop(0.4,'#1e293b');coatGrad.addColorStop(0.85,'#0f172a');coatGrad.addColorStop(1,'#020617');
+      g.fillStyle=coatGrad;g.strokeStyle='#020617';g.lineWidth=2.8;
+      g.beginPath();g.moveTo(-15,-12);g.lineTo(-10,-18);g.lineTo(10,-18);g.lineTo(15,-12);g.lineTo(17,8);g.quadraticCurveTo(0,18,-17,8);g.closePath();g.fill();g.stroke();
+      // Shoulder armor pauldrons
+      for(const side of[-1,1]){
+        g.fillStyle='#0f172a';g.strokeStyle='#39ffb6';g.lineWidth=1.4;
+        g.beginPath();g.roundRect(side>0?12:-18,-12,6,10,2);g.fill();g.stroke();
+      }
+      // Glowing neon-cyan printed circuit traces on chest/lapels
+      g.save();
+      g.strokeStyle='#39ffb6';g.lineWidth=1.5;g.shadowColor='#39ffb6';g.shadowBlur=6;
+      g.beginPath();
+      g.moveTo(-10,-8);g.lineTo(-5,-2);g.lineTo(-5,8);
+      g.moveTo(10,-8);g.lineTo(5,-2);g.lineTo(5,8);
+      g.moveTo(-8,3);g.lineTo(8,3);
+      g.stroke();
+      // Circuit node micro-dots
+      g.fillStyle='#ffffff';
+      for(const [nx,ny] of [[-10,-8],[10,-8],[-5,8],[5,8],[0,3]]){
+        g.beginPath();g.arc(nx,ny,1.4,0,Math.PI*2);g.fill();
+      }
+      g.restore();
+      // Tactical utility belt with data cells
+      g.fillStyle='#090d16';g.strokeStyle='#334155';g.lineWidth=1.5;
+      g.beginPath();g.roundRect(-13,7,26,5,1.5);g.fill();g.stroke();
+      // Belt battery status LED
+      g.fillStyle='#39ffb6';g.beginPath();g.arc(0,9.5,1.5,0,Math.PI*2);g.fill();
+      // Sleek tech hood drawn over head
+      const hGrad=g.createRadialGradient(-4,-14,2,0,-10,20);
+      hGrad.addColorStop(0,'#334155');hGrad.addColorStop(0.5,'#1e293b');hGrad.addColorStop(1,'#020617');
+      g.fillStyle=hGrad;g.strokeStyle='#020617';g.lineWidth=2.6;
+      g.beginPath();g.ellipse(0,-11,16,18,0,0,Math.PI*2);g.fill();g.stroke();
+      // Cyan inner hood rim glow
+      g.strokeStyle='rgba(57,255,182,0.45)';g.lineWidth=1.2;
+      g.beginPath();g.arc(0,-11,14.5,Math.PI*0.8,Math.PI*2.2);g.stroke();
+      // Tactical rebreather / cyber-mask over mouth
+      g.fillStyle='#090d16';g.strokeStyle='#020617';g.lineWidth=2;
+      g.beginPath();g.moveTo(-10,-5);g.lineTo(10,-5);g.lineTo(8,4);g.lineTo(-8,4);g.closePath();g.fill();g.stroke();
+      // Intake grille lines
+      g.strokeStyle='#334155';g.lineWidth=1;
+      for(const gx of[-5,-1.5,2,5.5]){
+        g.beginPath();g.moveTo(gx,-3);g.lineTo(gx,2);g.stroke();
+      }
+      // Holographic Cyber Visor across eyes
+      g.save();
+      g.fillStyle='rgba(15,23,42,0.85)';g.strokeStyle='#39ffb6';g.lineWidth=1.8;
+      g.shadowColor='#39ffb6';g.shadowBlur=8;
+      g.beginPath();g.roundRect(-13,-13,26,8,2.5);g.fill();g.stroke();
+      g.shadowBlur=0;
+      // Scrolling HUD telemetry & binary data
+      g.fillStyle='#39ffb6';g.font='bold 4px monospace';
+      g.fillText('0101',-10,-8);g.fillText('SYS',3,-8);
+      // Reticle targeting dots
+      g.fillStyle='#ffffff';
+      g.beginPath();g.arc(-3,-9,1,0,Math.PI*2);g.arc(1,-9,1,0,Math.PI*2);g.fill();
+      g.restore();
+      // Left Arm: Bionic Articulated Gauntlet
+      const bgGrad=g.createLinearGradient(-18,-2,-11,6);
+      bgGrad.addColorStop(0,'#94a3b8');bgGrad.addColorStop(0.5,'#475569');bgGrad.addColorStop(1,'#0f172a');
+      g.fillStyle=bgGrad;g.strokeStyle='#020617';g.lineWidth=1.6;
+      g.beginPath();g.roundRect(-20,0,7,12,2.5);g.fill();g.stroke();
+      // Glowing power conduit line
+      g.strokeStyle='#39ffb6';g.lineWidth=1.2;
+      g.beginPath();g.moveTo(-17,1);g.lineTo(-17,10);g.stroke();
+      // Right Hand: Tactical Military Cyber-Deck Terminal
+      g.save();
+      g.translate(Math.cos(p.a)*15, Math.sin(p.a)*12+14);
+      g.rotate(p.a);
+      // Terminal Frame
+      const deckGrad=g.createLinearGradient(-11,-5,12,5);
+      deckGrad.addColorStop(0,'#334155');deckGrad.addColorStop(0.5,'#1e293b');deckGrad.addColorStop(1,'#090d16');
+      g.fillStyle=deckGrad;g.strokeStyle='#39ffb6';g.lineWidth=1.6;
+      g.beginPath();g.roundRect(-11,-5,22,10,2);g.fill();g.stroke();
+      // High-res glowing terminal screen
+      g.fillStyle='#064e3b';g.fillRect(-8,-3.5,16,7);
+      g.strokeStyle='#39ffb6';g.lineWidth=0.8;g.strokeRect(-8,-3.5,16,7);
+      // Terminal code
+      g.fillStyle='#39ffb6';g.font='bold 4px monospace';
+      g.fillText('ROOT',-6,1);
+      // Antenna
+      g.strokeStyle='#94a3b8';g.lineWidth=1.2;
+      g.beginPath();g.moveTo(9,-3);g.lineTo(13,-6);g.stroke();
+      g.fillStyle='#39ffb6';g.beginPath();g.arc(13,-6,1,0,Math.PI*2);g.fill();
+      g.restore();
+    }
+    function draw3DHackerDrone(p, now){
+      if(me && gameMode!=='showdown' && p.t===me.t){
+        g.save();
+        g.strokeStyle='rgba(57,255,182,.22)';g.fillStyle='rgba(57,255,182,.035)';
+        g.lineWidth=2;g.beginPath();g.arc(p.hackerDroneX,p.hackerDroneY,p.k.rng,0,Math.PI*2);g.fill();g.stroke();
+        g.restore();
+      }
+      g.save();
+      g.translate(p.hackerDroneX, p.hackerDroneY);
+      // Soft Ground Drop Shadow
+      draw3DDropShadow(0, 16, 20, 10, 0.45);
+      // Hover bob
+      const hoverBob = Math.sin(now * 4) * 2.5;
+      g.translate(0, hoverBob);
+
+      // Status indicator / holographic projector
+      if(p.hackerDroneParked){
+        // PARKED HOLOGRAPHIC RADAR BEACON
+        g.save();
+        g.strokeStyle='rgba(57,255,182,0.45)';g.lineWidth=1.5;
+        g.setLineDash([4,4]);
+        g.beginPath();g.arc(0,16,18,0,Math.PI*2);g.stroke();
+        g.setLineDash([]);
+        // Crosshairs
+        g.beginPath();g.moveTo(-18,16);g.lineTo(18,16);g.moveTo(0,4);g.lineTo(0,28);g.stroke();
+        g.fillStyle='#39ffb6';g.font='bold 6px monospace';g.textAlign='center';
+        g.fillText('PARKED',0,35);
+        g.restore();
+      } else {
+        // FOLLOWING ION THRUSTER EXHAUSTS
+        g.save();
+        g.fillStyle='rgba(57,255,182,0.6)';g.shadowColor='#39ffb6';g.shadowBlur=8;
+        const thrusterLen = 4 + Math.sin(now * 20) * 2;
+        g.beginPath();g.ellipse(0, 10 + thrusterLen, 3, thrusterLen, 0, 0, Math.PI*2);g.fill();
+        g.restore();
+      }
+
+      // 4 Carbon-Fiber Rotor Pylons (Arms)
+      const armCoords = [[-14,-10], [14,-10], [-14,10], [14,10]];
+      g.strokeStyle='#0f172a';g.lineWidth=3.5;
+      for(const [ax,ay] of armCoords){
+        g.beginPath();g.moveTo(0,0);g.lineTo(ax,ay);g.stroke();
+      }
+      g.strokeStyle='#39ffb6';g.lineWidth=1.2;
+      for(const [ax,ay] of armCoords){
+        g.beginPath();g.moveTo(0,0);g.lineTo(ax*0.7,ay*0.7);g.stroke();
+      }
+
+      // Spinning 3D Rotor Blur Discs & Motor Bells
+      const spinAngle = now * 45;
+      for(let i=0;i<armCoords.length;i++){
+        const [ax,ay] = armCoords[i];
+        // Motor Bell
+        const motorGrad=g.createRadialGradient(ax-1,ay-1,1,ax,ay,4.5);
+        motorGrad.addColorStop(0,'#94a3b8');motorGrad.addColorStop(0.6,'#334155');motorGrad.addColorStop(1,'#090d16');
+        g.fillStyle=motorGrad;g.strokeStyle='#020617';g.lineWidth=1.2;
+        g.beginPath();g.arc(ax,ay,4.5,0,Math.PI*2);g.fill();g.stroke();
+        // Translucent Propeller Blur Disc
+        g.save();
+        g.translate(ax,ay);
+        g.fillStyle='rgba(57,255,182,0.22)';
+        g.beginPath();g.arc(0,0,9,0,Math.PI*2);g.fill();
+        // Spinning blade highlights
+        g.rotate(spinAngle * (i%2?1:-1) + i*1.2);
+        g.strokeStyle='#ffffff';g.lineWidth=1.4;
+        g.beginPath();g.moveTo(-8,0);g.lineTo(8,0);g.stroke();
+        // Neon blade tip glow
+        g.fillStyle='#39ffb6';
+        g.beginPath();g.arc(-8,0,1.2,0,Math.PI*2);g.arc(8,0,1.2,0,Math.PI*2);g.fill();
+        g.restore();
+      }
+
+      // Sculpted Hexagonal Carbon-Composite Chassis
+      const chassisGrad=g.createLinearGradient(-13,-9,13,9);
+      chassisGrad.addColorStop(0,'#334155');chassisGrad.addColorStop(0.45,'#1e293b');chassisGrad.addColorStop(0.85,'#0f172a');chassisGrad.addColorStop(1,'#020617');
+      g.fillStyle=chassisGrad;g.strokeStyle='#020617';g.lineWidth=2.4;
+      g.beginPath();
+      g.moveTo(-12,-6);g.lineTo(-6,-10);g.lineTo(6,-10);g.lineTo(12,-6);
+      g.lineTo(12,6);g.lineTo(6,10);g.lineTo(-6,10);g.lineTo(-12,6);
+      g.closePath();g.fill();g.stroke();
+      // Stealth Bevel Edge Lines
+      g.strokeStyle='#39ffb6';g.lineWidth=1.4;
+      g.shadowColor='#39ffb6';g.shadowBlur=p.hackerDroneControl?12:6;
+      g.beginPath();
+      g.moveTo(-8,-4);g.lineTo(0,-7);g.lineTo(8,-4);g.lineTo(8,4);g.lineTo(0,7);g.lineTo(-8,4);g.closePath();
+      g.stroke();
+      g.shadowBlur=0;
+
+      // Central Optical Camera Turret / Sensor Eye
+      const eyeGrad=g.createRadialGradient(-1,-1,1,0,0,5);
+      eyeGrad.addColorStop(0,'#e0f2fe');eyeGrad.addColorStop(0.4,'#38bdf8');eyeGrad.addColorStop(0.85,'#0284c7');eyeGrad.addColorStop(1,'#0c4a6e');
+      g.fillStyle=eyeGrad;g.strokeStyle='#020617';g.lineWidth=1.5;
+      g.beginPath();g.arc(0,0,4.8,0,Math.PI*2);g.fill();g.stroke();
+      // Aperture highlight spot
+      g.fillStyle='#ffffff';
+      g.beginPath();g.arc(-1.5,-1.5,1.2,0,Math.PI*2);g.fill();
+
+      // Piloting HUD reticle when player is piloting
+      if(p.hackerDroneControl){
+        g.strokeStyle='#39ffb6';g.lineWidth=1.8;
+        g.setLineDash([6,3]);
+        g.beginPath();g.arc(0,0,24,0,Math.PI*2);g.stroke();
+        g.setLineDash([]);
+        g.fillStyle='#39ffb6';g.font='bold 7px monospace';g.textAlign='center';
+        g.fillText('PILOTING',0,-18);
+      }
+      g.restore();
+    }
     function drawP(p,frameTime=performance.now()/1000){
       
       const v = p.preview || p.human || gameMode=='showdown' || gameMode==='duo' || sees(0,p); if(!v) return;
@@ -2781,7 +3486,16 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const waterHopLift=p.ramuWaterHop>0?Math.sin(Math.max(0,Math.min(1,1-p.ramuWaterHop/.42))*Math.PI)*28:0;
       g.save(); g.translate(p.x, p.y-(p.h||0)-waterHopLift);
       if(!p.alive){ const u=p.dt/.9; if(u>1){ g.restore(); return; } g.translate(0,-Math.sin(u*Math.PI)*34); g.rotate(u*14); g.scale(1-u*.6, 1-u*.6); g.globalAlpha=1-u; }
-      else { g.fillStyle='#0004'; g.beginPath(); g.ellipse(0,14,18,8,0,0,6.283); g.fill(); }
+      else {
+        const shGrad=g.createRadialGradient(0,14,2,0,14,22);
+        shGrad.addColorStop(0,'rgba(0,0,0,0.52)');
+        shGrad.addColorStop(0.5,'rgba(0,0,0,0.25)');
+        shGrad.addColorStop(1,'rgba(0,0,0,0)');
+        g.fillStyle=shGrad;
+        g.beginPath();
+        g.ellipse(0,14,22,10,0,0,Math.PI*2);
+        g.fill();
+      }
       g.save();
       // Removed the extra green outer circle; keep the Super-ready ring and team indicator.
       if(p.sc >= 1){
@@ -2803,84 +3517,12 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         g.beginPath(); g.ellipse(0,2,27+Math.sin(Date.now()*.012)*3,35+Math.sin(Date.now()*.015)*5,0,0,Math.PI*2); g.stroke(); g.restore();
       }
       if(ramuLifting){const lift=Math.max(0,Math.min(1,1-p.ramuDiveLift/.22));g.globalAlpha=Math.max(0,1-lift);g.translate(0,-lift*150);g.scale(1-lift*.98,1-lift*.98);}
-      if(p.b === 'hacker'){
-        const bob=1+Math.sin(p.walk)*.025;g.scale(1,bob);
-        g.fillStyle='#151725';g.strokeStyle='#070812';g.lineWidth=2.8;g.beginPath();g.moveTo(-13,7);g.lineTo(-10,18);g.lineTo(-3,20);g.lineTo(-2,8);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(3,8);g.lineTo(10,18);g.lineTo(15,17);g.lineTo(12,5);g.closePath();g.fill();g.stroke();
-        g.fillStyle='#202335';g.strokeStyle='#090b16';g.lineWidth=3;g.beginPath();g.moveTo(-16,-12);g.quadraticCurveTo(-23,-9,-20,2);g.lineTo(-15,10);g.lineTo(-12,5);g.lineTo(-13,-5);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(16,-12);g.quadraticCurveTo(23,-9,20,2);g.lineTo(15,10);g.lineTo(12,5);g.lineTo(13,-5);g.closePath();g.fill();g.stroke();
-        g.beginPath();g.moveTo(-14,-15);g.lineTo(-9,-20);g.lineTo(9,-20);g.lineTo(14,-14);g.lineTo(16,8);g.quadraticCurveTo(0,18,-16,8);g.closePath();g.fill();g.stroke();g.save();g.beginPath();g.roundRect(-13,-13,26,27,5);g.clip();for(let yy=-10;yy<15;yy+=5){g.strokeStyle='#41445c';g.lineWidth=2;g.beginPath();g.moveTo(-17,yy);g.quadraticCurveTo(0,yy+2,17,yy);g.stroke();}g.strokeStyle='#39ffb6';g.lineWidth=1.6;g.beginPath();g.moveTo(8,-7);g.lineTo(8,10);g.stroke();g.restore();
-        g.fillStyle='#141522';g.strokeStyle='#080912';g.lineWidth=2.5;g.beginPath();g.ellipse(0,-12,16,18,0,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#d2a6ef';g.beginPath();g.moveTo(-13,-18);g.lineTo(-8,-29);g.lineTo(-2,-22);g.lineTo(4,-31);g.lineTo(7,-22);g.lineTo(14,-26);g.lineTo(13,-12);g.closePath();g.fill();g.stroke();
-        g.fillStyle='#9aa3bb';g.strokeStyle='#070812';g.lineWidth=2;g.beginPath();g.roundRect(-13,-14,26,9,3);g.fill();g.stroke();g.fillStyle='#39ffb6';g.shadowColor='#39ffb6';g.shadowBlur=8;g.fillRect(-9,-11,7,2);g.fillRect(2,-11,7,2);g.shadowBlur=0;g.fillStyle='#111522';g.strokeStyle='#070812';g.lineWidth=2;g.beginPath();g.moveTo(-10,-5);g.lineTo(10,-5);g.lineTo(8,4);g.lineTo(-8,4);g.closePath();g.fill();g.stroke();
-        g.fillStyle='#11131e';g.strokeStyle='#39ffb6';g.lineWidth=2;g.beginPath();g.roundRect(-17,5,34,17,5);g.fill();g.stroke();g.fillStyle='#292d42';g.fillRect(-12,8,24,10);g.strokeStyle='#b9c5d9';g.lineWidth=1;for(let yy=10;yy<17;yy+=3){g.beginPath();g.moveTo(-10,yy);g.lineTo(10,yy);g.stroke();}g.fillStyle='#39ffb6';g.fillRect(-2,7,4,12);
-        g.save();g.translate(Math.cos(p.a)*15,Math.sin(p.a)*12+16);g.rotate(p.a);g.fillStyle='#111522';g.strokeStyle='#39ffb6';g.lineWidth=2;g.beginPath();g.moveTo(-11,-5);g.lineTo(10,-5);g.lineTo(13,4);g.lineTo(-13,4);g.closePath();g.fill();g.stroke();g.fillStyle='#163b38';g.fillRect(-8,-4,16,6);g.fillStyle='#39ffb6';g.font='bold 4px monospace';g.fillText('ROOT',-5,0);g.restore();
-      }
+      if(p.b === 'hacker') drawHacker(p);
       else if(p.b == 'shachi') drawSh(p);
       else if(p.b == 'saiyan') drawSa(p);
       else if(p.b === 'ramu'){if(p.preview)drawRamu(p,frameTime);else{drawRamuCached(p,frameTime);drawRamuHandsOverlay(p);}if(p.ramuShieldTimer>0)drawRamuShield();}
-      else if(p.b === 'deges') {
-        const bob=1+Math.sin(p.walk)*.045; g.scale(1,bob);
-        // Broad Saiyan fighter build in the reference outfit: plain black hooded puffer, grey joggers, black mask.
-        // Joggers and shoes first, tucked under the jacket.
-        g.fillStyle='#aeb2b8';g.strokeStyle='#42464d';g.lineWidth=2;
-        g.beginPath();g.moveTo(-12,9);g.lineTo(-2,10);g.lineTo(-4,21);g.lineTo(-15,21);g.closePath();g.fill();g.stroke();
-        g.beginPath();g.moveTo(2,10);g.lineTo(12,9);g.lineTo(15,21);g.lineTo(4,21);g.closePath();g.fill();g.stroke();
-        g.strokeStyle='#d5d7db';g.lineWidth=1.4;g.beginPath();g.moveTo(-8,13);g.lineTo(-10,19);g.moveTo(8,13);g.lineTo(10,19);g.stroke();
-        g.fillStyle='#111318';g.strokeStyle='#050609';g.lineWidth=2;
-        g.beginPath();g.roundRect(-16,19,13,7,3);g.roundRect(3,19,13,7,3);g.fill();g.stroke();
-        g.fillStyle='#dddfe2';g.fillRect(-15,24,12,2);g.fillRect(4,24,12,2);
-        // Puffy sleeves and torso create the stocky, powerful Goku-like silhouette under the street jacket.
-        g.fillStyle='#1a1c21';g.strokeStyle='#07080a';g.lineWidth=3;
-        g.beginPath();g.moveTo(-17,-8);g.quadraticCurveTo(-23,-5,-19,4);g.lineTo(-16,12);g.lineTo(-11,9);g.lineTo(-12,-5);g.closePath();g.fill();g.stroke();
-        g.beginPath();g.moveTo(17,-8);g.quadraticCurveTo(23,-5,19,4);g.lineTo(16,12);g.lineTo(11,9);g.lineTo(12,-5);g.closePath();g.fill();g.stroke();
-        g.beginPath();g.moveTo(-15,-12);g.lineTo(-11,-17);g.lineTo(11,-17);g.lineTo(15,-12);g.lineTo(17,7);g.lineTo(14,18);g.quadraticCurveTo(0,22,-14,18);g.lineTo(-17,7);g.closePath();g.fill();g.stroke();
-        // Glossy padded channels, all black/charcoal with no flag or bright emblems.
-        g.save();g.beginPath();g.roundRect(-15,-13,30,32,6);g.clip();
-        for(let y=-10;y<19;y+=6){g.strokeStyle='#383b42';g.lineWidth=1.8;g.beginPath();g.moveTo(-19,y);g.quadraticCurveTo(0,y+2,19,y);g.stroke();}
-        g.strokeStyle='#101216';g.lineWidth=2;g.beginPath();g.moveTo(0,-17);g.lineTo(0,21);g.stroke();
-        g.restore();
-        g.fillStyle='#777b82';g.fillRect(-19,5,5,2);g.fillRect(14,5,5,2);
-        g.fillStyle='#bfc2c7';g.fillRect(-.7,8,1.4,7);g.fillStyle='#d2ad57';g.beginPath();g.arc(0,15,1.7,0,Math.PI*2);g.fill();
-        // Raised hood covers the hair and ears; only Saiyan-style focused eyes show above the mask.
-        g.fillStyle='#111318';g.strokeStyle='#050609';g.lineWidth=2.5;
-        g.beginPath();g.ellipse(0,-8,18,20,0,0,Math.PI*2);g.fill();g.stroke();
-        g.fillStyle='#e5b38c';g.strokeStyle='#79523b';g.lineWidth=1.6;
-        g.beginPath();g.arc(0,-6,15,0,Math.PI*2);g.fill();g.stroke();
-        // The raised hood folds low over the forehead while leaving the eyes clear.
-        g.fillStyle='#17191e';g.strokeStyle='#050609';g.lineWidth=2;
-        g.beginPath();g.moveTo(-15,-8);g.quadraticCurveTo(-14,-24,0,-27);g.quadraticCurveTo(14,-24,15,-8);g.quadraticCurveTo(7,-6,0,-6);g.quadraticCurveTo(-7,-6,-15,-8);g.closePath();g.fill();g.stroke();
-        // Match Saiyan's eye geometry exactly, shifted 2 px lower inside the hood opening.
-        for(const o of[-6,6]){
-          circ(o,-1,4.5,'#fff',1,'#000');
-          circ(o+Math.cos(p.a)*1.5,-1+Math.sin(p.a)*1.5,2.2,'#000');
-        }
-        // Black face covering over nose and mouth, with subtle fabric pleats.
-        g.fillStyle='#090b0f';g.strokeStyle='#050609';g.lineWidth=1.8;
-        g.beginPath();g.moveTo(-12,6);g.quadraticCurveTo(0,3,12,6);g.lineTo(10,14);g.quadraticCurveTo(0,17,-10,14);g.closePath();g.fill();g.stroke();
-        g.strokeStyle='#4c5058';g.lineWidth=1;g.beginPath();g.moveTo(-7,9);g.lineTo(7,9);g.moveTo(-6,12);g.lineTo(6,12);g.stroke();
-        // Hood rim frames the same-sized fighter face and hides ears and hair.
-        g.strokeStyle='#34373e';g.lineWidth=2.2;g.beginPath();g.arc(0,-8,16.5,Math.PI*1.08,Math.PI*1.92);g.stroke();
-        if(p.smokeTimer>0){
-          const breath=performance.now()*.001,handX=Math.cos(p.smokeAim||p.a)*16,handY=Math.sin(p.smokeAim||p.a)*12+5;
-          g.save();g.translate(handX,handY);g.rotate(p.smokeAim||p.a);
-          g.strokeStyle='#e5e7eb';g.lineWidth=2;g.beginPath();g.moveTo(-3,0);g.lineTo(8,0);g.stroke();
-          g.fillStyle='#fb923c';g.shadowColor='#ff7a22';g.shadowBlur=6;g.beginPath();g.arc(9,0,1.8,0,Math.PI*2);g.fill();g.shadowBlur=0;
-          for(let j=0;j<3;j++){const rise=((breath*18+j*7)%26),wobble=Math.sin(breath*4+j)*2;g.globalAlpha=Math.max(0,.7-rise/36);g.strokeStyle='#e5e7eb';g.lineWidth=1.5;g.beginPath();g.moveTo(4+wobble,-5-rise);g.quadraticCurveTo(8-wobble,-9-rise,4+wobble,-13-rise);g.stroke();}g.restore();
-        }else{
-          g.save();g.translate(Math.cos(p.a)*17,Math.sin(p.a)*14+4);g.rotate(p.a);
-          g.strokeStyle='#e8b34a';g.lineWidth=2;g.beginPath();g.arc(5,1,5,-Math.PI/2,Math.PI/2);g.stroke();
-          g.fillStyle='#b8792f';g.strokeStyle='#563616';g.lineWidth=1.8;g.beginPath();g.roundRect(-3,-7,9,17,2);g.fill();g.stroke();
-          g.fillStyle='#f8dc91';g.fillRect(-2,-5,7,3);g.fillStyle='#f3c34f';g.fillRect(-1,0,5,7);
-          g.fillStyle='#fff8e7';g.beginPath();g.ellipse(1,-7,4.4,2,0,0,Math.PI*2);g.fill();g.restore();
-        }
-      }
-      else {
-        const bob = 1 + Math.sin(p.walk)*.05; g.scale(1, bob);
-        circ(-17,2,7,'#f2c200',1); circ(17,2,7,'#f2c200',1); circ(0,0,19,'#ffd21f',1);
-        for(const o of[-7,0,7]) circ(o,-19,5,'#e8262b',1);
-        const ca=Math.cos(p.a), sa=Math.sin(p.a);
-        for(const o of[-6,6]){ circ(o,-4,5.5,'#fff',1); circ(o+ca*2,-4+sa*2,2.4,'#000'); }
-        g.save(); g.translate(ca*14, sa*14+4); g.rotate(p.a); g.fillStyle='#ff8a1c'; g.strokeStyle='#000'; g.lineWidth=2; g.beginPath(); g.moveTo(0,-4); g.lineTo(9,0); g.lineTo(0,4); g.closePath(); g.fill(); g.stroke(); g.restore();
-        g.save(); g.rotate(p.a); const rc=Math.max(0,p.rec)*50; g.fillStyle='#6b3f1d'; g.strokeStyle='#000'; g.lineWidth=2.5; g.fillRect(2-rc,4,16,9); g.strokeRect(2-rc,4,16,9); g.fillStyle='#555'; g.fillRect(16-rc,5,24,7); g.strokeRect(16-rc,5,24,7); g.fillStyle='#999'; g.fillRect(36-rc,3,6,11); g.restore();
-      }
+      else if(p.b === 'deges') drawDeges(p);
+      else drawKuku(p);
       if(p.frozenTimer>0&&p.alive){g.save();g.globalAlpha=.55+.2*Math.sin(performance.now()*.018);g.strokeStyle='#9bf3ff';g.lineWidth=2;g.beginPath();g.ellipse(0,1,24,31,0,0,Math.PI*2);g.stroke();for(let i=0;i<4;i++){const a=performance.now()*.001+i*Math.PI/2;g.fillStyle='#e7fdff';g.beginPath();g.moveTo(Math.cos(a)*23,Math.sin(a)*30);g.lineTo(Math.cos(a)*18-2,Math.sin(a)*25);g.lineTo(Math.cos(a)*18+2,Math.sin(a)*25);g.closePath();g.fill();}g.restore();}
       if(p.burnTimer>0&&p.alive){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const a=performance.now()*.006+i*2.4,r=13+(i%3)*4,x=Math.cos(a)*r,y=7+Math.sin(a*1.2)*13;g.globalAlpha=.45+.4*(.5+.5*Math.sin(a));g.fillStyle=i%2?'#ff5a1f':'#ffd166';g.beginPath();g.moveTo(x-2,y+4);g.quadraticCurveTo(x-4,y-1,x+Math.sin(a)*2,y-8);g.quadraticCurveTo(x+5,y-1,x+2,y+4);g.closePath();g.fill();}g.restore();}
       // Make a charged Kamehameha visible on every brawler, including remotely controlled bots.
@@ -2931,10 +3573,10 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         const grad=g.createLinearGradient(bx,by,bx+bw,by);grad.addColorStop(0,'#ffe88b');grad.addColorStop(.48,'#ff8a24');grad.addColorStop(1,'#dc2626');
         g.fillStyle=grad;g.beginPath();g.roundRect(bx,by,bw*energy,bh,4);g.fill();
         tx(p.fireLock>0?'LOCK · '+p.fireLock.toFixed(1)+'s':'FLAME',p.x,by+22,10,p.fireLock>0?'#ffe6e6':'#ffca70');
-      }else if(p===me&&p.k.mode!==0){
+      }else if((p===me||(me?.b==='hacker'&&hackerHackTimer>0&&p===hackerHackTarget))&&p.k.mode!==0){
         for(let i=0;i<3;i++){
           const f=Math.max(0,Math.min(1,p.am-i));
-          g.fillStyle='#000';g.fillRect(p.x-24+i*17,p.y+27,15,7);g.fillStyle='#555';g.fillRect(p.x-23+i*17,p.y+28,13,5);g.fillStyle=p.b==='ramu'&&p.ramuMode==='ice'?'#74eaff':'#ff9a1c';g.fillRect(p.x-23+i*17,p.y+28,13*f,5);
+          g.fillStyle='#000';g.fillRect(p.x-24+i*17,p.y+27,15,7);g.fillStyle='#555';g.fillRect(p.x-23+i*17,p.y+28,13,5);g.fillStyle=p.b==='ramu'&&p.ramuMode==='ice'?'#74eaff':(p.b==='hacker'?'#39ffb6':'#ff9a1c');g.fillRect(p.x-23+i*17,p.y+28,13*f,5);
         }
       }
     }
@@ -3074,16 +3716,37 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     function draw(){
       try {
         const th=currentTheme();
-        z = Math.min(W/(19*T), H/(10.5*T)); const vw = W/z, vh = H/z, tg = me.alive ? me : (P.find(p=>p.alive)||me);
+        z = Math.min(W/(19*T), H/(10.5*T)); const vw = W/z, vh = H/z;
+        const controlling = me?.b==='hacker' && hackerHackTimer>0 && hackerHackTarget?.alive;
+        const tg = controlling ? hackerHackTarget : (me.alive ? me : (P.find(p=>p.alive)||me));
         const cx = vw>=MW*T ? (MW*T-vw)/2 : Math.max(0, Math.min(MW*T-vw, tg.x-vw/2)), cy = vh>=MH*T ? (MH*T-vh)/2 : Math.max(0, Math.min(MH*T-vh, tg.y-vh/2));
         cam.x += (cx-cam.x)*.2; cam.y += (cy-cam.y)*.2;
         g.setTransform(1,0,0,1,0,0); g.fillStyle=th.bg; g.fillRect(0,0,cv.width,cv.height);
         g.setTransform(DPR*z, 0, 0, DPR*z, (-cam.x*z + (Math.random()-.5)*shake)*DPR, (-cam.y*z + (Math.random()-.5)*shake)*DPR);
         const now = performance.now()/1000;
         drawArenaTerrain(now);
-        for(const p of P)if(p.b==='hacker'&&p.alive){if(me&&gameMode!=='showdown'&&p.t===me.t){g.save();g.strokeStyle='rgba(57,255,182,.22)';g.fillStyle='rgba(57,255,182,.035)';g.lineWidth=2;g.beginPath();g.arc(p.hackerDroneX,p.hackerDroneY,p.k.rng,0,Math.PI*2);g.fill();g.stroke();g.restore();}g.save();g.translate(p.hackerDroneX,p.hackerDroneY);g.shadowColor='#39ffb6';g.shadowBlur=14;g.fillStyle='#102a29';g.strokeStyle='#39ffb6';g.lineWidth=2;g.beginPath();g.roundRect(-13,-8,26,16,5);g.fill();g.stroke();g.shadowBlur=0;g.fillStyle='#b4fff0';g.fillRect(-5,-3,10,6);g.strokeStyle='#39ffb6';for(const d of [-1,1]){g.beginPath();g.moveTo(d*8,-5);g.lineTo(d*18,-12);g.moveTo(d*8,5);g.lineTo(d*18,12);g.stroke();g.beginPath();g.arc(d*19,-13,4,0,Math.PI*2);g.arc(d*19,13,4,0,Math.PI*2);g.stroke();}g.restore();}
+        for(const p of P)if(p.b==='hacker'&&p.alive){draw3DHackerDrone(p, now);}
         if(me?.b==='hacker'&&hackerSelectedTarget?.alive){g.save();g.strokeStyle='#39ffb6';g.lineWidth=3;g.setLineDash([7,5]);g.beginPath();g.arc(hackerSelectedTarget.x,hackerSelectedTarget.y,28,0,Math.PI*2);g.stroke();g.setLineDash([]);g.fillStyle='#39ffb6';g.font='bold 12px monospace';g.fillText('TARGET LOCKED',hackerSelectedTarget.x-43,hackerSelectedTarget.y-36);g.restore();}
-        if(hackerBinaryRain>0||(me?.hackedById&&me.hackUntil>Date.now())){const remain=hackerBinaryRain>0?hackerBinaryRain:Math.max(0,(me.hackUntil-Date.now())/1000);g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(0,10,18,.72)';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#39ffb6';g.font='bold 17px monospace';g.textAlign='center';g.fillText('SYSTEM TAKEOVER // '+remain.toFixed(1)+'s',cv.width/2,cv.height*.18);for(let i=0;i<70;i++){const x=(i*137)%cv.width,y=((performance.now()/12+i*61)%cv.height);g.fillText(i%2?'1':'0',x,y);}g.restore();}
+        if(hackerBinaryRain>0||(me?.hackedById&&me.hackUntil>Date.now())){
+          const remain=hackerBinaryRain>0?hackerBinaryRain:Math.max(0,(me.hackUntil-Date.now())/1000);
+          const victim=me?.b==='hacker'?hackerHackTarget:P.find(q=>(q.netId||q.id)===me?.hackedById);
+          g.save();g.setTransform(1,0,0,1,0,0);
+          g.fillStyle='rgba(0,10,18,.75)';g.fillRect(0,0,cv.width,cv.height);
+          g.fillStyle='#39ffb6';g.font='bold 19px monospace';g.textAlign='center';
+          g.fillText('SYSTEM TAKEOVER // '+remain.toFixed(1)+'s',cv.width/2,cv.height*.14);
+          for(let i=0;i<80;i++){const x=(i*137)%cv.width,y=((performance.now()/12+i*61)%cv.height);g.fillText(i%2?'1':'0',x,y);}
+          if(victim){
+            const cardW=360,cardH=82,cardX=(cv.width-cardW)/2,cardY=60;
+            g.fillStyle='#0b132bcc';g.strokeStyle='#39ffb6';g.lineWidth=2.5;
+            g.beginPath();g.roundRect(cardX,cardY,cardW,cardH,12);g.fill();g.stroke();
+            g.fillStyle='#fff';g.font='bold 14px monospace';g.textAlign='left';
+            g.fillText('HIJACKED: '+(victim.name||'TARGET')+' ('+victim.b.toUpperCase()+')',cardX+16,cardY+24);
+            g.fillStyle='#39ffb6';g.font='12px monospace';
+            g.fillText('HP: '+Math.round(victim.hp)+'/'+Math.round(victim.mh)+' | AMMO: '+Math.round(victim.am||0)+'/3',cardX+16,cardY+46);
+            g.fillText('SUPER: '+Math.round((victim.sc||0)*100)+'% | GADGET: '+(victim.gcd<=0?'READY':(victim.gcd).toFixed(1)+'s'),cardX+16,cardY+66);
+          }
+          g.restore();
+        }
         if(gasDist > 0){
           g.fillStyle='rgba(34, 197, 94, 0.45)'; g.fillRect(0, 0, MW*T, gasDist*T); g.fillRect(0, (MH-gasDist)*T, MW*T, gasDist*T);
           g.fillRect(0, gasDist*T, gasDist*T, (MH-gasDist*2)*T); g.fillRect((MW-gasDist)*T, gasDist*T, gasDist*T, (MH-gasDist*2)*T);
@@ -3398,7 +4061,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         if(!state || !state.id) return;
         const p=P.find(q=>q.netId===state.id);
         if(!p) return;
-        if(p===me){if(p.b==='hacker'&&Number.isFinite(state.hackerAmmo))p.am=Math.max(0,Math.min(2,state.hackerAmmo));if(p.b==='hacker'&&Number.isFinite(state.sc))p.sc=Math.max(0,Math.min(1,state.sc));if(p.b==='hacker'&&state.hackerDroneControl!==undefined)p.hackerDroneControl=!!state.hackerDroneControl;if(p.b==='hacker'&&Number.isFinite(state.hackerUpgrades))p.hackerUpgrades=state.hackerUpgrades;if(state.hackedById){p.hackedById=state.hackedById;p.hackUntil=state.hackUntil||0;if(Number.isFinite(state.x))p.x=state.x;if(Number.isFinite(state.y))p.y=state.y;if(Number.isFinite(state.a))p.a=state.a;if(Number.isFinite(state.frozenTimer))p.frozenTimer=state.frozenTimer;}else if(p.hackedById&&(!state.hackUntil||state.hackUntil<=Date.now())){p.hackedById=null;p.hackUntil=0;}if(state.hackTargetId&&p.b==='hacker'){const controlled=P.find(q=>q.netId===state.hackTargetId||q.id===state.hackTargetId);if(controlled&&controlled.alive){hackerSelectedTarget=controlled;hackerHackTarget=controlled;hackerHackTimer=Math.max(hackerHackTimer,Math.max(0,(state.hackUntil-Date.now())/1000));hackerBinaryRain=Math.max(hackerBinaryRain,hackerHackTimer);}}return;}
+        if(p===me){if(p.b==='hacker'&&Number.isFinite(state.am))p.am=Math.max(0,Math.min(3,state.am));if(p.b==='hacker'&&Number.isFinite(state.sc))p.sc=Math.max(0,Math.min(1,state.sc));if(p.b==='hacker'&&state.hackerDroneControl!==undefined)p.hackerDroneControl=!!state.hackerDroneControl;if(p.b==='hacker'&&Number.isFinite(state.hackerUpgrades))p.hackerUpgrades=state.hackerUpgrades;if(state.hackedById){p.hackedById=state.hackedById;p.hackUntil=state.hackUntil||0;if(Number.isFinite(state.x))p.x=state.x;if(Number.isFinite(state.y))p.y=state.y;if(Number.isFinite(state.a))p.a=state.a;if(Number.isFinite(state.frozenTimer))p.frozenTimer=state.frozenTimer;}else if(p.hackedById&&(!state.hackUntil||state.hackUntil<=Date.now())){p.hackedById=null;p.hackUntil=0;}if(state.hackTargetId&&p.b==='hacker'){const controlled=P.find(q=>q.netId===state.hackTargetId||q.id===state.hackTargetId);if(controlled&&controlled.alive){hackerSelectedTarget=controlled;hackerHackTarget=controlled;hackerHackTimer=Math.max(hackerHackTimer,Math.max(0,(state.hackUntil-Date.now())/1000));hackerBinaryRain=Math.max(hackerBinaryRain,hackerHackTimer);}}return;}
         // Keep position smooth; update health/combat fields from the owner's snapshot.
         const nx=state.x ?? p.x, ny=state.y ?? p.y, now=Date.now();
         const elapsed=Math.max(0.025,Math.min(0.20,(now-(p.netTargetAt||now))/1000));
