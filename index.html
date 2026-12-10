@@ -4257,6 +4257,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       signInWithEmailAndPassword,
       EmailAuthProvider,
       linkWithCredential,
+      updateEmail,
       signOut,
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
     import {
@@ -4550,6 +4551,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         status('Handle is already @' + nextName);
         return;
       }
+      let authEmailChanged = false;
       try {
         const existingSnap = await getDoc(doc(db, 'usernames', nextName));
         if (existingSnap.exists() && existingSnap.data().uid !== currentUser.uid) {
@@ -4557,6 +4559,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           status(msg, true);
           if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
           return;
+        }
+        const hasPasswordLogin = currentUser.providerData?.some(provider => provider.providerId === 'password');
+        if (hasPasswordLogin) {
+          await updateEmail(currentUser, accountEmailForUsername(nextName));
+          authEmailChanged = true;
         }
         const batch = writeBatch(db);
         if (oldName && oldName !== nextName) {
@@ -4583,7 +4590,14 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         status('Saved handle: @' + nextName);
         if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = 'Saved handle: @' + nextName;
       } catch (err) {
-        handleFirestoreError(err, OperationType.UPDATE, `usernames/${nextName}`);
+        if (authEmailChanged && oldName) {
+          try { await updateEmail(currentUser, accountEmailForUsername(oldName)); } catch (_) {}
+        }
+        const msg = err?.code === 'auth/requires-recent-login'
+          ? 'For security, log out and log back in before changing your username.'
+          : (err?.message || 'Could not update username.');
+        status(msg, true);
+        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
       }
     }
 
