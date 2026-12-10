@@ -1,30 +1,35 @@
-# DaBrawl multiplayer backend
+# DaBrawl
 
-## Free test-server deployment
+DaBrawl is a browser game served by the root Node.js app. The live browser client uses the same-origin WebSocket endpoint `/ws-relay` for quickplay matchmaking, party matches, and live state broadcasts.
 
-Use the [Render Blueprint deploy page](https://render.com/deploy?repo=https://github.com/moonrisemc5-hue/DaBrawl) to create a **free test server** from this repository. Review the proposed service before creating it, and keep the plan set to **Free**.
+## Run locally
 
-When Render asks for environment variables, enter the DaBrawl Supabase project's URL and its **publishable/anon client key** as `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never use a service-role or secret key. After deployment, test `https://YOUR-SERVICE.onrender.com/health` (should return JSON with `ok: true`) and `/ready` (should return `ready: true` once the Supabase settings are valid).
+Requires Node.js 20 or newer.
 
-This free host is for testing only: it can sleep after 15 minutes without traffic, and restarts erase in-memory rooms. **The new server is not connected to live DaBrawl matches**, so this deployment will not change the existing game.
+```sh
+npm install
+npm start
+```
 
+Open `http://localhost:3000`. The server also exposes `/health` and the `/ws-relay` WebSocket endpoint.
 
-This repository is being prepared for the separate DaBrawl Supabase project:
-- Supabase project: `xqbfjpjdweibdbpeefze`
-- Region: Frankfurt (`eu-central-1`)
-- Project URL: `https://xqbfjpjdweibdbpeefze.supabase.co`
+## Render deployment
 
-## Important status
-The repository was empty before this setup, so the original DaBrawl game client is not present here yet. These files provide the first integration scaffold; the actual game UI must import the module for multiplayer to be connected in-game.
+The Render Blueprint creates two services:
 
-## Database
-Migration `dabrawl_multiplayer_rooms` creates `game_rooms` and `game_room_players`, enables row-level security, and adds both tables to Supabase Realtime.
+- **`dabrawl-web`** runs the root `server.js`, serves `index.html`, and hosts the `/ws-relay` endpoint used by the current browser game. Open the game using this service's Render URL. The client expects the relay to be on the same origin; a static GitHub Pages URL cannot host this WebSocket endpoint.
+- **`dabrawl-match-server`** is a separate authoritative-server prototype in `server/`. It is not yet connected to the browser game's current relay protocol. Do not point the live client at its `/match` endpoint.
 
-## Client setup
-Use Supabase Auth to sign users in, then create a client with the project URL and the publishable key. Never put a service-role or secret key in browser code.
+Both services are configured for Render's free plan. Free instances may sleep when idle.
 
-For local development, set:
-- `VITE_SUPABASE_URL=https://xqbfjpjdweibdbpeefze.supabase.co`
-- `VITE_SUPABASE_PUBLISHABLE_KEY=<your Supabase publishable key>`
+## Accounts
 
-Do not commit secrets or private keys.
+The game uses Firebase Authentication and Firestore. New accounts use a username and password only; the app maps each username to an internal, non-deliverable Firebase sign-in address. Players do not enter a real email address.
+
+In Firebase Console, enable **Authentication → Sign-in method → Email/Password**. Publish the repository's `firestore.rules` to the configured Firestore database so username/password accounts can create their profiles without email verification.
+
+Existing Google accounts that are still signed in can preserve their UID and progress by opening Settings and using **ADD USERNAME PASSWORD** before signing out. Password recovery is not available for accounts without a recovery email, so players should keep their passwords safe.
+
+## Multiplayer notes
+
+The current client uses the root `server.js` relay. It relays presence and game events between clients but is not an authoritative anti-cheat simulation. The separate `server/` implementation is a development foundation and still requires the adapter and gameplay parity work documented in `server/CLIENT-INTEGRATION.md` before it can replace the live relay.
