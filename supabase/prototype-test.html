@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DaBrawl server prototype test</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#eef2ff;font:16px system-ui,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}.panel{width:min(720px,100%);background:#151d32;border:1px solid #34415d;border-radius:18px;padding:24px;box-shadow:0 18px 60px #0005}h1{margin:0 0 8px;font-size:26px}p{color:#b9c5dc;line-height:1.5}.note{background:#242d43;padding:12px 14px;border-radius:10px;font-size:14px}label{display:block;margin:14px 0 6px;color:#cbd5e1;font-size:14px}input{width:100%;padding:12px;border:1px solid #465572;border-radius:9px;background:#0d1426;color:#fff;font:inherit}button{border:0;border-radius:9px;padding:11px 15px;background:#c8f169;color:#17210b;font-weight:750;font:inherit;cursor:pointer;margin:14px 8px 0 0}button.secondary{background:#2b3852;color:#eef2ff}button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:18px;font-weight:700}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:#0d1426;border-radius:10px;padding:12px}.metric small{display:block;color:#9eacc5}.metric strong{font-size:22px}.log{height:180px;overflow:auto;background:#080d18;border-radius:10px;padding:12px;font:12px ui-monospace,monospace;color:#b9f6c8;white-space:pre-wrap;word-break:break-word}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.panel{padding:18px}}
+</style>
+</head>
+<body><main class="panel">
+<h1>DaBrawl · Server Prototype</h1>
+<p>This is a separate test page. It does not change live matches or party rooms.</p>
+<div class="note">Stage 1 now tests a shared two-player arena with server-authoritative movement. Both testers must use the same room name. This is still separate from live DaBrawl matches: attacks, bots, damage, and knockout rules are not wired in yet.</div>
+<section id="login">
+<label for="email">DaBrawl username</label><input id="email" type="text" autocomplete="username" maxlength="20" placeholder="Your DaBrawl username">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="signIn">Sign in to test</button>
+</section>
+<section id="testing" hidden>
+<label for="room">Test room name (both testers can use the same name)</label><input id="room" value="latency-test-1" maxlength="80">
+<button id="connect">Connect to prototype</button><button id="disconnect" class="secondary" disabled>Disconnect</button>
+<div class="note"><b>Movement test:</b> use WASD or arrow keys. Keep this page focused to move; the server stores your position and sends shared room snapshots. Each room supports two signed-in users.</div><div class="metrics">
+<div class="metric"><small>Connection</small><strong id="connection">Offline</strong></div>
+<div class="metric"><small>Server ticks</small><strong id="ticks">0</strong></div>
+<div class="metric"><small>Ping</small><strong id="ping">—</strong></div><div class="metric"><small>Room players</small><strong id="playerCount">0/2</strong></div>
+</div>
+</section>
+<div class="status" id="status">Sign in with an existing DaBrawl account.</div>
+<h3>Shared arena (server positions)</h3><canvas id="arena" width="800" height="520" style="display:block;width:100%;max-height:360px;background:#0a1222;border:1px solid #34415d;border-radius:12px"></canvas><p id="arenaInfo">Connect to load the shared room.</p><h3>Diagnostic log</h3><div class="log" id="log" aria-live="polite"></div>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://xqbfjpjdweibdbpeefze.supabase.co';
+const SUPABASE_KEY='sb_publishable_6fzoQyw9JuuLHuGVbdyIjw_C9RTVQuu';
+const ENDPOINT='wss://xqbfjpjdweibdbpeefze.supabase.co/functions/v1/dabrawl-match-prototype';
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let ws=null,ticks=0,pingTimer=null,seq=0,keys=new Set(),latestState=null,sendInputTimer=null;\nconst arena=$('arena'),ctx=arena.getContext('2d');\nfunction drawArena(){ctx.clearRect(0,0,800,520);ctx.fillStyle='#0a1222';ctx.fillRect(0,0,800,520);ctx.strokeStyle='#1f3454';ctx.lineWidth=1;for(let x=40;x<800;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,520);ctx.stroke()}for(let y=40;y<520;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()}const players=latestState?.players||{};const list=Object.values(players);for(const p of list){ctx.fillStyle=p.slot===1?'#c8f169':'#ff6b9a';ctx.beginPath();ctx.arc((p.x||0),((p.y||0)+0),20,0,Math.PI*2);ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText('P'+p.slot,p.x,p.y-30);ctx.font='13px system-ui';ctx.fillText('HP '+(p.hp??100),p.x,p.y+39)}$('playerCount').textContent=list.length+'/2';$('arenaInfo').textContent='Server tick '+(latestState?.tick??0)+' · '+list.map(p=>'P'+p.slot+' ('+Math.round(p.x)+', '+Math.round(p.y)+')'+(p.connected?'':' · reconnecting')).join(' · ');}\nfunction sendMovement(){if(ws?.readyState!==WebSocket.OPEN)return;let x=0,y=0;if(keys.has('a')||keys.has('arrowleft'))x--;if(keys.has('d')||keys.has('arrowright'))x++;if(keys.has('w')||keys.has('arrowup'))y--;if(keys.has('s')||keys.has('arrowdown'))y++;ws.send(JSON.stringify({type:'input',seq:++seq,x,y}));}\nwindow.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();keys.add(k);sendMovement()}});window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(keys.delete(k))sendMovement()});window.addEventListener('blur',()=>{keys.clear();sendMovement()});drawArena();
+function log(s){const t=new Date().toLocaleTimeString();$('log').textContent='['+t+'] '+s+'\n'+$('log').textContent;$('log').textContent=$('log').textContent.slice(0,8000)}
+function status(s){$('status').textContent=s}
+$('signIn').onclick=async()=>{const username=$('email').value.trim().toLowerCase(),password=$('password').value;if(!/^[a-z0-9_]{3,20}$/.test(username)){status('Username must be 3–20 characters: letters, numbers, or underscores.');return}if(password.length<6){status('Password must have at least 6 characters.');return}$('signIn').disabled=true;status('Signing in…');let result=await db.auth.signInWithPassword({email:username+'@dabrawl.com',password});if(result.error)result=await db.auth.signInWithPassword({email:username+'@dabrawl.game',password});$('signIn').disabled=false;if(result.error){status('Sign-in failed: '+result.error.message);log('Sign-in failed: '+result.error.message);return}$('login').hidden=true;$('testing').hidden=false;status('Signed in. Connect when ready.');log('Signed in as '+username);};
+$('connect').onclick=async()=>{const {data:{session},error}=await db.auth.getSession();if(error||!session?.access_token){status('Please sign in again.');return}if(ws&&ws.readyState===WebSocket.OPEN)return;const room=$('room').value.trim();if(!room){status('Enter a test room name.');return}ticks=0;$('ticks').textContent='0';$('ping').textContent='—';$('connection').textContent='Connecting';$('connect').disabled=true;status('Opening authenticated WebSocket…');try{ws=new WebSocket(ENDPOINT+'?room='+encodeURIComponent(room),['jwt-'+session.access_token,'dabrawl-prototype']);ws.onopen=()=>{ $('connection').textContent='Online';$('disconnect').disabled=false;status('Connected. Measuring server ticks and ping.');log('WebSocket opened for room '+room);pingTimer=setInterval(()=>{if(ws?.readyState===WebSocket.OPEN){const sent=Date.now();ws.send(JSON.stringify({type:'ping',clientSentAt:sent}));sendMovement()}},250)};ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='server-tick'){ticks=m.tick;$('ticks').textContent=String(ticks);if(ticks===1||ticks%50===0)log('Server tick '+ticks+' ('+m.elapsedMs+' ms)')}else if(m.type==='connected'){seq=Number(m.lastInputSeq)||0;log('Server accepted connection; user id '+m.userId+' (input seq '+seq+')')}else if(m.type==='pong'){const ms=Date.now()-m.clientSentAt;$('ping').textContent=ms+' ms';}else if(m.type==='match-state'){latestState=m.state||null;drawArena()}else if(m.type==='input-ack'){/* Keep the log quiet; tick/ping are the main measurements. */}else if(m.type==='reconnect-required'){log('Server requested reconnect at session limit.')}else if(m.type==='error'){log('Server error: '+m.message)}};ws.onerror=()=>{status('WebSocket error. Check the log and try again.');log('WebSocket error event')};ws.onclose=e=>{clearInterval(pingTimer);pingTimer=null;keys.clear();latestState=null;drawArena();$('connection').textContent='Offline';$('connect').disabled=false;$('disconnect').disabled=true;status('Disconnected (code '+e.code+'). You can reconnect.');log('Closed: '+e.code+' '+e.reason)}}catch(e){$('connect').disabled=false;status('Could not connect: '+e.message);log('Connect failed: '+e.message)}};
+$('disconnect').onclick=()=>{if(ws)ws.close(1000,'Test stopped');};
+window.addEventListener('beforeunload',()=>{if(ws)ws.close();});
+</script></body></html>

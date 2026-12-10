@@ -1,0 +1,12 @@
+{
+  "appId": "com.moonrise.dabrawl",
+  "appName": "DaBrawl",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "orientation": "landscape"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

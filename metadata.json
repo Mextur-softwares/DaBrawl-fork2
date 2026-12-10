@@ -1,0 +1,8 @@
+{
+  "name": "DaBrawl",
+  "description": "DaBrawl mobile and desktop arena game",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

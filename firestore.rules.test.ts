@@ -1,0 +1,101 @@
+/**
+ * DaBrawl Firestore Security Rules — Dirty Dozen Test Specification
+ * Covers the 12 adversarial attack vectors verified against firestore.rules.
+ */
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: '1. Cross-User Profile Read',
+    operation: 'get',
+    path: 'users/userA',
+    actor: 'userB',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Ghost Field Shadow Write',
+    operation: 'create',
+    path: 'users/userA',
+    actor: 'userA',
+    payload: { uid: 'userA', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Username Spoofing',
+    operation: 'create',
+    path: 'usernames/coolname',
+    actor: 'userB',
+    payload: { uid: 'userA', username: 'coolname' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Profile List Scraping',
+    operation: 'list',
+    path: 'playerProfiles',
+    actor: 'userA',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Self-Accept Friend Request',
+    operation: 'create',
+    path: 'friendRequests/userA_userB',
+    actor: 'userA',
+    payload: { requesterId: 'userA', addresseeId: 'userB', status: 'accepted' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Requester Force-Accept',
+    operation: 'update',
+    path: 'friendRequests/userA_userB',
+    actor: 'userA',
+    payload: { status: 'accepted' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Orphan Room Invite',
+    operation: 'create',
+    path: 'roomInvites/inv1',
+    actor: 'userA',
+    payload: { senderId: 'userA', recipientId: 'userB', roomCode: 'ZZZZZZ', status: 'pending' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Non-Host Mode Hijack',
+    operation: 'update',
+    path: 'rooms/ABC234',
+    actor: 'userB',
+    payload: { gameMode: 'duel' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Post-Disband Mutation',
+    operation: 'update',
+    path: 'rooms/ABC234',
+    actor: 'userA',
+    payload: { gameMode: 'showdown' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Non-Member Chat Injection',
+    operation: 'create',
+    path: 'rooms/ABC234/messages/m1',
+    actor: 'userC',
+    payload: { userId: 'userC', senderName: 'Intruder', text: 'hi' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Non-Friend DM Thread Creation',
+    operation: 'create',
+    path: 'friendChats/userA_userC',
+    actor: 'userA',
+    payload: { participants: ['userA', 'userC'] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Client Timestamp Forgery / ID Poisoning',
+    operation: 'create',
+    path: 'matches/' + 'x'.repeat(200),
+    actor: 'userA',
+    payload: { ownerId: 'userA', createdAt: new Date(0) },
+    expected: 'PERMISSION_DENIED',
+  },
+];
