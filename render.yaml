@@ -1,6 +1,22 @@
 services:
+  # Existing authoritative prototype server (not yet used by the browser client).
   - type: web
     name: dabrawl-match-server
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+
+  # The live browser client uses /ws-relay on the same origin as index.html.
+  - type: web
+    name: dabrawl-web
     runtime: node
     plan: free
     region: frankfurt
