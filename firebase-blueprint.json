@@ -28,7 +28,7 @@
         },
         "selectedBrawler": {
           "type": "string",
-          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker"]
+          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker", "broly"]
         },
         "controlMode": {
           "type": "string",
@@ -75,7 +75,7 @@
         },
         "selectedBrawler": {
           "type": "string",
-          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker"]
+          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker", "broly"]
         },
         "online": {
           "type": "boolean"
@@ -260,7 +260,7 @@
         },
         "characterId": {
           "type": "string",
-          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker"]
+          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker", "broly"]
         },
         "isReady": {
           "type": "boolean"
@@ -343,7 +343,7 @@
         },
         "brawler": {
           "type": "string",
-          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker"]
+          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker", "broly"]
         },
         "outcome": {
           "type": "string",
@@ -361,6 +361,140 @@
         }
       },
       "required": ["ownerId", "matchId", "mode", "brawler", "outcome", "trophyDelta", "online", "createdAt"]
+    },
+    "QuickplayEntry": {
+      "title": "QuickplayEntry",
+      "description": "Active player entry in a public matchmaking queue by game mode.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "brawler": {
+          "type": "string",
+          "enum": ["kuku", "shachi", "saiyan", "deges", "ramu", "hacker", "broly"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["knockout", "showdown", "duo", "duel"]
+        },
+        "joinedAt": {
+          "type": "integer"
+        },
+        "expiresAt": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "brawler", "mode", "joinedAt", "expiresAt", "updatedAt"]
+    },
+    "LiveMatch": {
+      "title": "LiveMatch",
+      "description": "Serverless Firestore match relay room coordinating real players and bots.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["knockout", "showdown", "duo", "duel"]
+        },
+        "hostId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array"
+        },
+        "roster": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "ended"]
+        },
+        "startAt": {
+          "type": "integer"
+        },
+        "createdAtMs": {
+          "type": "integer"
+        },
+        "world": {
+          "type": "object"
+        },
+        "result": {
+          "type": "object"
+        },
+        "control": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["matchId", "mode", "hostId", "participantIds", "roster", "status", "startAt", "createdAtMs", "world", "result", "control", "createdAt", "updatedAt"]
+    },
+    "LiveMatchState": {
+      "title": "LiveMatchState",
+      "description": "Per-player state snapshot pushed during a live Firestore-synced match.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "players": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "players", "updatedAt"]
+    },
+    "LiveMatchAction": {
+      "title": "LiveMatchAction",
+      "description": "Discrete combat action event broadcast during a live Firestore-synced match.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sentAt": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "sentAt", "payload", "createdAt"]
     }
   },
   "firestore": {
@@ -407,6 +541,22 @@
     "/matches/{matchId}": {
       "schema": { "$ref": "#/entities/MatchResult" },
       "description": "Personal match history records."
+    },
+    "/quickplay/{mode}/entries/{userId}": {
+      "schema": { "$ref": "#/entities/QuickplayEntry" },
+      "description": "Public matchmaking queue entries partitioned by game mode."
+    },
+    "/liveMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/LiveMatch" },
+      "description": "Serverless live match session metadata for static hosting."
+    },
+    "/liveMatches/{matchId}/states/{senderId}": {
+      "schema": { "$ref": "#/entities/LiveMatchState" },
+      "description": "Real-time player state snapshots inside a live match."
+    },
+    "/liveMatches/{matchId}/actions/{actionId}": {
+      "schema": { "$ref": "#/entities/LiveMatchAction" },
+      "description": "Real-time player combat actions inside a live match."
     }
   }
 }

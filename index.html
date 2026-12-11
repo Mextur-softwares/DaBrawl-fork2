@@ -258,20 +258,20 @@
 
   <div class="scr" id="onlineLobby" style="z-index:500;background:radial-gradient(circle at 50% 20%,#26365d,#080d1d 82%);">
     <h2>FRIENDS &amp; ROOM CODES</h2>
-    <div id="onlineStatus" style="max-width:560px;font:16px Arial,sans-serif;color:#cbd5e1">Log in or create an account with a username and password. No email needed.</div>
-    <div id="onlineSignedOut" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(92vw,520px)">
-      <div style="width:100%;display:flex;flex-direction:column;gap:9px">
-        <input id="accountUsernameInput" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="USERNAME (3-20 letters, numbers, _) " style="padding:11px;border:3px solid #000;border-radius:10px;font:18px Arial,sans-serif">
-        <input id="accountPasswordInput" type="password" maxlength="128" autocomplete="current-password" placeholder="PASSWORD (at least 6 characters)" style="padding:11px;border:3px solid #000;border-radius:10px;font:18px Arial,sans-serif">
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <button class="btn y" id="accountCreateBtn" style="font-size:21px;padding:10px 20px">CREATE ACCOUNT</button>
-          <button class="btn" id="accountLoginBtn" style="font-size:21px;padding:10px 20px">LOG IN</button>
-        </div>
-        <div style="font:13px Arial,sans-serif;color:#cbd5e1;text-align:center">No email address needed. Use your username and password.</div>
+    <div id="onlineStatus" style="max-width:560px;font:16px Arial,sans-serif;color:#cbd5e1">Log in or create an account with a name and password to make room codes, add friends, and save progress.</div>
+    <div id="onlineSignedOut" style="display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,420px)">
+      <input id="onlineAuthName" type="text" maxlength="20" autocomplete="username" placeholder="Name (3-20 letters, numbers, _)" style="width:100%;box-sizing:border-box;padding:10px 12px;border:3px solid #000;border-radius:10px;font:16px Arial,sans-serif">
+      <input id="onlineAuthPassword" type="password" maxlength="64" autocomplete="current-password" placeholder="Password (6+ characters)" style="width:100%;box-sizing:border-box;padding:10px 12px;border:3px solid #000;border-radius:10px;font:16px Arial,sans-serif">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%">
+        <button class="btn y" id="onlineLoginBtn" style="font-size:20px;padding:9px 22px;flex:1;min-width:130px">LOG IN</button>
+        <button class="btn purple" id="onlineSignupBtn" style="font-size:20px;padding:9px 20px;flex:1;min-width:160px">CREATE ACCOUNT</button>
       </div>
     </div>
     <div id="roomControls" style="display:none;flex-direction:column;align-items:center;gap:10px;width:min(92vw,520px)">
-      <div id="onlineUser" style="font:16px Arial,sans-serif;color:#93c5fd;overflow-wrap:anywhere"></div>
+      <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%">
+        <div id="onlineUser" style="font:16px Arial,sans-serif;color:#93c5fd;overflow-wrap:anywhere"></div>
+        <button class="btn purple" id="onlineSignOut" style="font-size:14px;padding:6px 12px">LOG OUT</button>
+      </div>
       <div id="onlineUsernameRow" style="display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap">
         <input id="onlineUsernameInput" maxlength="20" placeholder="Handle (3-20 a-z, 0-9, _)" style="min-width:0;flex:1;padding:9px 11px;border:3px solid #000;border-radius:10px;font:16px Arial,sans-serif">
         <button class="btn" id="saveUsernameBtn" style="font-size:16px;padding:8px 16px">SAVE HANDLE</button>
@@ -445,21 +445,25 @@
           </section>
 
           <section class="settings-card">
-            <h3 class="settings-card-title">DABRAWL ACCOUNT</h3>
-            <p class="settings-subtext">Use a username and password to sync trophies, touch layout, friends, and party rooms. No email needed.</p>
-            <div id="settingsSignedOut" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><button type="button" class="btn y settings-btn-sm" id="settingsOpenAccount">CREATE ACCOUNT / LOG IN</button></div>
+            <h3 class="settings-card-title">ACCOUNT</h3>
+            <p class="settings-subtext">Log in or create an account with a name and password to sync trophies, touch layout, friends, and party rooms.</p>
+            <div id="settingsSignedOut" style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input id="settingsAuthName" class="settings-input" type="text" maxlength="20" autocomplete="username" placeholder="Name (3-20 a-z, 0-9, _)" style="flex:1;min-width:140px">
+                <input id="settingsAuthPassword" class="settings-input" type="password" maxlength="64" autocomplete="current-password" placeholder="Password (6+ chars)" style="flex:1;min-width:140px">
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn y settings-btn-sm" id="settingsLoginBtn">LOG IN</button>
+                <button type="button" class="btn purple settings-btn-sm" id="settingsSignupBtn">CREATE ACCOUNT</button>
+              </div>
+            </div>
             <div id="settingsSignedIn" style="display:none;flex-direction:column;gap:8px">
               <div id="settingsAccountName" class="settings-subtext" style="color:#93c5fd;overflow-wrap:anywhere"></div>
-              <div id="legacyPasswordSetup" style="display:none;flex-direction:column;gap:8px">
-                <div class="settings-subtext">Keep your existing account and progress: add a password so you can log in with a username and password next time.</div>
-                <input id="legacyAccountPassword" class="settings-input" type="password" maxlength="128" autocomplete="new-password" placeholder="New password (6+ characters)">
-                <button type="button" class="btn y settings-btn-sm" id="linkLegacyPasswordBtn">ADD USERNAME PASSWORD</button>
-              </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <input id="settingsUsername" class="settings-input" type="text" maxlength="20" placeholder="Handle (3-20 a-z, 0-9, _)" style="flex:1;min-width:160px">
                 <button type="button" class="btn settings-btn-sm" id="settingsSaveUsername">SAVE HANDLE</button>
               </div>
-              <div><button type="button" class="btn purple settings-btn-sm" id="settingsSignOut">SIGN OUT</button></div>
+              <div><button type="button" class="btn purple settings-btn-sm" id="settingsSignOut">LOG OUT</button></div>
             </div>
             <div id="settingsAccountStatus" class="settings-subtext"></div>
           </section>
@@ -638,7 +642,7 @@
       window.__daBrawlOnScreenChange?.(s);
     }
     let tr = 0; try { tr = +localStorage.getItem('dabrawl_tr') || 0; } catch(e){}
-    let bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0};
+    let bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0,broly:0};
     try { const savedBT = localStorage.getItem('dabrawl_bt'); if(savedBT) bTrophies = Object.assign(bTrophies, JSON.parse(savedBT)); } catch(e){}
     let trophyAccountKey = 'guest';
     function loadTrophiesForAccount(key,legacyKey=''){
@@ -651,16 +655,16 @@
         if(saved){
           const profile=JSON.parse(saved);
           tr=Math.max(0,Number(profile.tr)||0);
-          bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0},profile.bt||{});
+          bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0,broly:0},profile.bt||{});
           loaded=true;
         }
       }catch(_){}
       if(!loaded&&trophyAccountKey==='guest'){
-        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0},legacy?JSON.parse(legacy):{});}catch(_){}
+        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0,broly:0},legacy?JSON.parse(legacy):{});}catch(_){}
       }else if(!loaded&&trophyAccountKey!=='guest'){
         // One-time recovery for progress saved by the older, non-account-scoped build.
         // Save it under this signed-in account immediately so other accounts cannot inherit it later.
-        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0},legacy?JSON.parse(legacy):{});}catch(_){tr=0;bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0};}
+        try{tr=Math.max(0,Number(localStorage.getItem('dabrawl_tr'))||0);const legacy=localStorage.getItem('dabrawl_bt');bTrophies=Object.assign({kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0,broly:0},legacy?JSON.parse(legacy):{});}catch(_){tr=0;bTrophies={kuku:0,shachi:0,saiyan:0,deges:0,ramu:0,hacker:0,broly:0};}
       }
       $('tro').textContent=tr;
       saveTrophies();
@@ -1080,7 +1084,8 @@
       saiyan: {nm:'SAIYAN', rarity:'LEGENDARY', rarityCol:'#fff024', sy:1, mode:0, hp:6500, spd:150, pel:1, dmg:400, spr:0, rng:65, bs:600, rel:1.2, sd:200, sr:0, w:65, z:5, kd:700, kmax:2200, cm:0.18, cls:'TRANSFORMER', atkNm:'400 / KAME', supNm:'TRANSFORM', info:'Transforms through Dragon Ball forms!'},
       deges: {nm:'DEGEŠ', rarity:'EPIC', rarityCol:'#b16cff', hp:7600, spd:138, pel:1, dmg:1062, spr:0, rng:300, bs:430, rel:2.4, sd:1375.5, sr:110, w:95, z:5, cm:0.55, cls:'SUPPORT', atkNm:'1062 DMG', supNm:'BEER BARRAGE', gadgetNm:'2s SMOKE · FULL HEAL', info:'Hooded masked gangster in a black puffer and grey joggers. His gadget is a stationary two-second smoke channel that fully heals him; he remains vulnerable.'},
       ramu: {nm:'RAMU', rarity:'MYTHIC', rarityCol:'#ef4444', hp:8000, spd:142, pel:1, dmg:1000, spr:0, rng:250, bs:480, rel:1.25, mode:1, sd:2000, sr:110, w:120, z:12, cm:0.55, freezeHits:8, fireDamage:1000, fireTickMs:350, fireInitialReach:.4, fireRange:285, fireEnergyDrain:.18, fireSuperCharge:6.6, freezeDuration:2, gadgetDiveCooldown:20, cls:'TRANSFORMER', atkNm:'ICE BURST / FIRE LANCE', supNm:'TRANSFORM MODE', gadgetNm:'ICE CUBE / FLAME DIVE', info:'Transform into fire or ice.'},
-      hacker: {nm:'HACKER', rarity:'LEGENDARY', rarityCol:'#39ffb6', hp:6800, spd:132, dmg:680, rng:310, bs:650, rel:1.15, sr:520, w:190, z:6, cm:0.55, cls:'CONTROL / CYBER', atkNm:'MALWARE PULSE', supNm:'SYSTEM TAKEOVER · 4S', gadgetNm:'DRONE PILOT / RECALL', info:'Hacks the battlefield with remote cyber drones and hijacks enemies for 4 seconds of total control.'}
+      hacker: {nm:'HACKER', rarity:'LEGENDARY', rarityCol:'#39ffb6', hp:6800, spd:132, dmg:680, rng:310, bs:650, rel:1.15, sr:520, w:190, z:6, cm:0.55, cls:'CONTROL / CYBER', atkNm:'MALWARE PULSE', supNm:'SYSTEM TAKEOVER · 4S', gadgetNm:'DRONE PILOT / RECALL', info:'Hacks the battlefield with remote cyber drones and hijacks enemies for 4 seconds of total control.'},
+      broly: {nm:'BROLY', rarity:'MYTHIC', rarityCol:'#c026d3', hp:11000, spd:112, ssSpd:148, pel:1, dmg:2200, ssDmg:2750, spr:0, rng:88, ssRng:138, bs:620, rel:0.5, ssRel:0.34, maxAm:1, ssAm:6, sd:2900, sr:750, gr:155, gd:1600, w:90, z:16, cm:0.42, cls:'TANK', atkNm:'PUNCH SLASH / MOUTH BLAST', supNm:'SUPER SAIYAN · 6 AMMO & LASER', gadgetNm:'SEISMIC JUMP WAVE', info:'Walks slowly with 1 bar (0.5s reload). Tap for alternating heavy right/left punch slashes; hold to charge a green mouth blast! Getting hit heats rising gas from his body. His Super triggers a dramatic Super Saiyan transformation with red laser eyes, 6 ammo bars, faster wide punches, and a 3s super massive mouth laser when held!'}
     };
     const FM = [
       {},
@@ -1121,7 +1126,7 @@
         if(!valid){ xPos = 2.5 * T; yPos = 2.5 * T; }
       } else { xPos = (t?26.5:1.5)*T; yPos = ([5,7,10][i%3]+.5)*T; }
       const maxH = BR[b].hp;
-      return {b, k:BR[b], hackerDroneX:xPos+44, hackerDroneY:yPos-24, hackerDroneControl:false, hackerDroneParked:true, hackerUpgrades:0, hackerMalwareTimer:0, hackerAmmoReloadTimer:0, lp:null, h:0, ramuWaterHop:0, form:0, ramuMode:'ice', ramuTransform:b==='ramu'?1.05:0, ramuTransformTarget:b==='ramu'?'ice':'none', fireEnergy:1, fireLock:0, ramuDiveTimer:0, ramuDiveLift:0, ramuFireActive:false, ramuFireTick:0, ramuFireLength:0, ramuFireLengthMax:0, ramuWallSyncTimer:0, ramuIceBurstRemaining:0, ramuIceBurstTimer:0, ramuIceBurstIndex:0, ramuIceBurstAim:0, ramuShieldTimer:0, smokeTimer:0, freezeMeter:0, frozenTimer:0, burnTimer:0, burnTick:0, burnOwner:null, burst:0, holdT:0, chg:0, dodge:0, dodgeFx:0, tf:0, kcd:0, bt:0, kmt:0, hw:0, alt:0, t, human, name, x:xPos, y:yPos, hp:isDummy?99999:maxH, mh:isDummy?99999:maxH, am:3, sc:0, a:t?Math.PI:0, alive:true, dt:0, fl:0, dash:0, dd:0, gcd:0, cd:0, nh:9, mx:0, my:0, walk:0, rec:0, sw:0, sd:1, isDummy, autoAimTimer:0, wasOnCd:false, gasTimer:0, muiCharging:0, kaioken:0, ss2:0, ss2Cooldown:0, afterimages:[]};
+      return {b, k:BR[b], hackerDroneX:xPos+44, hackerDroneY:yPos-24, hackerDroneControl:false, hackerDroneParked:true, hackerUpgrades:0, hackerMalwareTimer:0, hackerAmmoReloadTimer:0, brolyForm:0, brolyFormTimer:0, brolyTfTimer:0, brolyHand:0, brolyPunchTimer:0, brolyPunchDur:0.25, brolyPunchHand:0, brolyHeat:0, brolyHeatSpawnT:0, brolyBeamTimer:0, brolyBeamTick:0, brolyBeamCd:0, lp:null, h:0, ramuWaterHop:0, form:0, ramuMode:'ice', ramuTransform:b==='ramu'?1.05:0, ramuTransformTarget:b==='ramu'?'ice':'none', fireEnergy:1, fireLock:0, ramuDiveTimer:0, ramuDiveLift:0, ramuFireActive:false, ramuFireTick:0, ramuFireLength:0, ramuFireLengthMax:0, ramuWallSyncTimer:0, ramuIceBurstRemaining:0, ramuIceBurstTimer:0, ramuIceBurstIndex:0, ramuIceBurstAim:0, ramuShieldTimer:0, smokeTimer:0, freezeMeter:0, frozenTimer:0, burnTimer:0, burnTick:0, burnOwner:null, burst:0, holdT:0, chg:0, dodge:0, dodgeFx:0, tf:0, kcd:0, bt:0, kmt:0, hw:0, alt:0, t, human, name, x:xPos, y:yPos, hp:isDummy?99999:maxH, mh:isDummy?99999:maxH, am:b==='broly'?1:3, sc:0, a:t?Math.PI:0, alive:true, dt:0, fl:0, dash:0, dd:0, gcd:0, cd:0, nh:9, mx:0, my:0, walk:0, rec:0, sw:0, sd:1, isDummy, autoAimTimer:0, wasOnCd:false, gasTimer:0, muiCharging:0, kaioken:0, ss2:0, ss2Cooldown:0, afterimages:[]};
     }
     let activeLoadingTimer=null, loadingGeneration=0;
     function startLoadingScreen(test=false){
@@ -1152,22 +1157,23 @@
       if(mapVariant===prevVar) mapVariant=(mapVariant+1+Math.floor(Math.random()*5))%6;
       if(mapThemeIndex===prevTheme) mapThemeIndex=(mapThemeIndex+1+Math.floor(Math.random()*(MAP_THEMES.length-1)))%MAP_THEMES.length;
       const n = [...NM].sort(() => Math.random()-.5);
+      const botPool = ['kuku','shachi','saiyan','deges','ramu','hacker','broly'];
       P = []; matchEliminations=0; teamEliminations=0; teamEliminationOrder={}; build(); me = mk(0,0,1,'You',selB); P.push(me);
       if(test){
         P.push(mk(1,0,0,'Dummy Kuku','kuku',true)); P.push(mk(1,1,0,'Dummy Shachi','shachi',true));
         G = {ph:'play',t:0,w:[0,0],r:1,res:''};
       } else if(gameMode === 'duel'){
         // Offline fallback for 1v1: exactly one opponent, never a full 3v3 roster.
-        P.push(mk(1,0,0,n.pop()||'Duel Bot',['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0]));
+        P.push(mk(1,0,0,n.pop()||'Duel Bot',botPool[Math.random()*botPool.length|0]));
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       } else if(gameMode === 'duo'){
-        for(let i=1; i<10; i++) P.push(mk(Math.floor(i/2), i%2, 0, n.pop()||('Bot'+i), ['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0]));
+        for(let i=1; i<10; i++) P.push(mk(Math.floor(i/2), i%2, 0, n.pop()||('Bot'+i), botPool[Math.random()*botPool.length|0]));
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       } else if(gameMode == 'showdown'){
-        for(let i=1; i<10; i++) P.push(mk(i, i, 0, n.pop()||('Bot'+i), ['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0]));
+        for(let i=1; i<10; i++) P.push(mk(i, i, 0, n.pop()||('Bot'+i), botPool[Math.random()*botPool.length|0]));
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       } else {
-        for(let t=0;t<2;t++)for(let i=0;i<3;i++){ if(!t&&!i) continue; P.push(mk(t,i,0,n.pop(),['kuku','shachi','saiyan','deges','ramu','hacker'][Math.random()*6|0])); }
+        for(let t=0;t<2;t++)for(let i=0;i<3;i++){ if(!t&&!i) continue; P.push(mk(t,i,0,n.pop(),botPool[Math.random()*botPool.length|0])); }
         G = {ph:'count',t:3.2,endAt:Date.now()+3200,w:[0,0],r:1,res:''};
       }
       B=[]; F=[]; Z=[]; MT=[]; KM=[]; show('game');
@@ -1220,7 +1226,7 @@
       const actor = (me?.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive)?hackerHackTarget:me;
       if(e.key.toLowerCase() === keyBinds.super){ e.preventDefault(); sup(actor, actor!==me); }
       if(e.key.toLowerCase() === keyBinds.gadget) { e.preventDefault(); gadget(actor, actor!==me); }
-      if(e.key.toLowerCase() === keyBinds.autoAim){ e.preventDefault(); if(autoAimTarget(actor)){mdown=true;tryFire(actor);} }
+      if(e.key.toLowerCase() === keyBinds.autoAim){ e.preventDefault(); if(autoAimTarget(actor)){if(actor.b==='broly')brolyPunch(actor); else {mdown=true;tryFire(actor);}} }
       if(e.key.toLowerCase() === 'tab'){
         e.preventDefault();
         if(me?.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive){
@@ -1233,7 +1239,7 @@
     });
     addEventListener('keyup', e => {keys[e.key.toLowerCase()] = 0;if(e.key.toLowerCase()===keyBinds.autoAim)mdown=false;});
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; touch = false; if(scr==='game'&&me&&me.alive&&me.smokeTimer<=0&&me.ramuShieldTimer<=0){const wx=mx/Math.max(.01,z)+cam.x,wy=my/Math.max(.01,z)+cam.y;me.a=Math.atan2(wy-me.y,wx-me.x);me.autoAimTimer=0;me.autoAimTarget=null;} });
-    cv.addEventListener('mousedown', e => { touch = false; if(e.button===mouseSuperBindValue()){e.preventDefault();if(me&&me.tf<=0)sup(me);} else if(e.button===mouseAttackBindValue()){e.preventDefault();mdown=true;tryFire(me);} });
+    cv.addEventListener('mousedown', e => { touch = false; if(e.button===mouseSuperBindValue()){e.preventDefault();if(me&&me.tf<=0&&(me.brolyTfTimer||0)<=0)sup(me);} else if(e.button===mouseAttackBindValue()){e.preventDefault();mdown=true;if(me?.b!=='broly')tryFire(me);} });
     cv.addEventListener('mouseup', e => { if(e.button===mouseAttackBindValue()) mdown = false; });
     cv.addEventListener('contextmenu', e => e.preventDefault());
     const ts = {m:{id:null,ox:0,oy:0,x:0,y:0,active:false}, a:{id:null,ox:0,oy:0,x:0,y:0,active:false}, s:{id:null,ox:0,oy:0,x:0,y:0,active:false}};
@@ -1347,9 +1353,21 @@
                     actor.chg=0; actor.holdT=0; actor.hw=false;
                   } else sTap(actor);
                 }
+                else if(actor.b==='broly'){
+                  if(actor.brolyBeamTimer>0) brolyStopMouthLaser(actor,true);
+                  else if(actor.chg>0) brolyMouthBlast(actor,actor.chg);
+                  else brolyPunch(actor);
+                  actor.chg=0; actor.holdT=0; actor.hw=false;
+                }
                 else if(actor.muiCharging<=0&&!KM.some(km=>km.o===actor)){if(actor.sc>0&&actor.k?.lg){}else tryFire(actor);}
               }else{
-                if(autoAimTarget(actor)){const target=actor.autoAimTarget;if(actor.b==='ramu'&&target?.alive)actor.a=Math.atan2(target.y-actor.y,target.x-actor.x);if(actor.muiCharging<=0&&!KM.some(km=>km.o===actor)&&!(actor.b==='ramu'&&actor.ramuMode==='fire'))tryFire(actor);}
+                if(actor.b==='broly'){
+                  if(actor.brolyBeamTimer>0) brolyStopMouthLaser(actor,true);
+                  else if(actor.chg>0){ autoAimTarget(actor); brolyMouthBlast(actor,actor.chg); }
+                  else if(autoAimTarget(actor)){ brolyPunch(actor); }
+                  actor.chg=0; actor.holdT=0; actor.hw=false;
+                }
+                else if(autoAimTarget(actor)){const target=actor.autoAimTarget;if(actor.b==='ramu'&&target?.alive)actor.a=Math.atan2(target.y-actor.y,target.x-actor.x);if(actor.muiCharging<=0&&!KM.some(km=>km.o===actor)&&!(actor.b==='ramu'&&actor.ramuMode==='fire'))tryFire(actor);}
               }
             }
           }
@@ -1485,6 +1503,7 @@
     }
     function aimAtNearestEnemy(p){
       const range=p.b==='ramu'?(p.ramuMode==='fire'?(p.k?.fireRange||285):(p.k?.rng||250))
+        :p.b==='broly'?(p.brolyForm>0?460:340)
         :p.b==='deges'?430:Math.max(80,p.k?.rng||230);
       let bestDistance=range,bestEnemy=null;
       for(const enemy of P){
@@ -1697,9 +1716,10 @@
         while(ramuFlameTextureCache.size>8){let oldestKey=null,oldestTime=Infinity;for(const [candidate,entry]of ramuFlameTextureCache)if(entry.lastTime<oldestTime){oldestTime=entry.lastTime;oldestKey=candidate;}if(oldestKey===null)break;ramuFlameTextureCache.delete(oldestKey);}
       }
     }
+    function maxAmmo(p){ return p?.b==='broly' ? (p.brolyForm>0 ? (p.k?.ssAm||6) : (p.k?.maxAm||1)) : 3; }
     function tryFire(p){
       const ramuFlame=p?.b==='ramu'&&p.ramuMode==='fire';
-      if(G.ph!='play'||!p.alive||(!ramuFlame&&p.am<1)||(!ramuFlame&&p.cd>0)||p.lp||p.k.sy||p.tf>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
+      if(G.ph!='play'||!p.alive||(!ramuFlame&&p.am<1)||(!ramuFlame&&p.cd>0)||p.lp||p.k.sy||p.b==='broly'||p.tf>0||(p.brolyTfTimer||0)>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
       if(ramuFlame){if((p.fireEnergy||0)>0&&(p.fireLock||0)<=0){p.nh=0;p.hc=0;}if(p!==me&&p.aiFireHeld&&(p.fireLock||0)<=0&&(p.fireEnergy||0)>0)p.ramuFireActive=true;return;}
       p.nh=0;p.hc=0;
       const isMyControlled = (p===me || (me.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget===p));
@@ -1708,7 +1728,7 @@
       fire(p,0);p.cd=p.b==='deges' ? .75 : p.b==='ramu' ? .75 : .38;
     }
     function sup(p, allowHijacked = false){
-      if(G.ph!='play'||!p.alive||(!allowHijacked&&p.sc<1)||p.tf>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
+      if(G.ph!='play'||!p.alive||(!allowHijacked&&p.sc<1)||p.tf>0||(p.brolyTfTimer||0)>0||p.smokeTimer>0||p.frozenTimer>0||p.ramuDiveTimer>0||p.ramuShieldTimer>0) return;
       p.nh=0;p.hc=0;
       if(p.b==='hacker'&&!allowHijacked){
         const droneX=Number.isFinite(p.hackerDroneX)?p.hackerDroneX:p.x,droneY=Number.isFinite(p.hackerDroneY)?p.hackerDroneY:p.y;
@@ -1743,6 +1763,7 @@
         else if(isNetworkHost && p.isBot){const target=p.b==='deges'?degesAimTarget(p,330):null;window.DaBrawlNet.sendAction('super',p.a,{playerId:p.netId,...(target?{targetX:target.x,targetY:target.y,beerRange:target.range}:{})});}
       }
       p.chg=0; p.holdT=0;
+      if(p.b==='broly'){ brolyActivateSuper(p); return; }
       if(p.k.sy){ if(p.form<5&&!(p.tf>0)&&!p.lp) xform(p); else if(p.form==5&&!(p.tf>0)) superUltraKame(p); return; }
       fire(p,1); p.sc=0;
     }
@@ -1750,6 +1771,264 @@
       p.chg=0; p.sc=0; p.muiCharging=1.2; shake=20;
       for(let i=0;i<30;i++) setTimeout(()=>puff(p.x,p.y,3,'#ffffff',2), i*50);
       setTimeout(()=>{ p.muiCharging=0; KM.push({o:p,a:p.a,x:p.x,y:p.y,len:MW*T,w:100,d:7000,t:.8,m:.8,tk:0,col:'#ffffff',destroys:true}); shake=35; playKameSound(); }, 1200);
+    }
+    function brolyPunch(p){
+      if(!p||G.ph!=='play'||!p.alive||p.am<1||p.cd>0||(p.brolyTfTimer||0)>0||p.lp||p.frozenTimer>0||p.smokeTimer>0||(p.brolyBeamTimer||0)>0) return false;
+      const isSS=p.brolyForm>0;
+      const hand=p.brolyHand?1:0;
+      p.brolyHand=hand?0:1;
+      p.am=Math.max(0,p.am-1);
+      p.nh=0;p.hc=0;
+      p.cd=isSS?0.13:0.20;
+      p.brolyPunchDur=isSS?0.17:0.24;
+      p.brolyPunchTimer=p.brolyPunchDur;
+      p.brolyPunchHand=hand;
+      p.rec=isSS?0.10:0.15;
+      const range=isSS?(p.k?.ssRng||138):(p.k?.rng||88);
+      const arcHalf=isSS?1.35:1.24;
+      const damage=isSS?(p.k?.ssDmg||2750):(p.k?.dmg||2200);
+      F.push({k:'broly-slash',x:p.x,y:p.y,a:p.a,r:range,hand,ss:isSS,l:isSS?0.20:0.24,m:isSS?0.20:0.24});
+      shake=Math.max(shake,isSS?6:4);
+      beep(isSS?165:115,.14,.20,'sawtooth',hand?-55:45);
+      if(networkMode&&(p===me||(isNetworkHost&&p.isBot&&!p.netRemote))&&window.DaBrawlNet){
+        window.DaBrawlNet.sendAction('broly-punch',p.a,{hand,ss:isSS,range,...(p!==me?{playerId:p.netId}:{})});
+      }
+      if(!(networkMode&&p.netRemote)){
+        const cos=Math.cos(p.a), sin=Math.sin(p.a);
+        for(const e of P){
+          if(e===p||!e.alive||e.lp||e.tf>0||(e.brolyTfTimer||0)>0||e.ramuDiveTimer>0)continue;
+          if(!canHitEnemy(p,e,getHijacker(p)))continue;
+          const dx=e.x-p.x, dy=e.y-p.y, d=Math.hypot(dx,dy);
+          if(d>range+18)continue;
+          const ang=Math.atan2(dy,dx);
+          const diff=Math.abs(Math.atan2(Math.sin(ang-p.a),Math.cos(ang-p.a)));
+          if(diff<=arcHalf||d<=36){
+            dmg(e,{d:damage,o:p,s:0,vx:dx||cos,vy:dy||sin,knockback:isSS?22:15});
+            F.push({k:'r',x:e.x,y:e.y,vx:0,vy:0,l:.26,m:.26,rad:42,c:isSS?'#a3e635':'#4ade80'});
+            puff(e.x,e.y,8,isSS?'#bef264':'#4ade80',1.0);
+          }
+        }
+      }
+      return true;
+    }
+    function brolyBlastImpact(x,y,radius,charge=0){
+      const splashR=Math.round(28+charge*48);
+      F.push({k:'r',x,y,vx:0,vy:0,l:.36,m:.36,rad:splashR,c:'#4ade80'});
+      F.push({k:'splash',x,y,rad:Math.round(splashR*.72),l:.34,m:.34,c:'#86efac',seed:Math.random()*6.28});
+      puff(x,y,Math.round(10+charge*14),'#4ade80',1+charge*.7);
+      shake=Math.max(shake,5+charge*7);
+      beep(95,.18,.18,'sawtooth',-45);
+    }
+    function brolyMouthBlast(p, ch=0.5){
+      if(!p||G.ph!=='play'||!p.alive||p.am<1||p.cd>0||(p.brolyTfTimer||0)>0||p.lp||p.frozenTimer>0||p.smokeTimer>0) return false;
+      const c=Math.max(0.05,Math.min(1,ch));
+      p.am=Math.max(0,p.am-1);
+      p.chg=0; p.holdT=0; p.nh=0; p.hc=0;
+      p.cd=0.32; p.rec=0.22;
+      const cos=Math.cos(p.a), sin=Math.sin(p.a);
+      const sx=p.x+cos*22, sy=p.y+sin*22-8;
+      const zRad=10+c*22;
+      const range=195+c*275;
+      const speed=540+c*200;
+      const damage=Math.round(1400+c*2400);
+      const isHeavy=c>=0.85?1:0;
+      B.push({x:sx,y:sy,vx:cos*speed,vy:sin*speed,r:range,d:damage,t:p.t,o:p,s:isHeavy,z:zRad,col:'#4ade80',brolyBlast:true,charge:c,remoteVisual:networkMode&&p!==me&&!(isNetworkHost&&p.isBot)});
+      F.push({k:'r',x:sx,y:sy,vx:0,vy:0,l:.22,m:.22,rad:18+c*24,c:'#86efac'});
+      puff(sx,sy,6+Math.round(c*8),'#4ade80',.8+c*.5);
+      shake=Math.max(shake,4+c*7);
+      beep(150+c*90,.20,.20,'sawtooth',-85);
+      if(networkMode&&(p===me||(isNetworkHost&&p.isBot&&!p.netRemote))&&window.DaBrawlNet){
+        window.DaBrawlNet.sendAction('broly-blast',p.a,{x:sx,y:sy,vx:cos*speed,vy:sin*speed,r:range,z:zRad,d:damage,charge:c,s:isHeavy,...(p!==me?{playerId:p.netId}:{})});
+      }
+      return true;
+    }
+    function brolyStartMouthLaser(p){
+      if(!p||!p.alive||p.brolyForm<=0||(p.brolyTfTimer||0)>0||(p.brolyBeamTimer||0)>0||(p.brolyBeamCd||0)>0) return false;
+      p.brolyBeamTimer=3.0;
+      p.brolyBeamTick=0;
+      p.chg=0;
+      p.nh=0;p.hc=0;
+      shake=Math.max(shake,12);
+      playKameSound();
+      beep(75,.65,.24,'sawtooth',40);
+      if(networkMode&&(p===me||(isNetworkHost&&p.isBot&&!p.netRemote))&&window.DaBrawlNet){
+        window.DaBrawlNet.sendAction('broly-beam-start',p.a,p!==me?{playerId:p.netId}:{});
+      }
+      return true;
+    }
+    function brolyStopMouthLaser(p, applyCd=false){
+      if(!p) return;
+      const wasActive=(p.brolyBeamTimer||0)>0;
+      p.brolyBeamTimer=0;
+      p.brolyBeamTick=0;
+      if(applyCd&&wasActive){ p.brolyBeamCd=2.0; p.holdT=0; }
+      if(wasActive&&networkMode&&(p===me||(isNetworkHost&&p.isBot&&!p.netRemote))&&window.DaBrawlNet){
+        window.DaBrawlNet.sendAction('broly-beam-stop',p.a,p!==me?{playerId:p.netId}:{});
+      }
+    }
+    function brolyMouthLaserReach(p){
+      const cos=Math.cos(p.a), sin=Math.sin(p.a);
+      const sx=p.x+cos*18, sy=p.y+sin*18-9;
+      return {sx,sy,cos,sin,len:p.k?.sr||750,hw:42};
+    }
+    function brolyBeamHit(p, dt){
+      if(!p||!p.alive||(p.brolyBeamTimer||0)<=0) return;
+      const beam=brolyMouthLaserReach(p);
+      shake=Math.max(shake,9);
+      if(Math.random()<0.75){
+        const rl=30+Math.random()*(beam.len*0.75);
+        puff(beam.sx+beam.cos*rl+(Math.random()-.5)*28,beam.sy+beam.sin*rl+(Math.random()-.5)*28,1,'#4ade80',.8);
+      }
+      if(networkMode&&p.netRemote) return;
+      p.brolyBeamTick=(p.brolyBeamTick||0)-dt;
+      if(p.brolyBeamTick>0) return;
+      p.brolyBeamTick=0.15;
+      for(const e of P){
+        if(e===p||!e.alive||e.lp||e.tf>0||(e.brolyTfTimer||0)>0||e.ramuDiveTimer>0)continue;
+        if(!canHitEnemy(p,e,getHijacker(p)))continue;
+        const rx=e.x-beam.sx, ry=e.y-beam.sy;
+        const along=rx*beam.cos+ry*beam.sin, side=Math.abs(-rx*beam.sin+ry*beam.cos);
+        if(along>-12&&along<=beam.len&&side<=beam.hw+15){
+          dmg(e,{d:660,o:p,s:1,vx:beam.cos,vy:beam.sin,knockback:10});
+          puff(e.x,e.y,4,'#bbf7d0',.85);
+        }
+      }
+      const stepTile=24;
+      for(let d=32;d<=Math.min(540,beam.len);d+=stepTile){
+        const wx=beam.sx+beam.cos*d, wy=beam.sy+beam.sin*d;
+        const ci=Math.floor(wx/T), cj=Math.floor(wy/T);
+        for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){
+          const i=ci+di, j=cj+dj;
+          if(i>0&&j>0&&i<MW-1&&j<MH-1&&M[j]?.[i]==='#'){
+            const cx=(i+.5)*T, cy=(j+.5)*T;
+            const dx=cx-beam.sx, dy=cy-beam.sy;
+            const along=dx*beam.cos+dy*beam.sin, side=Math.abs(-dx*beam.sin+dy*beam.cos);
+            if(along>0&&side<=beam.hw*0.72&&breakLocalWall(i,j)){
+              puff(cx,cy,7,'#4ade80',1.1);
+              if(networkMode&&window.DaBrawlNet)window.DaBrawlNet.sendAction('wall-break',0,{i,j});
+            }
+          }
+        }
+      }
+    }
+    function brolyActivateSuper(p){
+      if(!p||!p.alive) return;
+      p.sc=0; p.chg=0; p.holdT=0; p.hw=false;
+      if(p.brolyForm>0){
+        p.brolyFormTimer=20.0;
+        p.am=maxAmmo(p);
+        p.hp=Math.min(p.mh,p.hp+1500);
+        F.push({k:'r',x:p.x,y:p.y,vx:0,vy:0,l:.55,m:.55,rad:165,c:'#a3e635'});
+        F.push({k:'t',x:p.x,y:p.y-46,vx:0,vy:-36,l:.95,m:.95,tx:'MAXIMUM RAGE!',c:'#bef264'});
+        puff(p.x,p.y,26,'#4ade80',1.8); shake=Math.max(shake,18);
+        if(!(networkMode&&p.netRemote)){
+          for(const e of P){
+            if(e===p||!e.alive||e.lp||e.tf>0||!canHitEnemy(p,e))continue;
+            const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);
+            if(d<=165)dmg(e,{d:1200,o:p,s:1,vx:dx||1,vy:dy,knockback:42});
+          }
+        }
+        return;
+      }
+      brolyStopMouthLaser(p,false);
+      p.brolyPunchTimer=0;
+      p.brolyHeat=0;
+      p.brolyTfTimer=3.0;
+      p.h=0;
+      shake=Math.max(shake,16);
+      playTransformSound('normal');
+      beep(55,1.0,0.24,'sawtooth',80);
+      F.push({k:'t',x:p.x,y:p.y-46,vx:0,vy:-22,l:1.1,m:1.1,tx:'ARGGGHH!!',c:'#4ade80'});
+    }
+    function brolyTfStep(p,dt){
+      if(!p||(p.brolyTfTimer||0)<=0) return;
+      p.brolyTfTimer=Math.max(0,p.brolyTfTimer-dt);
+      const el=3.0-p.brolyTfTimer;
+      if(el<0.85){
+        p.h=0;
+        shake=Math.max(shake,14+el*6);
+        if(Math.random()<0.55){
+          const ang=Math.random()*6.283, r=18+Math.random()*28;
+          F.push({k:'p',x:p.x+Math.cos(ang)*r,y:p.y+Math.sin(ang)*r*.5,vx:-Math.cos(ang)*40,vy:-45-Math.random()*60,l:.32,m:.32,c:Math.random()<.5?'#4ade80':'#bef264',s:4+Math.random()*5});
+        }
+      } else if(el<2.45){
+        const liftU=Math.min(1,(el-0.85)/0.95);
+        p.h=liftU*48+Math.sin(el*18)*2.5;
+        shake=Math.max(shake,20);
+        if(Math.random()<0.85){
+          F.push({k:'p',x:p.x+(Math.random()-.5)*46,y:p.y+12,vx:(Math.random()-.5)*28,vy:-340-Math.random()*260,l:.45,m:.45,c:Math.random()<.4?'#dcfce7':'#4ade80',s:6+Math.random()*8});
+        }
+        if(Math.random()<0.28) F.push({k:'r',x:p.x,y:p.y+12,vx:0,vy:0,l:.38,m:.38,rad:105+Math.random()*55,c:'#4ade80'});
+      } else {
+        const downU=Math.max(0,Math.min(1,(el-2.45)/0.55));
+        p.h=(1-downU)*48;
+        shake=Math.max(shake,14);
+      }
+      if(p.brolyTfTimer<=0){
+        p.h=0;
+        if(!p.netRemote){
+          p.brolyForm=1;
+          p.brolyFormTimer=20.0;
+          p.am=maxAmmo(p);
+          p.cd=0; p.brolyBeamCd=0; p.brolyBeamTimer=0;
+          p.mh=12500; p.hp=Math.min(p.mh,p.hp+1500);
+          for(const e of P){
+            if(e===p||!e.alive||e.lp||e.tf>0||!canHitEnemy(p,e))continue;
+            const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);
+            if(d<=150)dmg(e,{d:1000,o:p,s:1,vx:dx||1,vy:dy,knockback:48});
+          }
+        }
+        wf=0.75; shake=26;
+        F.push({k:'r',x:p.x,y:p.y,vx:0,vy:0,l:.65,m:.65,rad:195,c:'#4ade80'});
+        F.push({k:'splash',x:p.x,y:p.y,rad:115,l:.5,m:.5,c:'#86efac',seed:Math.random()*6.28});
+        F.push({k:'t',x:p.x,y:p.y-52,vx:0,vy:-30,l:1.3,m:1.3,tx:'LEGENDARY SUPER SAIYAN!',c:'#bef264'});
+        puff(p.x,p.y,34,'#4ade80',2.2); star(p.x,p.y,18);
+        playTransformSound('galaxy');
+      }
+    }
+    function brolyU(p,dt,isHolding){
+      if(!p||p.b!=='broly') return;
+      if((p.brolyTfTimer||0)>0||p.tf>0||p.lp||p.frozenTimer>0||p.smokeTimer>0||!p.alive){
+        p.chg=0; p.holdT=0; p.hw=false;
+        if((p.brolyBeamTimer||0)>0) brolyStopMouthLaser(p,false);
+        return;
+      }
+      if(p.brolyForm>0){
+        if((p.brolyBeamTimer||0)>0){
+          if(isHolding){
+            p.brolyBeamTimer=Math.max(0,p.brolyBeamTimer-dt);
+            if(p.brolyBeamTimer<=0) brolyStopMouthLaser(p,true);
+          } else {
+            brolyStopMouthLaser(p,true);
+          }
+          p.hw=isHolding;
+          return;
+        }
+        if(isHolding){
+          p.holdT+=dt;
+          if(p.holdT>=0.24 && (p.brolyBeamCd||0)<=0) brolyStartMouthLaser(p);
+        } else if(p.hw){
+          brolyPunch(p);
+          p.holdT=0; p.chg=0;
+        } else {
+          p.holdT=0; p.chg=0;
+        }
+        p.hw=isHolding;
+        return;
+      }
+      if(isHolding){
+        p.holdT+=dt;
+        if(p.holdT>0.22 && p.am>=1){
+          p.chg=Math.min(1,(p.holdT-0.22)/1.4);
+        }
+      } else if(p.hw){
+        if(p.chg>0 && p.am>=1) brolyMouthBlast(p,p.chg);
+        else if(p.holdT<=0.22) brolyPunch(p);
+        p.chg=0; p.holdT=0;
+      } else {
+        p.holdT=0; p.chg=0;
+      }
+      p.hw=isHolding;
     }
     function fire(p,s){
       p.nh=0;p.hc=0;
@@ -1781,6 +2060,11 @@
       if(!s && networkMode && isNetworkHost && p.isBot && !p.netRemote && window.DaBrawlNet){
         const target=p.b==='deges'?degesAimTarget(p,300):null;
         window.DaBrawlNet.sendAction('bot-fire',p.a,{playerId:p.netId,...(target?{targetX:target.x,targetY:target.y,beerRange:target.range}:{})});
+      }
+      if(p.b==='broly'){
+        if(s) brolyActivateSuper(p);
+        else brolyPunch(p);
+        return;
       }
       K=p.k; if(s&&K.lg){ leap(p,0); return; }
       if(p.b==='ramu'){
@@ -1915,6 +2199,15 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         else if(tele(p)) p.gcd=10;
         return;
       }
+      if(p.b==='broly'){
+        p.gcd=12;
+        const maxJump=120;
+        let d=(p.mx||p.my)?maxJump:55, ang=(p.mx||p.my)?Math.atan2(p.my,p.mx):p.a;
+        let ex=p.x+Math.cos(ang)*d, ey=p.y+Math.sin(ang)*d;
+        while(d>0 && hitW(ex,ey,15)){ d-=8; ex=p.x+Math.cos(ang)*d; ey=p.y+Math.sin(ang)*d; }
+        p.lp={sx:p.x,sy:p.y,ex,ey,t:0,dur:p.brolyForm>0?0.34:0.42,d:p.brolyForm>0?1900:1600,r:155,b:false,brolyWave:true};
+        beep(210,.32,.16,'triangle',220); return;
+      }
       if(p.k.lg){ if(asteroid(p)) p.gcd=10; return; }
       p.gcd=10; p.dash=.22; p.dd=(p.mx||p.my)?Math.atan2(p.my,p.mx):p.a; puff(p.x,p.y,8,'#fff'); beep(300,.2,.1,'triangle',400);
     }
@@ -1923,10 +2216,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       K=p.k;
       if(p.b==='hacker'&&p.hackerDroneControl){const l=Math.hypot(ix,iy);p.mx=l?ix/l:0;p.my=l?iy/l:0;if(l>.05){const m=Math.min(1,l);p.hackerDroneX=Math.max(18,Math.min(MW*T-18,p.hackerDroneX+p.mx*m*220*dt));p.hackerDroneY=Math.max(18,Math.min(MH*T-18,p.hackerDroneY+p.my*m*220*dt));}return;}
       const isBeamShooting = KM.some(k=>k.o===p), isMaxCharging = (p.k.sy && p.k.mode===0 && p.chg>=0.95);
-      if((p.frozenTimer||0)>0||p.muiCharging>0||isBeamShooting||isMaxCharging||(p.ramuShieldTimer||0)>0||(p.smokeTimer||0)>0||(p.ramuDiveLift||0)>0){p.mx=p.my=0;return;}
+      if((p.frozenTimer||0)>0||p.muiCharging>0||isBeamShooting||isMaxCharging||(p.ramuShieldTimer||0)>0||(p.smokeTimer||0)>0||(p.ramuDiveLift||0)>0||(p.brolyTfTimer||0)>0){p.mx=p.my=0;return;}
       const l = Math.hypot(ix,iy); p.mx = l?ix/l:0; p.my = l?iy/l:0;
+      const moveSpd = p.b==='broly' ? ((p.brolyForm>0?(K.ssSpd||148):K.spd)*((p.brolyBeamTimer||0)>0?0.35:1)) : K.spd;
       if(p.dash>0){ p.dash-=dt; mv(p, Math.cos(p.dd)*780*dt, Math.sin(p.dd)*780*dt); if(Math.random()<.6) puff(p.x,p.y,1,'#fff',.3); }
-      else if(l>.05){ const m = Math.min(1,l); mv(p, p.mx*m*K.spd*dt, p.my*m*K.spd*dt); p.walk+=dt*12; }
+      else if(l>.05){ const m = Math.min(1,l); mv(p, p.mx*m*moveSpd*dt, p.my*m*moveSpd*dt); p.walk+=dt*12; }
     }
     function dmg(t,b){
       if(t.ramuDiveTimer>0)return;
@@ -1954,7 +2248,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         }
         return;
       }
-      if(t.tf>0) return;
+      if(t.tf>0||(t.brolyTfTimer||0)>0) return;
       if((t.shieldTimer||0)>0||(t.ramuShieldTimer||0)>0){F.push({k:'p',x:t.x+(Math.random()-.5)*24,y:t.y+(Math.random()-.5)*30,vx:0,vy:0,l:.18,m:.18,c:'#8be9ff',s:18});return;}
       if(t.dodge>0){
         t.dodgeFx=0.25; if(!t.afterimages) t.afterimages=[];
@@ -1968,6 +2262,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if(b.fireStream){t.burnTimer=Math.max(t.burnTimer||0,.55);t.burnTick=Math.max(t.burnTick||0,3);t.burnOwner=b.o||t.burnOwner;}
       else if(b.fireBall){t.burnTimer=Math.max(t.burnTimer||0,2.2);t.burnTick=Math.min(t.burnTick||.5,.5);t.burnOwner=b.o||t.burnOwner;}
       t.lastHitAt=performance.now(); if(!t.isDummy) t.hp-=b.d;
+      if(t.b==='broly'&&!t.brolyForm&&(Number(b.d)||0)>0){
+        t.brolyHeat=Math.min(1,(t.brolyHeat||0)+Math.max(0.12,Math.min(0.32,(Number(b.d)||0)/1500)));
+        t.sc=Math.min(1,(t.sc||0)+0.025);
+        for(let g=0;g<3;g++)F.push({k:'broly-gas',x:t.x+(Math.random()-.5)*22,y:t.y-6+(Math.random()-.5)*10,vx:(Math.random()-.5)*16,vy:-46-Math.random()*36,l:.85,m:.85,r:4.5+Math.random()*4,c:'#d9f99d'});
+      }
       t.nh=0; t.fl=.1; if(!b.s&&b.o&&b.o!==t&&(!(b.o.b==='ramu'&&b.o.ramuMode==='fire')||b.fireStream||b.fireBall))b.o.sc=Math.min(1,b.o.sc+(b.fireStream?(b.o.k.fireSuperCharge||6.6)/100:b.d*.0004*(b.o.k.cm||0.5)));
       F.push({k:'t', x:t.x+(Math.random()-.5)*20, y:t.y-30, vx:0, vy:-60, l:.7, m:.7, tx:Math.round(b.d)});
       if(b.knockback){const l=Math.hypot(b.vx,b.vy)||1;mv(t,b.vx/l*b.knockback,b.vy/l*b.knockback);}else if(b.s){const l=Math.hypot(b.vx,b.vy)||1;mv(t,b.vx/l*13,b.vy/l*13);}
@@ -1982,7 +2281,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       b.aiFireHeld=false;
       // A hacked fighter is fully player-driven: no bot movement, aiming, attacks, gadgets, or supers.
       if((b.hackedById&&b.hackUntil>Date.now())||(b.hackerControlledBy&&(b.hackerControlTimer||0)>0)){step(b,0,0,dt);b.aiFireHeld=false;return;}
-      if(b.smokeTimer>0||b.frozenTimer>0){step(b,0,0,dt);return;}
+      if(b.smokeTimer>0||b.frozenTimer>0||(b.brolyTfTimer||0)>0){step(b,0,0,dt);return;}
       if(b.isDummy){
         let tg=null,bd=1e9;
         for(const e of P){if(e===b||!e.alive||(gameMode==='duo'&&e.t===b.t)||(gameMode!=='showdown'&&gameMode!=='duo'&&e.t===b.t))continue;const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;tg=e;}}
@@ -2039,8 +2338,22 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const shotSpeed=b.b==='deges'?430:(b.k.bs||550),pred=aiPredictPoint(b,tg,shotSpeed,b.b==='deges'?.45:.65);
       b.a=Math.atan2(pred.y-b.y,pred.x-b.x)+(Math.random()-.5)*.025;
       if(b.b==='deges')b.remoteBeerTarget={x:pred.x,y:pred.y};
-      const clearShot=!aiLineBlocked(b.x,b.y,tg.x,tg.y),attackRange=b.b==='deges'?300:(K.rng||230),superRange=b.b==='deges'?330:(K.sr||attackRange);
-      if(b.b==='ramu'&&b.ramuMode==='fire'){
+      const clearShot=!aiLineBlocked(b.x,b.y,tg.x,tg.y),attackRange=b.b==='deges'?300:b.b==='broly'?(b.brolyForm>0?140:92):(K.rng||230),superRange=b.b==='deges'?330:(K.sr||attackRange);
+      if(b.b==='broly'){
+        if(b.sc>=1 && (b.brolyTfTimer||0)<=0){sup(b);return;}
+        if((b.brolyBeamTimer||0)>0){
+          b.brolyBeamTimer=Math.max(0,b.brolyBeamTimer-dt);
+          if(b.brolyBeamTimer<=0||bd>540)brolyStopMouthLaser(b,true);
+          return;
+        }
+        if(b.brolyForm>0){
+          if(bd>150&&bd<440&&clearShot&&(b.brolyBeamCd||0)<=0&&Math.random()<dt*1.3){brolyStartMouthLaser(b);return;}
+          if(b.am>=1&&b.cd<=0&&bd<=attackRange+10){brolyPunch(b);}
+        } else {
+          if(b.am>=1&&b.cd<=0&&bd<=attackRange+10){brolyPunch(b);}
+          else if(b.am>=1&&b.cd<=0&&clearShot&&bd>105&&bd<390&&Math.random()<dt*1.4){brolyMouthBlast(b,0.45+Math.random()*0.45);}
+        }
+      } else if(b.b==='ramu'&&b.ramuMode==='fire'){
         const flameTarget=clearShot&&bd<attackRange-15&&(b.fireEnergy||0)>0&&(b.fireLock||0)<=0;
         b.aiFireHeld=flameTarget;
         if(flameTarget&&b.cd<=0){tryFire(b);b.cd=.16;}
@@ -2048,7 +2361,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         if(b.sc>=1&&bd<superRange-30){sup(b);b.cd=.8;}
         else if(b.am>=1&&bd<attackRange-15){tryFire(b);b.cd=.45+Math.random()*.5;}
       }
-      if(!tryBotDegešGadget(b,dt)&&b.gcd<=0&&b.b!=='deges'&&bd>190&&bd<330&&Math.random()<dt*.5){b.mx=Math.cos(b.a);b.my=Math.sin(b.a);b.dd=b.a;gadget(b);}
+      if(!tryBotDegešGadget(b,dt)&&b.gcd<=0&&b.b!=='deges'&&((b.b==='broly'&&bd<150)||(b.b!=='broly'&&bd>190&&bd<330))&&Math.random()<dt*.55){b.mx=Math.cos(b.a);b.my=Math.sin(b.a);b.dd=b.a;gadget(b);}
     }
     function upd(dt){
       const aiFramePositions=new Map(P.map(p=>[p,{x:p.x,y:p.y}]));
@@ -2068,6 +2381,32 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if(G.ph=='play' && !isTestMode){ gasDist += (Math.max(MW, MH) / 960) * dt; }
       for(const p of P){
         p.fl-=dt;p.rec-=dt;p.cd-=dt;p.gcd-=dt;p.kcd-=dt;p.frozenTimer=Math.max(0,(p.frozenTimer||0)-dt);p.systemCrashTimer=Math.max(0,(p.systemCrashTimer||0)-dt);p.bt-=dt;p.shieldTimer=Math.max(0,(p.shieldTimer||0)-dt);p.ramuShieldTimer=Math.max(0,(p.ramuShieldTimer||0)-dt);p.ramuTransform=Math.max(0,(p.ramuTransform||0)-dt);p.fireLock=Math.max(0,(p.fireLock||0)-dt);p.ramuDiveLift=Math.max(0,(p.ramuDiveLift||0)-dt);p.ramuWallSyncTimer=Math.max(0,(p.ramuWallSyncTimer||0)-dt);
+        p.brolyPunchTimer=Math.max(0,(p.brolyPunchTimer||0)-dt);
+        p.brolyBeamCd=Math.max(0,(p.brolyBeamCd||0)-dt);
+        if(p.b==='broly'&&p.alive){
+          if((p.brolyTfTimer||0)>0) brolyTfStep(p,dt);
+          if(p.brolyForm>0&&p.brolyFormTimer>0&&!p.netRemote){
+            p.brolyFormTimer=Math.max(0,p.brolyFormTimer-dt);
+            if(p.brolyFormTimer<=0){
+              p.brolyForm=0;
+              p.mh=BR.broly.hp; p.hp=Math.min(p.hp,p.mh);
+              p.am=Math.min(maxAmmo(p),p.am);
+              brolyStopMouthLaser(p,false);
+            }
+          }
+          if(!p.brolyForm&&(p.brolyHeat||0)>0.04){
+            if(p.nh>4.5) p.brolyHeat=Math.max(0,p.brolyHeat-dt*0.06);
+            p.brolyHeatSpawnT=(p.brolyHeatSpawnT||0)-dt;
+            if(p.brolyHeatSpawnT<=0){
+              p.brolyHeatSpawnT=Math.max(0.055,0.23-p.brolyHeat*0.17);
+              const count=p.brolyHeat>0.6?2:1;
+              for(let h=0;h<count;h++){
+                F.push({k:'broly-gas',x:p.x+(Math.random()-.5)*24,y:p.y-4+(Math.random()-.5)*12,vx:(Math.random()-.5)*14,vy:-36-Math.random()*38*(0.4+p.brolyHeat),l:.85+Math.random()*.35,m:1.2,r:3.8+Math.random()*4.2*(0.5+p.brolyHeat),c:p.brolyHeat>0.55?'#bbf7d0':'#e2e8f0'});
+              }
+            }
+          }
+          if((p.brolyBeamTimer||0)>0) brolyBeamHit(p,dt);
+        }
         const attackHeld=(p===me&&((mdown&&!touch)||(touch&&!!ts.a.active)))||(p.aiFireHeld&&p.b==='ramu'&&p.ramuMode==='fire');
         const localAuthority=!networkMode||p===me||(isNetworkHost&&p.isBot&&!p.netRemote);
         if(p.b==='ramu'&&p.ramuMode==='fire'&&localAuthority){
@@ -2098,7 +2437,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           if(mate){
             const spots=[[0,-76],[76,0],[0,76],[-76,0]];let pos=null;
             for(const [ox,oy] of spots){const x=mate.x+ox,y=mate.y+oy;if(!hitW(x,y,20)){pos={x,y};break;}}
-            p.x=pos?.x??mate.x;p.y=pos?.y??mate.y;p.hp=p.mh;p.alive=true;p.dt=0;p.respawnPending=false;p.shieldTimer=2;p.am=3;p.sc=0;p.cd=0;p.gcd=0;p.tf=0;p.dodge=0;p.fl=.8;
+            p.x=pos?.x??mate.x;p.y=pos?.y??mate.y;p.hp=p.mh;p.alive=true;p.dt=0;p.respawnPending=false;p.shieldTimer=2;p.brolyForm=0;p.brolyFormTimer=0;p.brolyTfTimer=0;p.brolyHeat=0;p.brolyBeamTimer=0;p.brolyBeamCd=0;if(p.b==='broly'){p.mh=BR.broly.hp;p.hp=p.mh;}p.am=maxAmmo(p);p.sc=0;p.cd=0;p.gcd=0;p.tf=0;p.dodge=0;p.fl=.8;
             puff(p.x,p.y,24,'#8be9ff',1.8);star(p.x,p.y,14);beep(760,.25,.1,'triangle',250);
           }else p.respawnPending=false;
         }
@@ -2164,13 +2503,14 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             else if(p.k?.sy && p.burst>0) burstU(p,dt); // Remote Saiyans must animate their released ki-blast burst too.
             continue;
           }
-          K=p.k; p.am = Math.min(3, p.am + dt / K.rel); p.nh+=dt;
+          K=p.k; const amCap=maxAmmo(p), relTime=p.b==='broly'?(p.brolyForm>0?(K.ssRel||0.34):(K.rel||0.5)):K.rel; p.am = Math.min(amCap, p.am + dt / relTime); p.nh+=dt;
           if(p.nh>3.5 && p.hp<p.mh && !p.isDummy){
             p.hc = (p.hc||0) + dt;
             if(p.hc>=.7){ p.hc=0; const h=Math.min(p.mh-p.hp, p.mh*.2); p.hp+=h; F.push({k:'t',x:p.x,y:p.y-30,vx:0,vy:-50,l:.7,m:.7,tx:'+'+Math.round(h),c:'#5f5'}); puff(p.x,p.y,6,'#7f7',.6); beep(700,.12,.06,'triangle',200); }
           } else if(p.nh<=3.5) p.hc=0;
           if(p.dodge>0){ p.dodge-=dt; F.push({k:'p',x:p.x+(Math.random()-.5)*10,y:p.y,vx:0,vy:0,l:.3,m:.3,c:'#cfd8ff',s:14}); }
           if(p.tf>0){ tfx(p,dt); continue; }
+          if((p.brolyTfTimer||0)>0){ step(p,0,0,dt); continue; }
           if(p.lp){ air(p,dt); continue; }
           if(p.human){
             let ix = (keys[keyBinds.right]||keys.arrowright?1:0) - (keys[keyBinds.left]||keys.arrowleft?1:0), iy = (keys[keyBinds.down]||keys.arrowdown?1:0) - (keys[keyBinds.up]||keys.arrowup?1:0);
@@ -2200,15 +2540,16 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
                 controlled.a=Math.atan2(aimY-controlled.y,aimX-controlled.x);
                 p.a=controlled.a;
                 if(mdown&&!touch){
-                  if(networkMode)window.DaBrawlNet?.sendAction?.('fire',controlled.a,{controlledPlayerId:controlled.netId||controlled.id});
+                  if(networkMode&&controlled.b!=='broly')window.DaBrawlNet?.sendAction?.('fire',controlled.a,{controlledPlayerId:controlled.netId||controlled.id});
                   if(controlled.k?.sy) sTap(controlled);
-                  else tryFire(controlled);
+                  else if(controlled.b!=='broly') tryFire(controlled);
                 }
                 if(controlled.k?.sy) syU(controlled,dt);
+                else if(controlled.b==='broly') brolyU(controlled,dt,mdown&&!touch);
               }else if(p===me&&p.hackedById&&p.hackUntil>Date.now()){const controller=P.find(q=>(q.netId||q.id)===p.hackedById);step(p,controller?.mx||0,controller?.my||0,dt);if(controller)p.a=controller.a;}
               else step(p,ix,iy,dt);
             }else step(p,0,0,dt);
-            if(!(p.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive)&&!(p===me&&p.hackedById&&p.hackUntil>Date.now())){if(mdown&&!touch) tryFire(p); if(p.k.sy) syU(p,dt);}
+            if(!(p.b==='hacker'&&hackerHackTimer>0&&hackerHackTarget?.alive)&&!(p===me&&p.hackedById&&p.hackUntil>Date.now())){if(mdown&&!touch&&p.b!=='broly') tryFire(p); if(p.k.sy) syU(p,dt); else if(p.b==='broly') brolyU(p,dt,(mdown&&!touch)||(touch&&!!ts.a.active));}
           } else ai(p,dt);
         }
         for(const p of P){const prev=aiFramePositions.get(p);if(!prev||dt<=0)continue;let vx=(p.x-prev.x)/dt,vy=(p.y-prev.y)/dt;const cap=(BR[p.b]?.spd||150)*1.8,v=Math.hypot(vx,vy);if(v>cap){vx*=cap/v;vy*=cap/v;}p.aiVx=(p.aiVx||0)*.35+vx*.65;p.aiVy=(p.aiVy||0)*.35+vy*.65;}
@@ -2218,18 +2559,32 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           for(let s=0;s<3&&!dead;s++){
             const k=dt/3; b.x+=b.vx*k; b.y+=b.vy*k; b.r-=sp*k; if(b.beer)b.flightT=(b.flightT||0)+k;
             const ti=Math.floor(b.x/T), tj=Math.floor(b.y/T);
-            if(b.r<=0){ dead=true; if(b.remoteVisual){degesImpactVisual(b.x,b.y,b);if(b.beer){const now=Date.now();Z.push({x:b.x,y:b.y,radius:b.splashRadius||(b.superBeer?110:72),owner:b.o,team:b.o?.t??b.t,damage:0,heal:0,superBeer:!!b.superBeer,expires:now+1800,nextTick:now+500,tickMs:1000,lastHit:new Map(),remoteVisual:true});}}else if(b.beer)degesSplash(b.x,b.y,b); else puff(b.x,b.y,1,'#ffe9a0',.3); }
+            if(b.r<=0){ dead=true; if(b.brolyBlast){brolyBlastImpact(b.x,b.y,b.z,b.charge||0);}else if(b.remoteVisual){degesImpactVisual(b.x,b.y,b);if(b.beer){const now=Date.now();Z.push({x:b.x,y:b.y,radius:b.splashRadius||(b.superBeer?110:72),owner:b.o,team:b.o?.t??b.t,damage:0,heal:0,superBeer:!!b.superBeer,expires:now+1800,nextTick:now+500,tickMs:1000,lastHit:new Map(),remoteVisual:true});}}else if(b.beer)degesSplash(b.x,b.y,b); else puff(b.x,b.y,1,'#ffe9a0',.3); }
             else if(b.bn>0 && tile(b.x,b.y)=='#'){ b.x-=b.vx*k; b.y-=b.vy*k; if(tile(b.x+b.vx*k,b.y)=='#') b.vx=-b.vx; else b.vy=-b.vy; b.bn--; }
             else if(!b.beer&&!b.malware&&tile(b.x,b.y)=='#'){
               dead=true;
-              if(b.iceBall){if((!networkMode||isNetworkHost)&&registerLocalIceWallHit(ti,tj))puff(b.x,b.y,4,'#9cf4ff',.6);else puff(b.x,b.y,2,'#cfffff',.35);}
+              if(b.brolyBlast){
+                brolyBlastImpact(b.x,b.y,b.z,b.charge||0);
+                if(b.s&&breakLocalWall(ti,tj)){if(networkMode&&b.o===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('wall-break',0,{i:ti,j:tj});puff(ti*T+T/2,tj*T+T/2,8,'#8a5a2b',1.2);beep(80,.2,.2,'sawtooth',-40);}
+              }
+              else if(b.iceBall){if((!networkMode||isNetworkHost)&&registerLocalIceWallHit(ti,tj))puff(b.x,b.y,4,'#9cf4ff',.6);else puff(b.x,b.y,2,'#cfffff',.35);}
               else if(b.s&&breakLocalWall(ti,tj)){if(networkMode&&b.o===me&&window.DaBrawlNet)window.DaBrawlNet.sendAction('wall-break',0,{i:ti,j:tj});puff(ti*T+T/2,tj*T+T/2,8,'#8a5a2b',1.2);beep(80,.2,.2,'sawtooth',-40);}
               else puff(b.x,b.y,2,'#fff',.4);
             }
             else if(networkMode && b.o?.netRemote){ /* remote owner's browser resolves hits */ }
-          else for(const e of P){ if(!b.beer&&e!==b.o && e.alive && !e.lp && !(e.tf>0) && !(e.ramuDiveTimer>0) && Math.hypot(e.x-b.x,e.y-b.y)<20+(b.z>9?b.z-9:0)){
+          else for(const e of P){ if(!b.beer&&e!==b.o && e.alive && !e.lp && !(e.tf>0) && !((e.brolyTfTimer||0)>0) && !(e.ramuDiveTimer>0) && Math.hypot(e.x-b.x,e.y-b.y)<20+(b.z>9?b.z-9:0)){
             if(!canHitEnemy(b.o||{t:b.t}, e, getHijacker(b.o)))continue;
-            if(b.beer){degesSplash(b.x,b.y,b);}
+            if(b.brolyBlast){
+              brolyBlastImpact(b.x,b.y,b.z,b.charge||0);
+              dmg(e,b);
+              const splashR=28+(b.charge||0)*44;
+              for(const splashTarget of P){
+                if(splashTarget===b.o||splashTarget===e||!splashTarget.alive||splashTarget.lp||splashTarget.tf>0||(splashTarget.brolyTfTimer||0)>0||!canHitEnemy(b.o||{t:b.t},splashTarget,getHijacker(b.o)))continue;
+                const sdx=splashTarget.x-b.x,sdy=splashTarget.y-b.y;
+                if(Math.hypot(sdx,sdy)<=splashR)dmg(splashTarget,{d:Math.round((b.d||1400)*0.6),o:b.o,s:0,vx:sdx||b.vx,vy:sdy||b.vy});
+              }
+            }
+            else if(b.beer){degesSplash(b.x,b.y,b);}
             else dmg(e,b);
             dead=true; break;
           } }
@@ -2347,7 +2702,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             fallback.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-34%);width:min(180px,28vw);height:min(180px,28vw);display:none;align-items:center;justify-content:center;font-size:min(120px,22vw);z-index:230;pointer-events:none;filter:drop-shadow(0 8px 0 #0008)';
             $('featuredBrawler').appendChild(fallback);
           }
-          fallback.textContent=({kuku:'🐔',saiyan:'⚡',shachi:'🦈',pip:'🐧',rex:'🦖',mochi:'🐱',zed:'👾',bolt:'🤖',nova:'🌟',juno:'🦊',taco:'🌮',blaze:'🔥',jax:'🥊',vex:'👻',zane:'😎',ramu:'🧑‍🦲'})[selB]||'⭐';
+          fallback.textContent=({kuku:'🐔',saiyan:'⚡',shachi:'🦈',pip:'🐧',rex:'🦖',mochi:'🐱',zed:'👾',bolt:'🤖',nova:'🌟',juno:'🦊',taco:'🌮',blaze:'🔥',jax:'🥊',vex:'👻',zane:'😎',ramu:'🧑‍🦲',broly:'💪'})[selB]||'⭐';
           // The mobile-mode regression can leave a cleared canvas while the
           // canvas API still reports success. Keep a visible portrait fallback
           // in the lobby whenever mobile layout is enabled.
@@ -2364,7 +2719,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         ctx.setTransform(sc,0,0,sc,c.width/2,c.height/2+dy);
         const oldG = g; g = ctx;
         try {
-          drawP({x:0,y:0,t:0,b:id,a:angle??0.15,walk:0,rec:0,fl:0,alive:true,dt:0,hp:1000,mh:1000,k:BR[id],form:form||0,ramuMode:id==='ramu'?'base':'ice',tf:tf||0,tfn:tfn||1,showcasePose:showcasePose,preview:true,sc:0,afterimages:[]});
+          const previewObj={x:0,y:0,t:0,b:id,a:angle??0.15,walk:0,rec:0,fl:0,alive:true,dt:0,hp:1000,mh:1000,k:BR[id],form:form||0,ramuMode:id==='ramu'?'base':'ice',tf:tf||0,tfn:tfn||1,showcasePose:showcasePose,preview:true,sc:0,afterimages:[]};
+          if(showcasePose&&typeof showcasePose==='object')Object.assign(previewObj,showcasePose);
+          drawP(previewObj);
         } finally { g = oldG; }
         return true;
       } catch(e){ console.error('Brawler renderer error:',id,e); return false; }
@@ -2407,7 +2764,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,cx=w/2,cy=h/2+dy,phase=Math.min(3.35,t);
       let form=0,angle=id==='kuku'?.55:0,tf=0;
       if(id==='saiyan'){if(phase<.75)form=0;else if(phase<2.45){form=1;tf=phase<1.2?1.2-phase:.35;}else form=0;}
-      const armPose=id==='shachi'?Math.max(0,Math.min(1,(phase-.25)/.75))*Math.max(0,Math.min(1,(2.35-phase)/.75)):undefined;
+      const armPose=id==='shachi'?Math.max(0,Math.min(1,(phase-.25)/.75))*Math.max(0,Math.min(1,(2.35-phase)/.75)):(id==='broly'?{brolyTfTimer:phase<2.35?Math.max(0.01,3.0-(phase/2.35)*2.55):0,brolyForm:phase>=2.35?1:0,h:phase>=0.72&&phase<2.35?(Math.sin(Math.min(1,(phase-0.72)/0.6)*Math.PI/2)*14):0,preview:false}:undefined);
       rb(canvas,id,scale,dy,form,angle,tf,1,armPose);c.setTransform(1,0,0,1,0,0);c.save();
       if(id==='kuku'){
         const ex=cx+w*.17,ey=cy+h*.17;
@@ -2442,6 +2799,32 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           if(phase<1.35){const ring=Math.max(0,(phase-.68)/.67);c.globalAlpha=.8*(1-ring);c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.ellipse(cx,cy+12,10+ring*w*.28,6+ring*h*.16,0,0,Math.PI*2);c.stroke();}
         }
         if(phase>.72&&phase<1.08){c.globalAlpha=1-(phase-.72)/.36;c.fillStyle='#fff';c.fillRect(0,0,w,h);}
+      }else if(id==='broly'){
+        if(phase>=0.72&&phase<2.45){
+          const pwr=Math.min(1,(phase-0.72)/.25,(2.45-phase)/.25);
+          c.save();c.globalCompositeOperation='lighter';
+          const colW=w*0.34;
+          const grad=c.createLinearGradient(cx-colW/2,0,cx+colW/2,0);
+          grad.addColorStop(0,'rgba(34,197,94,0)');grad.addColorStop(0.28,'rgba(74,222,128,0.55)');grad.addColorStop(0.5,'rgba(220,252,231,0.92)');grad.addColorStop(0.72,'rgba(74,222,128,0.55)');grad.addColorStop(1,'rgba(34,197,94,0)');
+          c.globalAlpha=pwr*0.85;c.fillStyle=grad;c.fillRect(cx-colW/2,0,colW,cy+22);
+          c.fillStyle='rgba(255,255,255,0.75)';c.fillRect(cx-colW*0.1,0,colW*0.2,cy+16);
+          c.restore();
+        }
+        if(phase>0.25&&phase<3.2){
+          const pwr=Math.min(1,(phase-0.25)/.35,(3.2-phase)/.35);
+          c.save();c.translate(cx,cy);c.scale(scale,scale);c.globalCompositeOperation='lighter';
+          for(let i=0;i<22;i++){
+            const q=phase*7.5+i*1.9,side=i%2===0?-1:1,x=side*(10+(i%4)*3.8)+Math.sin(q)*2.6,y=22-((i*9+phase*42)%56);
+            c.globalAlpha=pwr*(.3+.35*Math.sin(q));c.fillStyle=i%2?'#4ade80':'#bef264';
+            c.beginPath();c.moveTo(x-3,y+6);c.lineTo(x,y-9);c.lineTo(x+3,y+6);c.closePath();c.fill();
+          }
+          c.restore();
+        }
+        if(phase>=2.28&&phase<2.68){
+          const burst=(phase-2.28)/0.4;
+          c.globalAlpha=(1-burst)*0.85;c.fillStyle='#dcfce7';c.fillRect(0,0,w,h);
+          c.strokeStyle='#4ade80';c.lineWidth=4;c.beginPath();c.ellipse(cx,cy+14,16+burst*w*0.36,8+burst*h*0.18,0,0,Math.PI*2);c.stroke();
+        }
       }
       c.restore();return phase<3.35;
     }
@@ -2592,8 +2975,20 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if(u>=1){ p.lp=null; p.h=0; slam(p,l); }
     }
     function slam(p,l){
-      shake=14; F.push({k:'r', x:p.x, y:p.y, vx:0, vy:0, l:.45, m:.45, rad:l.r}); puff(p.x, p.y, 14, '#fff', 1.6); beep(70,.4,.3,'sawtooth',-30);
-      for(const e of P) if(e!==p && e.alive && !e.lp && (gameMode==='showdown'||(gameMode==='duo'&&e.t!==p.t)||(gameMode!=='showdown'&&gameMode!=='duo'&&e.t!==p.t))){ const dx=e.x-p.x, dy=e.y-p.y, d=Math.hypot(dx,dy); if(d<l.r){ dmg(e, {d:l.d, o:p, s:1, vx:dx||1, vy:dy}); mv(e, dx/(d||1)*45, dy/(d||1)*45); } }
+      shake=14;
+      const ringCol=l.brolyWave?'#4ade80':'#fff';
+      F.push({k:'r', x:p.x, y:p.y, vx:0, vy:0, l:.45, m:.45, rad:l.r, c:ringCol});
+      if(l.brolyWave){
+        F.push({k:'splash',x:p.x,y:p.y,rad:Math.round(l.r*.52),l:.42,m:.42,c:'#82d856',seed:Math.random()*6.28});
+        F.push({k:'t',x:p.x,y:p.y-42,vx:0,vy:-36,l:.85,m:.85,tx:'SHOCKWAVE!',c:'#4ade80'});
+        puff(p.x, p.y, 20, '#4ade80', 1.6);
+      } else {
+        puff(p.x, p.y, 14, '#fff', 1.6);
+      }
+      beep(70,.4,.3,'sawtooth',-30);
+      if(!(networkMode&&p.netRemote)){
+        for(const e of P) if(e!==p && e.alive && !e.lp && (gameMode==='showdown'||(gameMode==='duo'&&e.t!==p.t)||(gameMode!=='showdown'&&gameMode!=='duo'&&e.t!==p.t))){ const dx=e.x-p.x, dy=e.y-p.y, d=Math.hypot(dx,dy); if(d<l.r){ dmg(e, {d:l.d, o:p, s:1, vx:dx||1, vy:dy}); mv(e, dx/(d||1)*45, dy/(d||1)*45); } }
+      }
       if(l.b){ const ci=Math.floor(p.x/T), cj=Math.floor(p.y/T); for(let j=cj-2;j<=cj+2;j++)for(let i=ci-2;i<=ci+2;i++) if(i>0&&j>0&&i<MW-1&&j<MH-1&&M[j][i]=='#'&&Math.hypot((i+.5)*T-p.x, (j+.5)*T-p.y)<l.r&&breakLocalWall(i,j)){ puff((i+.5)*T, (j+.5)*T, 6, '#8a5a2b', 1.2); } }
     }
     function tx(s,x,y,sz,c='#fff',al='center'){ g.font=sz+"px 'Lilita One',Impact,sans-serif"; g.textAlign=al; g.lineWidth=sz/5; g.strokeStyle='#000'; g.lineJoin='round'; g.strokeText(s,x,y); g.fillStyle=c; g.fillText(s,x,y); }
@@ -3379,6 +3774,361 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       g.fillStyle='#39ffb6';g.beginPath();g.arc(13,-6,1,0,Math.PI*2);g.fill();
       g.restore();
     }
+    function drawBroly(p){
+      const now=performance.now()*.001, bob=1+Math.sin((p.walk||0))*.04;
+      const ca=Math.cos(p.a), sa=Math.sin(p.a), px=-sa, py=ca;
+      const isSS=(p.brolyForm||0)>0;
+      const tfRem=p.brolyTfTimer||0, isTf=tfRem>0, tfEl=isTf?(3.0-tfRem):0;
+      const tfGhost=isTf&&tfEl>=0.85&&tfEl<2.45;
+      const tfHairHold=isTf&&tfEl<0.85;
+      const tfFlaring=isTf&&tfEl>=0.55;
+
+      g.save();
+      if(isSS) g.scale(1.14, 1.14*bob);
+      else g.scale(1, bob);
+
+      if(tfHairHold) g.translate(Math.sin(now*95)*2.4, Math.cos(now*82)*1.6);
+      else if(tfGhost) g.translate(Math.sin(now*65)*1.2, -3);
+      if(tfGhost) g.globalAlpha*=0.48;
+
+      // Normal-form rising heat shimmer aura when heated by incoming damage
+      if(!isSS&&!isTf&&(p.brolyHeat||0)>0.08&&p.alive){
+        g.save();
+        g.globalCompositeOperation='lighter';
+        for(let i=0;i<5;i++){
+          const ph=(now*2.8+i*0.41)%1;
+          const gx=-13+i*6.5+Math.sin(now*8+i)*2.5, gy=6-ph*38;
+          g.globalAlpha=(1-ph)*(0.18+p.brolyHeat*0.32);
+          g.fillStyle=p.brolyHeat>0.55?'#bbf7d0':'#e2e8f0';
+          g.beginPath();g.arc(gx,gy,4.5+ph*5,0,Math.PI*2);g.fill();
+        }
+        g.restore();
+      }
+
+      // Spiky Green Legendary Ki Aura behind lower armor/legs (surging taller in Super Saiyan)
+      g.save();
+      if(isSS||tfFlaring){
+        g.globalCompositeOperation='lighter';
+        for(let i=0;i<14;i++){
+          const q=now*11+i*1.7, side=i%2===0?-1:1;
+          const ax=side*(10+(i%5)*3.4)+Math.sin(q)*2.6;
+          const ay=18-((i*11+now*48)%48);
+          const fh=10+Math.sin(q*1.4)*4, fw=3.6+(i%2);
+          g.globalAlpha=0.38+0.26*Math.sin(q);
+          g.fillStyle=i%3===0?'#dcfce7':i%2===0?'#a3e635':'#22c55e';
+          g.beginPath();g.moveTo(ax-fw,ay+4);g.lineTo(ax+Math.sin(q)*1.5,ay-fh);g.lineTo(ax+fw,ay+4);g.closePath();g.fill();
+        }
+        g.globalAlpha=1;
+        g.globalCompositeOperation='source-over';
+      }
+      const kiSpikes=[
+        [-27,8,-21,-4,-14,10],[-24,14,-15,-1,-8,14],[-18,17,-10,2,-3,16],
+        [27,8,21,-4,14,10],[24,14,15,-1,8,14],[18,17,10,2,3,16]
+      ];
+      for(let i=0;i<kiSpikes.length;i++){
+        const [x1,y1,tx,ty,x2,y2]=kiSpikes[i];
+        const pulse=(isSS?1.16:1)+Math.sin(now*9+i*1.3)*.08;
+        g.fillStyle=isSS?(i%2===0?'#4ade80':'#bef264'):(i%2===0?'#22c55e':'#4ade80');
+        g.strokeStyle='#15803d';g.lineWidth=1.1;
+        g.beginPath();g.moveTo(x1*pulse,y1);g.lineTo(tx*pulse,ty*pulse);g.lineTo(x2,y2);g.closePath();g.fill();g.stroke();
+      }
+      for(const [bx,by,bw,bh,col] of [[-17,6,7,9,isSS?'#bef264':'#86efac'],[10,6,7,9,isSS?'#bef264':'#86efac'],[-11,9,6,8,'#4ade80'],[5,9,6,8,'#4ade80']]){
+        g.fillStyle=col;g.fillRect(bx,by,bw,bh);
+      }
+      g.restore();
+
+      // Purple boots peeking under tunic hem
+      for(const side of[-1,1]){
+        g.fillStyle='#a855f7';g.strokeStyle='#05070d';g.lineWidth=2;
+        g.beginPath();g.ellipse(side*5.5,20,4.8,3.2,0,0,Math.PI*2);g.fill();g.stroke();
+      }
+
+      // Dark Indigo/Purple Armor Tunic & Torso
+      const armorGrad=g.createLinearGradient(-16,-6,16,18);
+      armorGrad.addColorStop(0,'#3b2d8a');armorGrad.addColorStop(0.55,'#251b5b');armorGrad.addColorStop(1,'#17113b');
+      g.fillStyle=armorGrad;g.strokeStyle='#05070d';g.lineWidth=2.6;
+      g.beginPath();g.moveTo(-16,-6);g.lineTo(16,-6);g.lineTo(14,10);g.lineTo(0,19);g.lineTo(-14,10);g.closePath();g.fill();g.stroke();
+      g.strokeStyle=isSS?'#86efac':'#4338ca';g.lineWidth=1.3;
+      g.beginPath();g.moveTo(-11,0);g.lineTo(-4,8);g.moveTo(11,0);g.lineTo(4,8);g.stroke();
+
+      // Flared Green-with-White-Trim Shoulder Armor Wings
+      for(const side of[-1,1]){
+        g.save();
+        g.fillStyle='#ffffff';g.strokeStyle='#05070d';g.lineWidth=2.4;
+        g.beginPath();g.moveTo(side*11,-7);g.lineTo(side*27,-11);g.lineTo(side*21,-1);g.lineTo(side*10,0);g.closePath();g.fill();g.stroke();
+        const shGrad=g.createLinearGradient(side*11,-7,side*24,-3);
+        shGrad.addColorStop(0,'#16a34a');shGrad.addColorStop(0.55,isSS?'#4ade80':'#22c55e');shGrad.addColorStop(1,isSS?'#bef264':'#4ade80');
+        g.fillStyle=shGrad;
+        g.beginPath();g.moveTo(side*11,-6);g.lineTo(side*23.5,-9.2);g.lineTo(side*19.2,-2.2);g.lineTo(side*11,-1.5);g.closePath();g.fill();
+        g.restore();
+      }
+
+      // Bright Green Collar
+      g.fillStyle=isSS?'#bef264':'#4ade80';g.strokeStyle='#05070d';g.lineWidth=2;
+      g.beginPath();g.roundRect(-8,-8,16,7,3);g.fill();g.stroke();
+
+      // White Rectangular Belt Buckle + Emerald Green Belt Orb
+      g.fillStyle='#f8fafc';g.strokeStyle='#05070d';g.lineWidth=2;
+      g.beginPath();g.roundRect(-6.5,12.5,13,6.5,2);g.fill();g.stroke();
+      g.fillStyle='#1e1b4b';g.fillRect(-3.8,14.5,7.6,3.5);
+      g.fillStyle='#22c55e';g.strokeStyle='#05070d';g.lineWidth=1.8;
+      g.beginPath();g.arc(0,18.2,3.8,0,Math.PI*2);g.fill();g.stroke();
+      g.fillStyle='#dcfce7';g.beginPath();g.arc(-1,17.2,1.3,0,Math.PI*2);g.fill();
+
+      // Tall Wild Spiky Hair Crown (Dark in Base, Neon Lime-Gold in SSJ)
+      const hairBase=isSS?'#bef264':(tfFlaring?'#22c55e':'#090d16');
+      const hairRim=isSS?'#3f6212':'#020617';
+      const hairShine=isSS?'#f7fee7':(tfFlaring?'#86efac':'#334155');
+      const hairScale=isSS?1.12:1;
+      const spikes=[
+        [-22,-13,-27,-22,-16,-22],
+        [-20,-18,-23,-32,-12,-27],
+        [-16,-22,-17,-39,-7,-30],
+        [-10,-24,-9,-43,-1,-32],
+        [-3,-26,0,-46,5,-32],
+        [5,-24,10,-43,12,-29],
+        [11,-22,18,-39,18,-26],
+        [15,-17,24,-31,20,-20],
+        [18,-12,26,-21,19,-13]
+      ];
+      for(let i=0;i<spikes.length;i++){
+        const [x1,y1,tx,ty,x2,y2]=spikes[i];
+        g.fillStyle=hairBase;g.strokeStyle=hairRim;g.lineWidth=2;
+        g.beginPath();g.moveTo(x1,y1);g.lineTo(tx*hairScale,ty*hairScale);g.lineTo(x2,y2);g.closePath();g.fill();g.stroke();
+        g.fillStyle=hairShine;
+        g.beginPath();g.moveTo(x1+(x2-x1)*.18,y1);g.lineTo(tx*hairScale,ty*hairScale+1.5);g.lineTo((x1+x2)*.5,(y1+y2)*.5);g.closePath();g.fill();
+      }
+
+      // Warm Tan Round Face
+      const headGrad=g.createRadialGradient(-4,-16,2,0,-13,17);
+      headGrad.addColorStop(0,'#e5a66c');headGrad.addColorStop(0.55,'#d29055');headGrad.addColorStop(1,'#a66331');
+      g.fillStyle=headGrad;g.strokeStyle='#05070d';g.lineWidth=2.4;
+      g.beginPath();g.ellipse(0,-13,14.5,13.5,0,0,Math.PI*2);g.fill();g.stroke();
+
+      // Jagged Forehead Hair Framing & Bangs
+      g.fillStyle=hairBase;g.strokeStyle=hairRim;g.lineWidth=1.8;
+      g.beginPath();
+      g.moveTo(-14.5,-15);g.quadraticCurveTo(-13,-28,0,-28.5);g.quadraticCurveTo(13,-28,14.5,-15);
+      g.lineTo(10,-19);g.lineTo(7,-14.5);g.lineTo(3.5,-19.5);g.lineTo(0,-15);g.lineTo(-3.5,-19.5);g.lineTo(-7,-14.5);g.lineTo(-10,-19);
+      g.closePath();g.fill();g.stroke();
+      g.strokeStyle=hairShine;g.lineWidth=1.1;
+      g.beginPath();g.moveTo(-9,-24);g.lineTo(-3,-26.5);g.moveTo(2,-26.5);g.lineTo(8,-23.5);g.stroke();
+
+      // Eyes: Red Laser Eyes during Transformation Pillar, Berserker Glow in SSJ, Fierce Pupils in Normal
+      if(tfGhost){
+        for(const side of[-1,1]){
+          const ex=side*5.2, ey=-11.5;
+          g.save();
+          g.fillStyle='#1c0408';g.beginPath();g.ellipse(ex,ey,5.6,5.3,0,0,Math.PI*2);g.fill();
+          g.shadowColor='#ff1e2d';g.shadowBlur=16;
+          g.fillStyle='#ff2233';g.beginPath();g.ellipse(ex,ey,4.2,3.4,0,0,Math.PI*2);g.fill();
+          g.fillStyle='#fff5f5';g.beginPath();g.arc(ex,ey,1.7,0,Math.PI*2);g.fill();
+          g.globalCompositeOperation='lighter';
+          g.strokeStyle='rgba(255,40,60,0.92)';g.lineWidth=2.4;
+          g.beginPath();g.moveTo(ex,ey);g.lineTo(ex+side*17,ey-9);g.moveTo(ex-side*6,ey);g.lineTo(ex+side*6,ey);g.stroke();
+          g.restore();
+        }
+      } else {
+        for(const side of[-1,1]){
+          const ex=side*5.2, ey=-11.5;
+          g.fillStyle='#090d16';
+          g.beginPath();g.ellipse(ex,ey,5.6,5.3,0,0,Math.PI*2);g.fill();
+          if(isSS){
+            g.save();
+            g.shadowColor=(p.brolyBeamTimer||0)>0?'#ff3b3b':'#a3e635';g.shadowBlur=9;
+            g.fillStyle=(p.brolyBeamTimer||0)>0?'#fecaca':'#ecfccb';
+            g.beginPath();g.ellipse(ex,ey,4.2,3.8,0,0,Math.PI*2);g.fill();
+            g.fillStyle=(p.brolyBeamTimer||0)>0?'#ef4444':'#4ade80';
+            g.beginPath();g.arc(ex+ca*1.2,ey+sa*1.1,1.3,0,Math.PI*2);g.fill();
+            g.restore();
+          } else {
+            g.fillStyle='#ffffff';
+            g.beginPath();g.ellipse(ex,ey,4.1,3.9,0,0,Math.PI*2);g.fill();
+            g.fillStyle='#090d16';
+            g.beginPath();g.arc(ex+ca*1.4,ey+sa*1.3,2.2,0,Math.PI*2);g.fill();
+            g.fillStyle='#ffffff';
+            g.beginPath();g.arc(ex+ca*1.4-0.7,ey+sa*1.3-0.7,0.85,0,Math.PI*2);g.fill();
+          }
+        }
+      }
+      // Heavy angled brow ridge
+      g.strokeStyle=isSS?'#3f6212':'#090d16';g.lineWidth=3.2;g.lineCap='round';
+      g.beginPath();g.moveTo(-11,-17.5);g.lineTo(-1.5,-15.5);g.moveTo(11,-17.5);g.lineTo(1.5,-15.5);g.stroke();
+
+      // Open Roaring Mouth + Green Energy Orb while charging Mouth Blast or firing SSJ Mouth Laser
+      const isMouthCharging=!isSS&&!isTf&&(p.chg||0)>0&&p.alive;
+      const isFiringBeam=isSS&&(p.brolyBeamTimer||0)>0&&p.alive;
+      if(isMouthCharging||isFiringBeam||isTf){
+        const mx=ca*6, my=-4.5+sa*4;
+        g.fillStyle='#1f090e';g.strokeStyle='#05070d';g.lineWidth=1.5;
+        g.beginPath();g.ellipse(mx,my,4.6,3.6,0,0,Math.PI*2);g.fill();g.stroke();
+        if(isMouthCharging){
+          const ch=Math.max(0.05,Math.min(1,p.chg||0));
+          const ox=ca*(14+ch*6), oy=-5+sa*(14+ch*6);
+          const orbR=(4+ch*13)*(1+Math.sin(now*32)*0.09);
+          g.save();
+          g.globalCompositeOperation='lighter';
+          g.shadowColor='#4ade80';g.shadowBlur=10+ch*18;
+          g.fillStyle='rgba(34,197,94,0.55)';g.beginPath();g.arc(ox,oy,orbR*1.35,0,Math.PI*2);g.fill();
+          g.fillStyle='#4ade80';g.beginPath();g.arc(ox,oy,orbR,0,Math.PI*2);g.fill();
+          g.fillStyle='#ffffff';g.beginPath();g.arc(ox,oy,orbR*0.48,0,Math.PI*2);g.fill();
+          g.strokeStyle='#bbf7d0';g.lineWidth=1.4;
+          for(let s=0;s<4;s++){
+            const sa2=now*14+s*1.57;
+            g.beginPath();g.moveTo(ox+Math.cos(sa2)*orbR,oy+Math.sin(sa2)*orbR);g.lineTo(ox+Math.cos(sa2)*(orbR+4+ch*5),oy+Math.sin(sa2)*(orbR+4+ch*5));g.stroke();
+          }
+          g.restore();
+        }
+      }
+
+      // Dual Muscular Round Tan Fists with Alternating Right -> Left Heavy Swing Animation
+      const punchRem=p.brolyPunchTimer||0, punchDur=p.brolyPunchDur||0.22;
+      const punchProg=punchRem>0?(1-Math.max(0,Math.min(1,punchRem/punchDur))):0;
+      const activeHand=p.brolyPunchHand?1:0;
+      let fistPositions;
+      let activeIndex=-1;
+      if(p.preview){
+        fistPositions=[[17,-18],[17,6]];
+      }else if(tfHairHold){
+        // Clutching hair/temples with both fists while shaking
+        fistPositions=[[-16,-20+Math.sin(now*70)*1.5],[16,-20-Math.sin(now*70)*1.5]];
+      }else if(tfGhost){
+        // Arms thrown wide inside pillar
+        fistPositions=[[-22,1],[22,1]];
+      }else{
+        const baseRight=[ca*16+px*10, sa*16+py*10-2];
+        const baseLeft=[ca*16-px*10, sa*16-py*10+2];
+        if(punchRem>0){
+          activeIndex=activeHand;
+          const ease=Math.sin(Math.min(1,punchProg)*Math.PI);
+          const sweepSpan=2.35;
+          const swingOffset=activeHand===0?(1.22-punchProg*sweepSpan):(-1.22+punchProg*sweepSpan);
+          const swingAng=p.a+swingOffset;
+          const reach=18+ease*15;
+          const swingPos=[Math.cos(swingAng)*reach, Math.sin(swingAng)*reach];
+          if(activeHand===0){
+            fistPositions=[swingPos, [ca*11-px*11, sa*11-py*11+2]];
+          }else{
+            fistPositions=[[ca*11+px*11, sa*11+py*11-2], swingPos];
+          }
+          // Glowing swing motion trail behind active fist
+          g.save();
+          g.strokeStyle=isSS?'rgba(190,242,100,0.72)':'rgba(74,222,128,0.68)';
+          g.lineWidth=6;g.lineCap='round';
+          g.beginPath();
+          const trailStart=activeHand===0?p.a+1.15:p.a-1.15;
+          g.arc(0,0,reach-2,trailStart,swingAng,activeHand===0);
+          g.stroke();
+          g.restore();
+        }else{
+          fistPositions=[baseRight, baseLeft];
+        }
+      }
+
+      for(let fi=0;fi<fistPositions.length;fi++){
+        const [fx,fy]=fistPositions[fi];
+        const fistScale=(fi===activeIndex)?1.32:1;
+        g.save();
+        g.translate(fx,fy);
+        g.scale(fistScale,fistScale);
+        if(fi===activeIndex){g.shadowColor=isSS?'#bef264':'#4ade80';g.shadowBlur=12;}
+        g.fillStyle='#1c1108';
+        g.beginPath();g.arc(0,0,9.4,0,Math.PI*2);g.fill();
+        g.shadowBlur=0;
+        const fistGrad=g.createRadialGradient(-2,-2,1,0,0,8);
+        fistGrad.addColorStop(0,'#e8b482');fistGrad.addColorStop(0.65,'#d29055');fistGrad.addColorStop(1,'#a86431');
+        g.fillStyle=fistGrad;g.strokeStyle='#05070d';g.lineWidth=1.8;
+        g.beginPath();g.arc(0,0,7.4,0,Math.PI*2);g.fill();g.stroke();
+        g.strokeStyle='#7c4a21';g.lineWidth=1.6;g.lineCap='round';
+        g.beginPath();g.moveTo(-2.6,-1.6);g.lineTo(2.6,-1.6);g.moveTo(-2.6,1.6);g.lineTo(2.6,1.6);g.stroke();
+        g.restore();
+      }
+      g.restore();
+    }
+    function drawBrolyTransformPillar(p, now){
+      const tfRem=p.brolyTfTimer||0;
+      if(p.b!=='broly'||!p.alive||tfRem<=0) return;
+      const el=3.0-tfRem;
+      if(el<0.78||el>2.72) return;
+      const fadeIn=Math.min(1,(el-0.78)/0.16);
+      const fadeOut=el>2.42?Math.max(0,1-(el-2.42)/0.30):1;
+      const pwr=fadeIn*fadeOut;
+      const pulse=1+Math.sin(now*38)*0.09;
+      const halfW=62*pulse;
+      const topY=p.y-1600, botY=p.y+22;
+      g.save();
+      g.globalCompositeOperation='lighter';
+      // Towering energy pillar going straight up past the roof of the map
+      const colGrad=g.createLinearGradient(p.x-halfW,0,p.x+halfW,0);
+      colGrad.addColorStop(0,'rgba(22,163,74,0)');
+      colGrad.addColorStop(0.22,'rgba(34,197,94,0.48)');
+      colGrad.addColorStop(0.42,'rgba(74,222,128,0.85)');
+      colGrad.addColorStop(0.5,'rgba(240,253,244,0.96)');
+      colGrad.addColorStop(0.58,'rgba(74,222,128,0.85)');
+      colGrad.addColorStop(0.78,'rgba(34,197,94,0.48)');
+      colGrad.addColorStop(1,'rgba(22,163,74,0)');
+      g.globalAlpha=pwr*0.9;
+      g.fillStyle=colGrad;
+      g.fillRect(p.x-halfW,topY,halfW*2,botY-topY);
+      // Blinding inner white-lime core shaft
+      g.fillStyle='rgba(236,253,245,0.78)';
+      g.fillRect(p.x-halfW*0.22,topY,halfW*0.44,botY-topY);
+      // Upward rushing spiral energy bands
+      for(let i=0;i<7;i++){
+        const offset=((now*580+i*145)%980);
+        const ry=botY-offset;
+        g.globalAlpha=pwr*0.75;
+        g.strokeStyle=i%2===0?'#bbf7d0':'#4ade80';
+        g.lineWidth=3.5;
+        g.beginPath();g.ellipse(p.x,ry,halfW*(0.52+0.15*Math.sin(now*16+i)),11,0,0,Math.PI*2);g.stroke();
+      }
+      // Ground shockwave crater rings at Broly's feet
+      g.globalAlpha=pwr*0.85;
+      g.strokeStyle='#86efac';g.lineWidth=4;
+      g.beginPath();g.ellipse(p.x,p.y+15,halfW*1.15,24,0,0,Math.PI*2);g.stroke();
+      g.strokeStyle='#dcfce7';g.lineWidth=2.5;
+      g.beginPath();g.ellipse(p.x,p.y+15,halfW*0.72,15,0,0,Math.PI*2);g.stroke();
+      g.restore();
+    }
+    function drawBrolyMassiveBeam(p, now){
+      if(p.b!=='broly'||!p.alive||(p.brolyBeamTimer||0)<=0) return;
+      const beam=brolyMouthLaserReach(p);
+      const pulse=1+Math.sin(now*45)*0.08;
+      const hw=beam.hw*pulse;
+      g.save();
+      g.translate(beam.sx,beam.sy);
+      g.rotate(p.a);
+      g.globalCompositeOperation='lighter';
+      // Outer emerald devastation beam
+      g.globalAlpha=0.52;g.fillStyle='#16a34a';
+      g.beginPath();g.roundRect(0,-hw*1.32,beam.len,hw*2.64,hw*1.1);g.fill();
+      // Mid glowing green plasma
+      g.globalAlpha=0.84;g.fillStyle='#4ade80';
+      g.beginPath();g.roundRect(0,-hw*0.85,beam.len,hw*1.70,hw*0.8);g.fill();
+      // Blinding white-lime core
+      g.globalAlpha=0.98;g.fillStyle='#f0fdf4';
+      g.beginPath();g.roundRect(0,-hw*0.36,beam.len,hw*0.72,hw*0.36);g.fill();
+      // Marching sonic shockwave rings along the beam
+      g.strokeStyle='#bef264';g.lineWidth=3.2;
+      for(let i=0;i<6;i++){
+        const d=((now*920+i*125)%(beam.len-40))+24;
+        g.globalAlpha=0.72*(1-d/beam.len);
+        g.beginPath();g.ellipse(d,0,10,hw*1.12,0,0,Math.PI*2);g.stroke();
+      }
+      // Crackling energy arcs
+      g.globalAlpha=0.85;g.strokeStyle='#dcfce7';g.lineWidth=2.2;
+      for(const side of[-1,1]){
+        g.beginPath();g.moveTo(10,side*hw*0.5);
+        for(let seg=60;seg<=beam.len;seg+=65){
+          g.lineTo(seg,side*(hw*0.5+Math.sin(now*40+seg*0.13+side)*14));
+        }
+        g.stroke();
+      }
+      // Giant mouth blast origin sphere
+      g.globalAlpha=0.95;g.fillStyle='#4ade80';g.beginPath();g.arc(8,0,hw*1.08,0,Math.PI*2);g.fill();
+      g.fillStyle='#ffffff';g.beginPath();g.arc(10,0,hw*0.56,0,Math.PI*2);g.fill();
+      g.restore();
+    }
     function draw3DHackerDrone(p, now){
       if(me && gameMode!=='showdown' && p.t===me.t){
         g.save();
@@ -3537,6 +4287,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       else if(p.b == 'saiyan') drawSa(p);
       else if(p.b === 'ramu'){if(p.preview)drawRamu(p,frameTime);else{drawRamuCached(p,frameTime);drawRamuHandsOverlay(p);}if(p.ramuShieldTimer>0)drawRamuShield();}
       else if(p.b === 'deges') drawDeges(p);
+      else if(p.b === 'broly') drawBroly(p);
       else drawKuku(p);
       if(p.frozenTimer>0&&p.alive){g.save();g.globalAlpha=.55+.2*Math.sin(performance.now()*.018);g.strokeStyle='#9bf3ff';g.lineWidth=2;g.beginPath();g.ellipse(0,1,24,31,0,0,Math.PI*2);g.stroke();for(let i=0;i<4;i++){const a=performance.now()*.001+i*Math.PI/2;g.fillStyle='#e7fdff';g.beginPath();g.moveTo(Math.cos(a)*23,Math.sin(a)*30);g.lineTo(Math.cos(a)*18-2,Math.sin(a)*25);g.lineTo(Math.cos(a)*18+2,Math.sin(a)*25);g.closePath();g.fill();}g.restore();}
       if(p.burnTimer>0&&p.alive){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const a=performance.now()*.006+i*2.4,r=13+(i%3)*4,x=Math.cos(a)*r,y=7+Math.sin(a*1.2)*13;g.globalAlpha=.45+.4*(.5+.5*Math.sin(a));g.fillStyle=i%2?'#ff5a1f':'#ffd166';g.beginPath();g.moveTo(x-2,y+4);g.quadraticCurveTo(x-4,y-1,x+Math.sin(a)*2,y-8);g.quadraticCurveTo(x+5,y-1,x+2,y+4);g.closePath();g.fill();}g.restore();}
@@ -3581,6 +4332,11 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       if(p.kaioken>0 && p.tf<=0) tx('KAIOKEN', p.x, p.y-76, 18, '#ff2020');
       if(p.dodge>0) tx('ULTRA INSTINCT', p.x, p.y-70, 18, '#cfd8ff');
       if(p===me && p.k.sy && p.k.mode===0 && p.kcd>0) tx('KAME '+Math.ceil(p.kcd), p.x, p.y+46, 14, '#6cf');
+      if(p===me&&p.b==='broly'){
+        if((p.brolyBeamTimer||0)>0) tx('LASER · '+p.brolyBeamTimer.toFixed(1)+'s',p.x,p.y-58,14,'#bef264');
+        else if(p.brolyForm>0) tx('SSJ · '+Math.ceil(p.brolyFormTimer||0)+'s',p.x,p.y-58,14,'#a3e635');
+        else if((p.chg||0)>0) tx('BLAST '+Math.round(p.chg*100)+'%',p.x,p.y-58,13,'#86efac');
+      }
       if(p===me&&p.b==='ramu'&&p.ramuMode==='fire'){
         const bx=p.x-44,by=p.y+28,bw=88,bh=9,energy=Math.max(0,Math.min(1,p.fireEnergy||0));
         g.fillStyle='#16131b';g.beginPath();g.roundRect(bx-2,by-2,bw+4,bh+4,5);g.fill();
@@ -3589,9 +4345,18 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         g.fillStyle=grad;g.beginPath();g.roundRect(bx,by,bw*energy,bh,4);g.fill();
         tx(p.fireLock>0?'LOCK · '+p.fireLock.toFixed(1)+'s':'FLAME',p.x,by+22,10,p.fireLock>0?'#ffe6e6':'#ffca70');
       }else if((p===me||(me?.b==='hacker'&&hackerHackTimer>0&&p===hackerHackTarget))&&p.k.mode!==0){
-        for(let i=0;i<3;i++){
+        const amMax=maxAmmo(p);
+        const totalW=amMax===1?40:(amMax===6?60:49);
+        const gap=amMax===6?1.5:2;
+        const barW=(totalW-gap*(amMax-1))/amMax;
+        const startX=p.x-totalW/2;
+        for(let i=0;i<amMax;i++){
           const f=Math.max(0,Math.min(1,p.am-i));
-          g.fillStyle='#000';g.fillRect(p.x-24+i*17,p.y+27,15,7);g.fillStyle='#555';g.fillRect(p.x-23+i*17,p.y+28,13,5);g.fillStyle=p.b==='ramu'&&p.ramuMode==='ice'?'#74eaff':(p.b==='hacker'?'#39ffb6':'#ff9a1c');g.fillRect(p.x-23+i*17,p.y+28,13*f,5);
+          const bx=startX+i*(barW+gap);
+          g.fillStyle='#000';g.fillRect(bx-1,p.y+27,barW+2,7);
+          g.fillStyle='#555';g.fillRect(bx,p.y+28,barW,5);
+          g.fillStyle=p.b==='broly'?(p.brolyForm>0?'#a3e635':'#4ade80'):(p.b==='ramu'&&p.ramuMode==='ice'?'#74eaff':(p.b==='hacker'?'#39ffb6':'#ff9a1c'));
+          g.fillRect(bx,p.y+28,barW*f,5);
         }
       }
     }
@@ -3757,7 +4522,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             g.fillStyle='#fff';g.font='bold 14px monospace';g.textAlign='left';
             g.fillText('HIJACKED: '+(victim.name||'TARGET')+' ('+victim.b.toUpperCase()+')',cardX+16,cardY+24);
             g.fillStyle='#39ffb6';g.font='12px monospace';
-            g.fillText('HP: '+Math.round(victim.hp)+'/'+Math.round(victim.mh)+' | AMMO: '+Math.round(victim.am||0)+'/3',cardX+16,cardY+46);
+            g.fillText('HP: '+Math.round(victim.hp)+'/'+Math.round(victim.mh)+' | AMMO: '+Math.round(victim.am||0)+'/'+maxAmmo(victim),cardX+16,cardY+46);
             g.fillText('SUPER: '+Math.round((victim.sc||0)*100)+'% | GADGET: '+(victim.gcd<=0?'READY':(victim.gcd).toFixed(1)+'s'),cardX+16,cardY+66);
           }
           g.restore();
@@ -3811,9 +4576,36 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             g.beginPath();g.moveTo(-f.rad*.9,-f.rad*.12);g.quadraticCurveTo(-f.rad*1.2,-f.rad*.62,-f.rad*.55,-f.rad*.72);g.quadraticCurveTo(-f.rad*.1,-f.rad*1.12,f.rad*.18,-f.rad*.68);g.quadraticCurveTo(f.rad*.85,-f.rad*.9,f.rad*.92,-f.rad*.28);g.quadraticCurveTo(f.rad*1.18,f.rad*.25,f.rad*.52,f.rad*.52);g.quadraticCurveTo(-f.rad*.08,f.rad*.85,-f.rad*.6,f.rad*.48);g.quadraticCurveTo(-f.rad*1.12,f.rad*.32,-f.rad*.9,-f.rad*.12);g.closePath();
             g.fillStyle=f.c;g.strokeStyle=f.c==='#398b35'?'#d9ffc2':'#f8d881';g.lineWidth=2;g.fill();g.stroke();g.globalAlpha=u*.42;g.strokeStyle=f.c==='#398b35'?'#efffe0':'#fff3c4';g.lineWidth=3;g.beginPath();g.ellipse(-f.rad*.12,-f.rad*.2,f.rad*.4,f.rad*.12,-.25,Math.PI*1.05,Math.PI*1.8);g.stroke();g.restore();
           }
+          else if(f.k=='r'){ g.save(); g.globalAlpha=u*.85; g.strokeStyle=f.c||'#fff'; g.lineWidth=4; g.beginPath(); g.arc(f.x,f.y,Math.max(6,(f.rad||80)*(1-u*.75)),0,Math.PI*2); g.stroke(); g.restore(); }
+          else if(f.k=='broly-gas'){
+            const gr=f.r*(0.8+(1-u)*0.85);
+            g.save();g.globalAlpha=u*0.58;g.fillStyle=f.c||'#e2e8f0';
+            g.beginPath();g.arc(f.x,f.y,gr,0,Math.PI*2);g.fill();
+            g.globalAlpha=u*0.26;g.fillStyle='#86efac';
+            g.beginPath();g.arc(f.x+2,f.y-2,gr*0.55,0,Math.PI*2);g.fill();
+            g.restore();
+          }
+          else if(f.k=='broly-slash'){
+            const dir=f.hand?1:-1, sweepProg=1-u, r=f.r||88, arc=f.ss?1.35:1.22;
+            const sAng=f.a-dir*arc, eAng=f.a+dir*arc;
+            g.save();g.translate(f.x,f.y);g.globalCompositeOperation='lighter';
+            g.globalAlpha=u*0.72;
+            g.fillStyle=f.ss?'#bef264':'#4ade80';
+            g.beginPath();
+            g.arc(0,0,r*(0.92+sweepProg*0.14),sAng,eAng,dir<0);
+            g.arc(0,0,r*0.54,eAng,sAng,dir>0);
+            g.closePath();g.fill();
+            g.globalAlpha=u*0.95;g.strokeStyle='#f0fdf4';g.lineWidth=f.ss?5:3.5;
+            g.beginPath();g.arc(0,0,r*(0.9+sweepProg*0.12),sAng,eAng,dir<0);g.stroke();
+            g.restore();
+          }
           else { g.globalAlpha=Math.min(1,u*2); tx(f.tx,f.x,f.y,20,f.c||'#ffe14d'); g.globalAlpha=1; }
         }
-        for(const p of [...P].sort((a,b)=>a.y-b.y)) drawP(p,now);
+        for(const p of [...P].sort((a,b)=>a.y-b.y)){
+          if(p.b==='broly'&&(p.brolyTfTimer||0)>0) drawBrolyTransformPillar(p,now);
+          drawP(p,now);
+        }
+        for(const p of P)if(p.b==='broly'&&(p.brolyBeamTimer||0)>0)drawBrolyMassiveBeam(p,now);
         for(const p of P)if(p.alive&&(p.systemCrashTimer||0)>0){g.save();g.fillStyle='#ff3030';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(p.x,p.y-4,12,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#fff';g.font='bold 19px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('!',p.x,p.y-4);g.restore();}
         for(const k of KM){
           const u=k.t/k.m, L=k.len*Math.min(1,(1-u)*7), w=k.w*(u>.15?1:u/.15);
@@ -3861,6 +4653,20 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           } else if(b.isFist){
             g.save(); g.translate(b.x,b.y); g.rotate(Math.atan2(b.vy,b.vx)); g.fillStyle='#f97316'; g.strokeStyle='#000'; g.lineWidth=2;
             g.beginPath(); g.arc(0,0,12,0,6.283); g.fill(); g.stroke(); g.fillStyle='#ffedd5'; g.fillRect(-4,-8,8,6); g.restore();
+          } else if(b.brolyBlast){
+            const rad=b.z||14;
+            g.save();g.translate(b.x,b.y);g.rotate(Math.atan2(b.vy,b.vx));
+            g.globalCompositeOperation='lighter';
+            g.globalAlpha=0.72;g.fillStyle='#22c55e';
+            g.beginPath();g.moveTo(-rad*2.6,0);g.lineTo(0,-rad*0.95);g.lineTo(rad*0.7,0);g.lineTo(0,rad*0.95);g.closePath();g.fill();
+            g.globalAlpha=1;
+            g.shadowColor='#4ade80';g.shadowBlur=16;
+            g.fillStyle='#4ade80';g.beginPath();g.arc(0,0,rad,0,Math.PI*2);g.fill();
+            g.fillStyle='#dcfce7';g.beginPath();g.arc(0,0,rad*0.62,0,Math.PI*2);g.fill();
+            g.fillStyle='#ffffff';g.beginPath();g.arc(rad*0.18,0,rad*0.32,0,Math.PI*2);g.fill();
+            g.shadowBlur=0;
+            g.strokeStyle='#bbf7d0';g.lineWidth=2;g.beginPath();g.arc(0,0,rad*1.12,0,Math.PI*2);g.stroke();
+            g.restore();
           } else {
             g.save(); g.shadowColor = b.col || '#ffe14d'; g.shadowBlur = 14; g.strokeStyle = b.col || '#ffe14d'; g.lineWidth = b.s ? 7 : 4;
             g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx*.03, b.y - b.vy*.03); g.stroke();
@@ -3887,6 +4693,22 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
                 g.save();g.globalAlpha=.22;g.fillStyle='rgba(156,163,175,.42)';g.beginPath();g.arc(targetX,targetY,radius,0,Math.PI*2);g.fill();
                 g.globalAlpha=.85;g.strokeStyle='rgba(226,232,240,.88)';g.lineWidth=2;g.beginPath();g.moveTo(playerX,playerY);g.lineTo(targetX,targetY);g.stroke();
                 g.beginPath();g.arc(targetX,targetY,radius,0,Math.PI*2);g.stroke();g.globalAlpha=.95;g.beginPath();g.arc(targetX,targetY,4*z,0,Math.PI*2);g.fillStyle='#e5e7eb';g.fill();g.restore();
+              }else if(me.b==='broly'&&!superAim){
+                g.save();g.translate(playerX,playerY);g.rotate(aimAngle);
+                if(me.brolyForm>0&&((me.brolyBeamTimer||0)>0||me.holdT>0.18)){
+                  const bLen=Math.min((me.k.sr||750)*z,Math.max(W,H)*1.6), bW=42*z;
+                  g.fillStyle='rgba(74,222,128,0.22)';g.fillRect(0,-bW,bLen,bW*2);
+                  g.strokeStyle='rgba(190,242,100,0.8)';g.lineWidth=2;g.strokeRect(0,-bW,bLen,bW*2);
+                }else if(!me.brolyForm&&(me.chg||0)>0){
+                  const c=me.chg, bLen=(195+c*275)*z, bW=(10+c*22)*z;
+                  g.fillStyle='rgba(74,222,128,0.20)';g.beginPath();g.moveTo(0,-bW);g.lineTo(bLen,-bW);g.lineTo(bLen,bW);g.lineTo(0,bW);g.closePath();g.fill();
+                  g.strokeStyle='rgba(134,239,172,0.8)';g.lineWidth=2;g.beginPath();g.arc(bLen,0,(28+c*48)*z,0,Math.PI*2);g.stroke();
+                }else{
+                  const rPx=(me.brolyForm>0?(me.k.ssRng||138):(me.k.rng||88))*z, arc=me.brolyForm>0?1.35:1.24;
+                  g.fillStyle='rgba(74,222,128,0.22)';g.beginPath();g.moveTo(0,0);g.arc(0,0,rPx,-arc,arc);g.closePath();g.fill();
+                  g.strokeStyle='rgba(134,239,172,0.78)';g.lineWidth=2;g.beginPath();g.arc(0,0,rPx,-arc,arc);g.stroke();
+                }
+                g.restore();
               }else{
               const isBeam=!!me.k.sy;
               const holdingBeam=isBeam&&(ts.a.active||superPointer!==null)&&!KM.some(km=>km.o===me);
@@ -4063,10 +4885,10 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       getLocalState(){
         if(!me) return null;
         const p=me;
-        return {id:p.netId,brawler:p.b,t:p.t,x:p.x,y:p.y,a:p.a,hp:p.hp,mh:p.mh,alive:p.alive,sc:p.sc,hackTargetId:p.hackTargetId||null,hackedById:p.hackedById||null,hackUntil:p.hackUntil||0,frozenTimer:p.frozenTimer||0,systemCrashTimer:p.systemCrashTimer||0,hackerDroneX:p.hackerDroneX,hackerDroneY:p.hackerDroneY,hackerDroneControl:p.hackerDroneControl,hackerUpgrades:p.hackerUpgrades,am:p.am,cd:p.cd,gcd:p.gcd,kcd:p.kcd,tf:p.tf,tfn:p.tfn,form:p.form,ramuMode:p.ramuMode,ramuTransform:p.ramuTransform,ramuTransformTarget:p.ramuTransformTarget,fireEnergy:p.fireEnergy,fireLock:p.fireLock,ramuDiveTimer:p.ramuDiveTimer,ramuDiveLift:p.ramuDiveLift,ramuWaterHop:p.ramuWaterHop||0,ramuFireActive:p.ramuFireActive,ramuIceBurstRemaining:p.ramuIceBurstRemaining,ramuIceBurstTimer:p.ramuIceBurstTimer,ramuShieldTimer:p.ramuShieldTimer,smokeTimer:p.smokeTimer,freezeMeter:p.freezeMeter,frozenTimer:p.frozenTimer,burnTimer:p.burnTimer,chg:p.chg,holdT:p.holdT,hw:p.hw,muiCharging:p.muiCharging,burst:p.burst,bt:p.bt,dash:p.dash,dodge:p.dodge,kaioken:p.kaioken,ss2:p.ss2,ss2Cooldown:p.ss2Cooldown,walk:p.walk,rec:p.rec,fl:p.fl,sw:p.sw,sd:p.sd,nh:p.nh,mx:p.mx,my:p.my,shieldTimer:p.shieldTimer||0,lp:p.lp?{...p.lp}:null,h:p.h||0};
+        return {id:p.netId,brawler:p.b,t:p.t,x:p.x,y:p.y,a:p.a,hp:p.hp,mh:p.mh,alive:p.alive,sc:p.sc,hackTargetId:p.hackTargetId||null,hackedById:p.hackedById||null,hackUntil:p.hackUntil||0,frozenTimer:p.frozenTimer||0,systemCrashTimer:p.systemCrashTimer||0,hackerDroneX:p.hackerDroneX,hackerDroneY:p.hackerDroneY,hackerDroneControl:p.hackerDroneControl,hackerUpgrades:p.hackerUpgrades,brolyForm:p.brolyForm||0,brolyFormTimer:p.brolyFormTimer||0,brolyTfTimer:p.brolyTfTimer||0,brolyHand:p.brolyHand||0,brolyPunchTimer:p.brolyPunchTimer||0,brolyPunchDur:p.brolyPunchDur||0.22,brolyPunchHand:p.brolyPunchHand||0,brolyHeat:p.brolyHeat||0,brolyBeamTimer:p.brolyBeamTimer||0,brolyBeamCd:p.brolyBeamCd||0,am:p.am,cd:p.cd,gcd:p.gcd,kcd:p.kcd,tf:p.tf,tfn:p.tfn,form:p.form,ramuMode:p.ramuMode,ramuTransform:p.ramuTransform,ramuTransformTarget:p.ramuTransformTarget,fireEnergy:p.fireEnergy,fireLock:p.fireLock,ramuDiveTimer:p.ramuDiveTimer,ramuDiveLift:p.ramuDiveLift,ramuWaterHop:p.ramuWaterHop||0,ramuFireActive:p.ramuFireActive,ramuIceBurstRemaining:p.ramuIceBurstRemaining,ramuIceBurstTimer:p.ramuIceBurstTimer,ramuShieldTimer:p.ramuShieldTimer,smokeTimer:p.smokeTimer,freezeMeter:p.freezeMeter,burnTimer:p.burnTimer,chg:p.chg,holdT:p.holdT,hw:p.hw,muiCharging:p.muiCharging,burst:p.burst,bt:p.bt,dash:p.dash,dodge:p.dodge,kaioken:p.kaioken,ss2:p.ss2,ss2Cooldown:p.ss2Cooldown,walk:p.walk,rec:p.rec,fl:p.fl,sw:p.sw,sd:p.sd,nh:p.nh,mx:p.mx,my:p.my,shieldTimer:p.shieldTimer||0,lp:p.lp?{...p.lp}:null,h:p.h||0};
       },
       getNetworkStates(){
-        const pack=p=>({id:p.netId,x:p.x,y:p.y,a:p.a,hp:p.hp,mh:p.mh,alive:p.alive,sc:p.sc,hackerDroneX:p.hackerDroneX,hackerDroneY:p.hackerDroneY,hackerDroneControl:p.hackerDroneControl,hackerUpgrades:p.hackerUpgrades,am:p.am,cd:p.cd,gcd:p.gcd,kcd:p.kcd,tf:p.tf,tfn:p.tfn,form:p.form,ramuMode:p.ramuMode,ramuTransform:p.ramuTransform,ramuTransformTarget:p.ramuTransformTarget,fireEnergy:p.fireEnergy,fireLock:p.fireLock,ramuDiveTimer:p.ramuDiveTimer,ramuDiveLift:p.ramuDiveLift,ramuWaterHop:p.ramuWaterHop||0,ramuFireActive:p.ramuFireActive,ramuIceBurstRemaining:p.ramuIceBurstRemaining,ramuIceBurstTimer:p.ramuIceBurstTimer,ramuShieldTimer:p.ramuShieldTimer,smokeTimer:p.smokeTimer,freezeMeter:p.freezeMeter,frozenTimer:p.frozenTimer,burnTimer:p.burnTimer,chg:p.chg,holdT:p.holdT,hw:p.hw,muiCharging:p.muiCharging,burst:p.burst,bt:p.bt,dash:p.dash,dodge:p.dodge,kaioken:p.kaioken,ss2:p.ss2,ss2Cooldown:p.ss2Cooldown,walk:p.walk,rec:p.rec,fl:p.fl,sw:p.sw,sd:p.sd,nh:p.nh,mx:p.mx,my:p.my,shieldTimer:p.shieldTimer||0,lp:p.lp?{...p.lp}:null,h:p.h||0});
+        const pack=p=>({id:p.netId,x:p.x,y:p.y,a:p.a,hp:p.hp,mh:p.mh,alive:p.alive,sc:p.sc,hackerDroneX:p.hackerDroneX,hackerDroneY:p.hackerDroneY,hackerDroneControl:p.hackerDroneControl,hackerUpgrades:p.hackerUpgrades,brolyForm:p.brolyForm||0,brolyFormTimer:p.brolyFormTimer||0,brolyTfTimer:p.brolyTfTimer||0,brolyHand:p.brolyHand||0,brolyPunchTimer:p.brolyPunchTimer||0,brolyPunchDur:p.brolyPunchDur||0.22,brolyPunchHand:p.brolyPunchHand||0,brolyHeat:p.brolyHeat||0,brolyBeamTimer:p.brolyBeamTimer||0,brolyBeamCd:p.brolyBeamCd||0,am:p.am,cd:p.cd,gcd:p.gcd,kcd:p.kcd,tf:p.tf,tfn:p.tfn,form:p.form,ramuMode:p.ramuMode,ramuTransform:p.ramuTransform,ramuTransformTarget:p.ramuTransformTarget,fireEnergy:p.fireEnergy,fireLock:p.fireLock,ramuDiveTimer:p.ramuDiveTimer,ramuDiveLift:p.ramuDiveLift,ramuWaterHop:p.ramuWaterHop||0,ramuFireActive:p.ramuFireActive,ramuIceBurstRemaining:p.ramuIceBurstRemaining,ramuIceBurstTimer:p.ramuIceBurstTimer,ramuShieldTimer:p.ramuShieldTimer,smokeTimer:p.smokeTimer,freezeMeter:p.freezeMeter,frozenTimer:p.frozenTimer,burnTimer:p.burnTimer,chg:p.chg,holdT:p.holdT,hw:p.hw,muiCharging:p.muiCharging,burst:p.burst,bt:p.bt,dash:p.dash,dodge:p.dodge,kaioken:p.kaioken,ss2:p.ss2,ss2Cooldown:p.ss2Cooldown,walk:p.walk,rec:p.rec,fl:p.fl,sw:p.sw,sd:p.sd,nh:p.nh,mx:p.mx,my:p.my,shieldTimer:p.shieldTimer||0,lp:p.lp?{...p.lp}:null,h:p.h||0});
         if(!me) return [];
         const states=[pack(me)];
         if(isNetworkHost) for(const p of P) if(p!==me && p.isBot) states.push(pack(p));
@@ -4084,7 +4906,8 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         const maxSpeed=900, speed=Math.hypot(p.netVx,p.netVy);
         if(speed>maxSpeed){p.netVx=p.netVx/speed*maxSpeed;p.netVy=p.netVy/speed*maxSpeed;}
         p.netTarget = {x:nx,y:ny,a:state.a ?? p.a}; p.netTargetAt=now;
-        for(const k of ['hp','mh','alive','sc','am','cd','gcd','kcd','tf','tfn','form','ramuMode','ramuTransform','ramuTransformTarget','fireEnergy','fireLock','ramuDiveTimer','ramuDiveLift','ramuWaterHop','ramuFireActive','ramuShieldTimer','smokeTimer','freezeMeter','frozenTimer','burnTimer','chg','holdT','hw','muiCharging','burst','bt','dash','dodge','kaioken','ss2','ss2Cooldown','walk','rec','fl','sw','sd','nh','mx','my','shieldTimer','lp','h','hackTargetId','hackedById','hackUntil','hackerDroneX','hackerDroneY','hackerDroneControl','hackerUpgrades']) if(state[k]!==undefined) p[k]=state[k];
+        for(const k of ['hp','mh','alive','sc','am','cd','gcd','kcd','tf','tfn','form','ramuMode','ramuTransform','ramuTransformTarget','fireEnergy','fireLock','ramuDiveTimer','ramuDiveLift','ramuWaterHop','ramuFireActive','ramuShieldTimer','smokeTimer','freezeMeter','frozenTimer','burnTimer','chg','holdT','hw','muiCharging','burst','bt','dash','dodge','kaioken','ss2','ss2Cooldown','walk','rec','fl','sw','sd','nh','mx','my','shieldTimer','lp','h','hackTargetId','hackedById','hackUntil','hackerDroneX','hackerDroneY','hackerDroneControl','hackerUpgrades','brolyForm','brolyFormTimer','brolyHand','brolyPunchTimer','brolyPunchDur','brolyPunchHand','brolyHeat','brolyBeamTimer','brolyBeamCd']) if(state[k]!==undefined) p[k]=state[k];
+        if(state.brolyTfTimer!==undefined&&(state.brolyTfTimer===0||Math.abs((p.brolyTfTimer||0)-state.brolyTfTimer)>0.35)) p.brolyTfTimer=state.brolyTfTimer;
         if(p.b==='saiyan' && Number.isFinite(state.form)) p.k=Object.assign({},BR.saiyan,FM[state.form]||{});
         p.netLast=now;
       },
@@ -4137,9 +4960,49 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           const target=P.find(q=>q.netId===msg.targetId);
           if(target){
             target.fl=.16;
-            F.push({k:'t',x:target.x,y:target.y-30,vx:0,vy:-60,l:.7,m:.7,tx:String(Math.max(0,Math.round(Number(msg.damage)||0))),c:'#ffe45c'});
+            const amt=Math.max(0,Math.round(Number(msg.damage)||0));
+            F.push({k:'t',x:target.x,y:target.y-30,vx:0,vy:-60,l:.7,m:.7,tx:String(amt),c:'#ffe45c'});
+            if(target.b==='broly'&&!target.brolyForm&&amt>0){
+              target.brolyHeat=Math.min(1,(target.brolyHeat||0)+0.2);
+              for(let gi=0;gi<2;gi++)F.push({k:'broly-gas',x:target.x+(Math.random()-.5)*20,y:target.y-6,vx:(Math.random()-.5)*14,vy:-45-Math.random()*30,l:.8,m:.8,r:4.5+Math.random()*3.5,c:'#d9f99d'});
+            }
             puff(target.x,target.y,8,'#ffe45c',.8); beep(260,.06,.05,'square',-80);
           }
+          return;
+        }
+        if(msg.action==='broly-punch'){
+          const isSS=!!msg.ss, hand=msg.hand?1:0;
+          if(Number.isFinite(msg.angle)) p.a=msg.angle;
+          p.brolyPunchHand=hand;
+          p.brolyHand=hand?0:1;
+          p.brolyPunchDur=isSS?0.17:0.24;
+          p.brolyPunchTimer=p.brolyPunchDur;
+          p.rec=isSS?0.10:0.15;
+          const rng=Number(msg.range)||(isSS?138:88);
+          F.push({k:'broly-slash',x:p.x,y:p.y,a:p.a,r:rng,hand,ss:isSS,l:isSS?0.20:0.24,m:isSS?0.20:0.24});
+          beep(isSS?165:115,.14,.18,'sawtooth',hand?-55:45);
+          return;
+        }
+        if(msg.action==='broly-blast'){
+          if(Number.isFinite(msg.angle)) p.a=msg.angle;
+          const x=Number(msg.x),y=Number(msg.y),vx=Number(msg.vx),vy=Number(msg.vy),r=Math.max(0,Number(msg.r)||0);
+          if([x,y,vx,vy].every(Number.isFinite)&&r>0){
+            const zRad=Math.max(8,Number(msg.z)||14), charge=Math.max(0,Math.min(1,Number(msg.charge)||0.5));
+            B.push({x,y,vx,vy,r,d:0,t:p.t,o:p,s:msg.s?1:0,z:zRad,col:'#4ade80',brolyBlast:true,charge,remoteVisual:true});
+            F.push({k:'r',x,y,vx:0,vy:0,l:.22,m:.22,rad:18+charge*24,c:'#86efac'});
+            puff(x,y,6+Math.round(charge*6),'#4ade80',.8+charge*.4);
+            beep(150+charge*90,.18,.16,'sawtooth',-85);
+          }
+          return;
+        }
+        if(msg.action==='broly-beam-start'){
+          if(Number.isFinite(msg.angle)) p.a=msg.angle;
+          p.brolyBeamTimer=3.0; p.brolyBeamTick=0;
+          playKameSound(); beep(75,.55,.2,'sawtooth',40);
+          return;
+        }
+        if(msg.action==='broly-beam-stop'){
+          p.brolyBeamTimer=0; p.brolyBeamTick=0;
           return;
         }
         if(!p.alive) return;
@@ -4184,6 +5047,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           p.sc=1;p.tf=0;p.chg=0;p.holdT=0;
           if(p.b==='ramu'){const nextMode=msg.ramuMode==='fire'||msg.ramuMode==='ice'?msg.ramuMode:(p.ramuMode==='fire'?'ice':'fire');p.sc=0;if(p.ramuMode!==nextMode)setRamuMode(p,nextMode);return;}
           if(p.b==='deges'&&Number.isFinite(msg.targetX)&&Number.isFinite(msg.targetY))p.remoteBeerTarget={x:msg.targetX,y:msg.targetY};
+          if(p.b==='broly'){ brolyActivateSuper(p); return; }
           if(p.k?.sy){
             if(p.form<5 && !p.lp) xform(p);
             else if(p.form===5 && !p.lp) superUltraKame(p);
@@ -4252,12 +5116,10 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
     import {
       getAuth,
-      onAuthStateChanged,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
-      EmailAuthProvider,
-      linkWithCredential,
-      updateEmail,
+      updateProfile,
+      onAuthStateChanged,
       signOut,
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
     import {
@@ -4358,7 +5220,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
     if (db) void testConnection();
 
-    const VALID_BRAWLERS = ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker'];
+    const VALID_BRAWLERS = ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker', 'broly'];
     const VALID_MODES = ['knockout', 'showdown', 'duo', 'duel'];
     const VALID_CONTROL_KEYS = ['m', 'a', 'sup', 'gad'];
     const normalizeBrawler = b => (VALID_BRAWLERS.includes(b) ? b : 'kuku');
@@ -4368,7 +5230,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     const sortedPairId = (a, b) => [String(a), String(b)].sort().join('_');
 
     function sanitizeBrawlerTrophies(bt) {
-      const out = { kuku: 0, shachi: 0, saiyan: 0, deges: 0, ramu: 0, hacker: 0 };
+      const out = { kuku: 0, shachi: 0, saiyan: 0, deges: 0, ramu: 0, hacker: 0, broly: 0 };
       if (bt && typeof bt === 'object') {
         for (const k of VALID_BRAWLERS) {
           out[k] = Math.max(0, Math.min(1000000, Math.floor(Number(bt[k]) || 0)));
@@ -4408,6 +5270,8 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     let roomCountdownTimer = null;
     let lastRoomStartedMatchId = null;
 
+    let pendingSignupMeta = null;
+
     // --- Account / Profile Bootstrap & Sync ---
     async function ensureAccountAndProfile(user) {
       const userPath = `users/${user.uid}`;
@@ -4422,8 +5286,10 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         handleFirestoreError(err, OperationType.GET, userPath);
       }
 
+      const signupMeta = pendingSignupMeta;
+      pendingSignupMeta = null;
       const baseHandle = normalizeUsername(
-        user.displayName || (user.email ? user.email.split('@')[0] : '') || ('player_' + user.uid.slice(0, 6))
+        signupMeta?.username || user.displayName || (user.email ? user.email.split('@')[0] : '') || ('player_' + user.uid.slice(0, 6))
       );
       const safeBase = baseHandle.length >= 3 ? baseHandle : ('user_' + user.uid.slice(0, 6)).toLowerCase();
 
@@ -4450,7 +5316,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         if (!chosenUsername) chosenUsername = ('p_' + user.uid.slice(0, 10)).toLowerCase().replace(/[^a-z0-9_]/g, 'x');
       }
 
-      const displayName = normalizeDisplayName(user.displayName || chosenUsername, chosenUsername);
+      const displayName = normalizeDisplayName(signupMeta?.displayName || user.displayName || chosenUsername, chosenUsername);
       const localTr = Math.max(0, Math.min(1000000, Math.floor(Number(tr) || 0)));
       const localBt = sanitizeBrawlerTrophies(bTrophies);
       const localB = normalizeBrawler(localStorage.getItem('dabrawl_b') || selB || 'kuku');
@@ -4551,7 +5417,6 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         status('Handle is already @' + nextName);
         return;
       }
-      let authEmailChanged = false;
       try {
         const existingSnap = await getDoc(doc(db, 'usernames', nextName));
         if (existingSnap.exists() && existingSnap.data().uid !== currentUser.uid) {
@@ -4559,11 +5424,6 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           status(msg, true);
           if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
           return;
-        }
-        const hasPasswordLogin = currentUser.providerData?.some(provider => provider.providerId === 'password');
-        if (hasPasswordLogin) {
-          await updateEmail(currentUser, accountEmailForUsername(nextName));
-          authEmailChanged = true;
         }
         const batch = writeBatch(db);
         if (oldName && oldName !== nextName) {
@@ -4590,14 +5450,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         status('Saved handle: @' + nextName);
         if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = 'Saved handle: @' + nextName;
       } catch (err) {
-        if (authEmailChanged && oldName) {
-          try { await updateEmail(currentUser, accountEmailForUsername(oldName)); } catch (_) {}
-        }
-        const msg = err?.code === 'auth/requires-recent-login'
-          ? 'For security, log out and log back in before changing your username.'
-          : (err?.message || 'Could not update username.');
-        status(msg, true);
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
+        handleFirestoreError(err, OperationType.UPDATE, `usernames/${nextName}`);
       }
     }
 
@@ -4689,71 +5542,63 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       save: syncStickPositionsAccount,
     };
 
-    // --- Auth UI & Sign-in/Sign-out ---
-    const ACCOUNT_EMAIL_DOMAIN = 'accounts.dabrawl.invalid';
-    const accountEmailForUsername = username => username + '@' + ACCOUNT_EMAIL_DOMAIN;
-
-    async function authenticateUsernamePassword(createAccount) {
-      if (!auth) {
-        const msg = firebaseUnavailableReason || 'Account service is unavailable right now.';
-        status(msg, true);
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
-        return;
-      }
-      const username = String(el('accountUsernameInput')?.value || '').trim().toLowerCase();
-      const password = String(el('accountPasswordInput')?.value || '');
-      if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-        status('Username must be 3–20 characters: lowercase letters, numbers, or underscores.', true);
-        return;
-      }
-      if (password.length < 6 || password.length > 128) {
-        status('Password must be at least 6 characters.', true);
-        return;
-      }
-      try {
-        status(createAccount ? 'Creating your account…' : 'Logging in…');
-        const email = accountEmailForUsername(username);
-        if (createAccount) await createUserWithEmailAndPassword(auth, email, password);
-        else await signInWithEmailAndPassword(auth, email, password);
-        if (el('accountPasswordInput')) el('accountPasswordInput').value = '';
-        status(createAccount ? 'Account created. Welcome to DaBrawl!' : 'Logged in successfully.');
-      } catch (err) {
-        const code = err?.code || '';
-        let msg = err?.message || 'Could not complete account sign-in.';
-        if (code === 'auth/email-already-in-use') msg = 'That username is already taken. Try logging in instead.';
-        else if (['auth/invalid-credential', 'auth/user-not-found', 'auth/wrong-password'].includes(code)) msg = 'Incorrect username or password.';
-        else if (code === 'auth/weak-password') msg = 'Choose a stronger password with at least 6 characters.';
-        else if (code === 'auth/operation-not-allowed') msg = 'Username/password login is not enabled yet. The Firebase Email/Password sign-in provider must be enabled.';
-        status(msg, true);
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
-      }
+    // --- Auth UI & Name + Password Sign-in/Create Account ---
+    function setAuthFeedback(msg, bad = false) {
+      status(msg, bad);
+      const s = el('settingsAccountStatus');
+      if (s) { s.textContent = msg; s.style.color = bad ? '#fca5a5' : '#93c5fd'; }
     }
 
-    async function setPasswordForCurrentAccount() {
-      if (!currentUser) return;
-      const username = currentUserProfile?.username || currentAccountDoc?.username || '';
-      const password = String(el('legacyAccountPassword')?.value || '');
+    function formatAuthError(err, isSignup) {
+      const code = err?.code || '';
+      if (code === 'auth/email-already-in-use') return 'That name is already taken. Try logging in or choose another name.';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Incorrect name or password.';
+      if (code === 'auth/weak-password') return 'Password must be at least 6 characters.';
+      if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
+      if (code === 'auth/operation-not-allowed') return 'Enable Email/Password sign-in in Firebase Console -> Authentication -> Sign-in method.';
+      if (code === 'auth/network-request-failed') return 'Network error. Check your connection and try again.';
+      return isSignup ? 'Could not create account. Please try again.' : 'Log in failed. Check your name and password.';
+    }
+
+    let authBusy = false;
+    async function submitNamePasswordAuth(mode, nameElId, passElId) {
+      if (authBusy) return;
+      if (!auth || !db) {
+        setAuthFeedback(firebaseUnavailableReason || 'Account service is unavailable right now.', true);
+        return;
+      }
+      const isSignup = mode === 'signup';
+      const rawName = String(el(nameElId)?.value || '').trim();
+      const username = rawName.toLowerCase();
+      const password = String(el(passElId)?.value || '');
       if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-        status('Save a valid username before setting your password.', true);
+        setAuthFeedback('Name must be 3–20 letters, numbers, or underscores (no spaces).', true);
         return;
       }
-      if (password.length < 6 || password.length > 128) {
-        status('Password must be at least 6 characters.', true);
+      if (password.length < 6 || password.length > 64) {
+        setAuthFeedback('Password must be 6–64 characters.', true);
         return;
       }
+      const internalEmail = `${username}@dabrawl.local`;
+      authBusy = true;
+      setAuthFeedback(isSignup ? 'Creating account…' : 'Logging in…');
       try {
-        const credential = EmailAuthProvider.credential(accountEmailForUsername(username), password);
-        await linkWithCredential(currentUser, credential);
-        el('legacyAccountPassword').value = '';
-        if (el('legacyPasswordSetup')) el('legacyPasswordSetup').style.display = 'none';
-        status('Password added. You can now log in with your username and password.');
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = 'Password added. Your existing progress is preserved.';
+        if (isSignup) {
+          pendingSignupMeta = { username, displayName: rawName.slice(0, 40) };
+          const cred = await createUserWithEmailAndPassword(auth, internalEmail, password);
+          try { await updateProfile(cred.user, { displayName: rawName.slice(0, 40) }); } catch (_) {}
+          setAuthFeedback('Account created! Welcome, @' + username + '.');
+        } else {
+          await signInWithEmailAndPassword(auth, internalEmail, password);
+          setAuthFeedback('Logged in as @' + username + '.');
+        }
+        if (el('onlineAuthPassword')) el('onlineAuthPassword').value = '';
+        if (el('settingsAuthPassword')) el('settingsAuthPassword').value = '';
       } catch (err) {
-        const msg = err?.code === 'auth/email-already-in-use'
-          ? 'That username is already linked to another account. Contact support before changing accounts.'
-          : (err?.message || 'Could not add a password.');
-        status(msg, true);
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = msg;
+        pendingSignupMeta = null;
+        setAuthFeedback(formatAuthError(err, isSignup), true);
+      } finally {
+        authBusy = false;
       }
     }
 
@@ -4770,10 +5615,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           } catch (_) {}
         }
         await signOut(auth);
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = 'Signed out.';
-        status('Signed out.');
+        setAuthFeedback('Logged out.');
       } catch (err) {
-        if (el('settingsAccountStatus')) el('settingsAccountStatus').textContent = err?.message || 'Sign-out failed.';
+        setAuthFeedback(err?.message || 'Log out failed.', true);
       }
     }
 
@@ -4783,19 +5627,15 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const displayName = currentUserProfile?.displayName || user?.displayName || handle || 'Player';
       if (el('onlineSignedOut')) el('onlineSignedOut').style.display = user ? 'none' : 'flex';
       if (el('roomControls')) el('roomControls').style.display = user ? 'flex' : 'none';
-      if (el('onlineUser')) el('onlineUser').textContent = user ? `Signed in as ${displayName}${handle ? ' (@' + handle + ')' : ''}` : '';
+      if (el('onlineUser')) el('onlineUser').textContent = user ? `Logged in as ${displayName}${handle ? ' (@' + handle + ')' : ''}` : '';
       if (el('onlineUsernameInput') && handle) el('onlineUsernameInput').value = handle;
       if (el('settingsSignedOut')) el('settingsSignedOut').style.display = user ? 'none' : 'flex';
       if (el('settingsSignedIn')) el('settingsSignedIn').style.display = user ? 'flex' : 'none';
-      if (el('settingsAccountName')) el('settingsAccountName').textContent = user ? `Signed in as ${displayName}${handle ? ' (@' + handle + ')' : ''}` : '';
+      if (el('settingsAccountName')) el('settingsAccountName').textContent = user ? `Logged in as ${displayName}${handle ? ' (@' + handle + ')' : ''}` : '';
       if (el('settingsUsername') && handle) el('settingsUsername').value = handle;
-      if (el('legacyPasswordSetup')) {
-        const providers = user?.providerData?.map(p => p.providerId) || [];
-        el('legacyPasswordSetup').style.display = user && providers.includes('google.com') && !providers.includes('password') ? 'flex' : 'none';
-      }
       if (!db && firebaseUnavailableReason) status(firebaseUnavailableReason, true);
-      else if (user && !currentRoom) status('Signed in. Create a room or enter a friend’s room code.');
-      else if (!user) status('Log in or create an account with a username and password. No email needed.');
+      else if (user && !currentRoom) status('Logged in. Create a room or enter a friend’s room code.');
+      else if (!user) status('Log in or create an account with a name and password to make room codes, add friends, and save progress.');
       syncRoomActions();
       if (user && db) void loadLobbyFriends(user);
     }
@@ -5055,9 +5895,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         return;
       }
       if (!authReady || !currentUser) {
-        el('friendRequests').textContent = 'Log in or create an account first.';
+        el('friendRequests').textContent = 'Log in first.';
         el('friendList').textContent = 'You need an account to add friends.';
-        friendsMsg('Sign in to use friends.', true);
+        friendsMsg('Log in to use friends.', true);
         return;
       }
       friendsMsg('Loading friend list…');
@@ -5710,7 +6550,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function createRoom() {
-      if (!currentUser) { status('Log in or create an account first.', true); return; }
+      if (!currentUser) { status('Log in first.', true); return; }
       if (currentRoom) { status('You are already in a room.', true); return; }
       const btn = el('createRoomBtn');
       if (btn) btn.disabled = true;
@@ -5760,7 +6600,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     }
 
     async function joinRoom() {
-      if (!currentUser) { status('Log in or create an account first.', true); return; }
+      if (!currentUser) { status('Log in first.', true); return; }
       const code = el('roomCodeInput').value.trim().toUpperCase();
       if (!/^[A-Z2-9]{6}$/.test(code)) { status('Enter a valid 6-character room code.', true); return; }
       status('Joining room…');
@@ -5863,6 +6703,27 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       }
     }
 
+    async function createLiveMatchDoc({ matchId, mode, hostId, roster, startAt }) {
+      if (!db || !currentUser) return;
+      const participantIds = [...new Set(roster.filter(p => !p.bot && p.id).map(p => String(p.id)))];
+      if (!participantIds.includes(hostId)) participantIds.unshift(hostId);
+      await setDoc(doc(db, 'liveMatches', matchId), {
+        matchId,
+        mode: normalizeMode(mode),
+        hostId,
+        participantIds,
+        roster,
+        status: 'active',
+        startAt: Math.floor(Number(startAt) || (Date.now() + 2500)),
+        createdAtMs: Date.now(),
+        world: {},
+        result: {},
+        control: {},
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
     async function startRoomGame() {
       if (!currentRoom || !currentUser) return;
       if (currentRoom.hostId !== currentUser.uid) { status('Only the room host can start the match.', true); return; }
@@ -5878,7 +6739,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         team: Math.floor((mode === 'knockout' || mode === 'duo') ? i % 2 : (mode === 'showdown' ? i : i % 2)),
       }));
       const botNames = ['Pip', 'Rex', 'Mochi', 'Zed', 'Bolt', 'Nova', 'Juno', 'Taco', 'Blaze', 'Jax'];
-      const botBrawlers = ['kuku', 'shachi', 'saiyan', 'deges', 'ramu'];
+      const botBrawlers = ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'broly'];
       const target = mode === 'knockout' ? 6 : mode === 'showdown' ? 10 : mode === 'duo' ? (players.length === 3 ? 9 : 10) : 2;
       while (roster.length < target) {
         const i = roster.length, botIndex = i - players.length;
@@ -5894,6 +6755,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const matchId = ('room-' + currentRoom.roomCode + '-' + Date.now().toString(36)).slice(0, 64);
       const startAt = Math.floor(Date.now() + 2500);
       try {
+        if (!canUseWsRelay()) {
+          await createLiveMatchDoc({ matchId, mode, hostId: currentUser.uid, roster, startAt });
+        }
         await updateDoc(doc(db, 'rooms', currentRoom.roomCode), {
           status: 'playing',
           activeMatchId: matchId,
@@ -5907,7 +6771,13 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       }
     }
 
-    // --- Ephemeral WebSocket Relay for Quickplay & 20Hz Live Match Sync ---
+    // --- Transport Detection & Ephemeral WebSocket Relay + Firestore Fallback ---
+    function canUseWsRelay() {
+      if (location.protocol === 'file:') return false;
+      if (/github\.io$/i.test(location.hostname)) return false;
+      return true;
+    }
+
     function openRelayChannel(channelName, clientIdParam) {
       const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
       const url = `${proto}//${location.host}/ws-relay?channel=${encodeURIComponent(channelName)}&clientId=${encodeURIComponent(clientIdParam)}`;
@@ -5915,6 +6785,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const listeners = new Map();
       let presenceMembers = [];
       let isOpen = false;
+      let closed = false;
       const pending = [];
       const flush = () => { while (isOpen && pending.length) ws.send(pending.shift()); };
       ws.addEventListener('open', () => { isOpen = true; flush(); });
@@ -5931,14 +6802,15 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           }
         } catch (_) {}
       });
-      ws.addEventListener('close', () => { isOpen = false; (listeners.get('close') || []).forEach(fn => fn()); });
-      ws.addEventListener('error', () => { (listeners.get('error') || []).forEach(fn => fn()); });
+      ws.addEventListener('close', () => { isOpen = false; closed = true; (listeners.get('close') || []).forEach(fn => fn()); });
+      ws.addEventListener('error', () => { if (!closed) (listeners.get('error') || []).forEach(fn => fn()); });
       const sendRaw = obj => {
         const str = JSON.stringify(obj);
         if (isOpen && ws.readyState === WebSocket.OPEN) ws.send(str);
         else pending.push(str);
       };
       return {
+        isFirestore: false,
         on(type, eventOrFn, maybeFn) {
           const key = maybeFn ? `${type}:${eventOrFn}` : type;
           const fn = maybeFn || eventOrFn;
@@ -5949,14 +6821,161 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         track(payload) { sendRaw({ type: 'track', payload }); },
         send(event, payload) { sendRaw({ type: 'broadcast', event, payload }); },
         getMembers() { return presenceMembers; },
-        close() { try { ws.close(); } catch (_) {} },
+        close() { closed = true; try { ws.close(); } catch (_) {} },
+      };
+    }
+
+    function openFirestoreMatchChannel(matchId, localId, hostId, roster, mode, startAt) {
+      const listeners = new Map();
+      const emit = (key, data) => { (listeners.get(key) || []).forEach(fn => fn(data)); };
+      let unsubMatchDoc = null, unsubStates = null, unsubActions = null;
+      let closed = false;
+      let lastStateSentAt = 0;
+      let lastWorldSentAt = 0;
+      let lastWorldJson = '';
+      let lastControlNonce = '';
+      let resultEmitted = false;
+      const seenActions = new Set();
+      const openedAt = Date.now();
+
+      const startListeners = async () => {
+        try {
+          const matchRef = doc(db, 'liveMatches', matchId);
+          for (let attempt = 0; attempt < 8; attempt++) {
+            const snap = await getDoc(matchRef);
+            if (snap.exists()) break;
+            if (localId === hostId && attempt === 0) {
+              await createLiveMatchDoc({ matchId, mode, hostId, roster, startAt });
+              break;
+            }
+            await new Promise(r => setTimeout(r, 180));
+          }
+          if (closed) return;
+
+          unsubMatchDoc = onSnapshot(matchRef, snap => {
+            if (closed || !snap.exists()) return;
+            const d = snap.data();
+            if (d.world && (Array.isArray(d.world.brokenWalls) || Array.isArray(d.world.wallStates))) {
+              emit('broadcast:match-state', { payload: { hostId: d.hostId, world: d.world } });
+            }
+            if (!resultEmitted && d.result && d.result.matchId === matchId) {
+              resultEmitted = true;
+              emit('broadcast:match-ended', { payload: d.result });
+            }
+            if (d.control && d.control.action && d.control.nonce && d.control.nonce !== lastControlNonce) {
+              lastControlNonce = d.control.nonce;
+              emit('broadcast:match-control', { payload: d.control });
+            }
+          }, err => console.warn('Live match doc listener warning:', err));
+
+          const statesQuery = collection(db, 'liveMatches', matchId, 'states');
+          unsubStates = onSnapshot(query(statesQuery, limit(10)), snap => {
+            if (closed) return;
+            for (const change of snap.docChanges()) {
+              if (change.type === 'removed') continue;
+              const d = change.doc.data();
+              if (!d || d.senderId === localId || !Array.isArray(d.players)) continue;
+              emit('broadcast:match-state', { payload: { players: d.players } });
+            }
+          }, err => console.warn('Live states listener warning:', err));
+
+          const actionsQuery = query(collection(db, 'liveMatches', matchId, 'actions'), orderBy('createdAt', 'desc'), limit(25));
+          unsubActions = onSnapshot(actionsQuery, snap => {
+            if (closed) return;
+            for (const change of snap.docChanges()) {
+              if (change.type !== 'added') continue;
+              if (seenActions.has(change.doc.id)) continue;
+              seenActions.add(change.doc.id);
+              if (seenActions.size > 200) {
+                const first = seenActions.values().next().value;
+                seenActions.delete(first);
+              }
+              const d = change.doc.data();
+              if (!d || d.senderId === localId || !d.payload) continue;
+              if (d.sentAt && d.sentAt < openedAt - 2000) continue;
+              emit('broadcast:player-action', { payload: d.payload });
+            }
+          }, err => console.warn('Live actions listener warning:', err));
+
+          emit('subscribed');
+        } catch (err) {
+          console.error('Firestore match channel failed:', err);
+          emit('error', err);
+        }
+      };
+
+      queueMicrotask(() => { if (!closed) void startListeners(); });
+
+      return {
+        isFirestore: true,
+        on(type, eventOrFn, maybeFn) {
+          const key = maybeFn ? `${type}:${eventOrFn}` : type;
+          const fn = maybeFn || eventOrFn;
+          if (!listeners.has(key)) listeners.set(key, []);
+          listeners.get(key).push(fn);
+          return this;
+        },
+        track() {},
+        send(event, payload) {
+          if (closed || !db || !currentUser) return;
+          if (event === 'match-state') {
+            const now = Date.now();
+            if (now - lastStateSentAt >= 120 && Array.isArray(payload?.players) && payload.players.length) {
+              lastStateSentAt = now;
+              void setDoc(doc(db, 'liveMatches', matchId, 'states', localId), {
+                senderId: localId,
+                players: payload.players,
+                updatedAt: serverTimestamp(),
+              }).catch(() => {});
+            }
+            if (payload?.world && localId === hostId) {
+              const wJson = JSON.stringify(payload.world);
+              if (wJson !== lastWorldJson && now - lastWorldSentAt >= 450) {
+                lastWorldJson = wJson;
+                lastWorldSentAt = now;
+                void updateDoc(doc(db, 'liveMatches', matchId), {
+                  world: payload.world,
+                  updatedAt: serverTimestamp(),
+                }).catch(() => {});
+              }
+            }
+          } else if (event === 'player-action') {
+            void addDoc(collection(db, 'liveMatches', matchId, 'actions'), {
+              senderId: localId,
+              sentAt: Date.now(),
+              payload,
+              createdAt: serverTimestamp(),
+            }).catch(() => {});
+          } else if (event === 'match-ended' && localId === hostId) {
+            void updateDoc(doc(db, 'liveMatches', matchId), {
+              result: payload,
+              status: 'ended',
+              updatedAt: serverTimestamp(),
+            }).catch(() => {});
+          } else if (event === 'match-control' && localId === hostId) {
+            const nonce = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            lastControlNonce = nonce;
+            void updateDoc(doc(db, 'liveMatches', matchId), {
+              control: { ...payload, nonce },
+              updatedAt: serverTimestamp(),
+            }).catch(() => {});
+          }
+        },
+        getMembers() { return []; },
+        close() {
+          closed = true;
+          if (unsubMatchDoc) { unsubMatchDoc(); unsubMatchDoc = null; }
+          if (unsubStates) { unsubStates(); unsubStates = null; }
+          if (unsubActions) { unsubActions(); unsubActions = null; }
+        },
       };
     }
 
     const clientId = (crypto.randomUUID ? crypto.randomUUID() : 'p' + Math.random().toString(36).slice(2) + Date.now());
     let activePlayerId = clientId;
     let queueRelay = null, matchRelay = null, queueTimer = null, stateTimer = null, queueStartedAt = 0, queueMode = 'knockout', queueDone = false, localDisplayName = 'Brawler', activeMatchId = null, activeMatchRoster = null, activeMatchHostId = null, activeMatchLocalId = null;
-    const randomBrawler = () => ['kuku', 'shachi', 'saiyan', 'deges', 'ramu'][Math.floor(Math.random() * 5)];
+    let unsubQuickplayEntries = null, unsubQuickplayMatches = null, quickplayEntryMode = null;
+    const randomBrawler = () => ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'broly'][Math.floor(Math.random() * 6)];
     function queueTarget(mode = queueMode) { return mode === 'duel' ? 2 : (mode === 'showdown' || mode === 'duo') ? 10 : 6; }
 
     function queuePlayers() {
@@ -5966,50 +6985,265 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       return [...unique.values()].sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0)).slice(0, queueTarget());
     }
 
+    function assignRosterTeams(roster, mode) {
+      if (mode === 'duel') roster.forEach((p, i) => { p.team = i; });
+      if (mode === 'showdown') roster.forEach((p, i) => { p.team = i; });
+      if (mode === 'duo') roster.forEach((p, i) => { p.team = Math.floor(i / 2); });
+      if (mode === 'knockout') {
+        const teams = [0, 0, 0, 1, 1, 1];
+        for (let i = teams.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [teams[i], teams[j]] = [teams[j], teams[i]];
+        }
+        roster.forEach((p, i) => { p.team = teams[i]; });
+      }
+      return roster;
+    }
+
+    function stopFirestoreQueueListeners() {
+      if (unsubQuickplayEntries) { unsubQuickplayEntries(); unsubQuickplayEntries = null; }
+      if (unsubQuickplayMatches) { unsubQuickplayMatches(); unsubQuickplayMatches = null; }
+      if (quickplayEntryMode && db && currentUser) {
+        const modeToClean = quickplayEntryMode;
+        quickplayEntryMode = null;
+        void deleteDoc(doc(db, 'quickplay', modeToClean, 'entries', currentUser.uid)).catch(() => {});
+      }
+      quickplayEntryMode = null;
+    }
+
+    async function startFirestoreOrBotMatchmaking(mode) {
+      if (queueDone || activeMatchId) return;
+      if (queueRelay) { const old = queueRelay; queueRelay = null; old.close(); }
+      clearInterval(queueTimer);
+      queueTimer = null;
+      stopFirestoreQueueListeners();
+
+      const target = queueTarget(mode);
+      const deadline = Date.now() + 10000;
+      const useOnlineQueue = !!(authReady && currentUser && db);
+
+      if (!useOnlineQueue) {
+        $('mmHint').textContent = db
+          ? 'Waiting up to 10 seconds for players (log in to matchmake online). Bots will fill remaining slots…'
+          : 'Waiting up to 10 seconds before filling empty slots with bots…';
+        const tickGuest = () => {
+          if (queueDone || activeMatchId) { clearInterval(queueTimer); queueTimer = null; return; }
+          const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+          if (remaining > 0) {
+            $('mmTxt').textContent = 'PLAYERS JOINED: 1/' + target + ' · ' + remaining + 's';
+            return;
+          }
+          queueDone = true;
+          clearInterval(queueTimer);
+          queueTimer = null;
+          $('mmTxt').textContent = 'BOTS JOINING!';
+          $('mmHint').textContent = 'No match found in 10 seconds. Adding bots to your game…';
+          setTimeout(() => { if (!activeMatchId && document.getElementById('mm')?.classList.contains('on')) startLoadingScreen(false); }, 650);
+        };
+        tickGuest();
+        queueTimer = setInterval(tickGuest, 250);
+        return;
+      }
+
+      // Signed-in Firestore quickplay matchmaking (works everywhere, including GitHub Pages)
+      const myUid = currentUser.uid;
+      const myBrawler = normalizeBrawler(localStorage.getItem('dabrawl_b') || selB || 'kuku');
+      quickplayEntryMode = mode;
+      const entryRef = doc(db, 'quickplay', mode, 'entries', myUid);
+      const queueMap = new Map();
+      queueMap.set(myUid, { uid: myUid, name: localDisplayName, brawler: myBrawler, mode, joinedAt: queueStartedAt, expiresAt: Date.now() + 25000 });
+
+      try {
+        await setDoc(entryRef, {
+          uid: myUid,
+          name: localDisplayName,
+          brawler: myBrawler,
+          mode,
+          joinedAt: queueStartedAt,
+          expiresAt: Date.now() + 25000,
+          updatedAt: serverTimestamp(),
+        });
+      } catch (err) {
+        console.warn('Quickplay entry failed, falling back to local timer:', err);
+        quickplayEntryMode = null;
+        $('mmHint').textContent = 'Waiting up to 10 seconds before adding bots to your game…';
+        const fallbackTick = () => {
+          if (queueDone || activeMatchId) { clearInterval(queueTimer); queueTimer = null; return; }
+          const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+          if (remaining > 0) { $('mmTxt').textContent = 'PLAYERS JOINED: 1/' + target + ' · ' + remaining + 's'; return; }
+          queueDone = true;
+          clearInterval(queueTimer);
+          queueTimer = null;
+          startLoadingScreen(false);
+        };
+        fallbackTick();
+        queueTimer = setInterval(fallbackTick, 250);
+        return;
+      }
+
+      if (queueDone || activeMatchId) { stopFirestoreQueueListeners(); return; }
+
+      $('mmHint').textContent = 'Waiting up to 10 seconds for real players. Bots fill every remaining slot.';
+
+      const matchesQuery = query(
+        collection(db, 'liveMatches'),
+        where('participantIds', 'array-contains', myUid),
+        where('status', '==', 'active'),
+        limit(3),
+      );
+      unsubQuickplayMatches = onSnapshot(matchesQuery, (snap) => {
+        if (queueDone || activeMatchId) return;
+        for (const d of snap.docs) {
+          const data = d.data();
+          if (!data || !data.matchId || !Array.isArray(data.roster)) continue;
+          if ((data.createdAtMs || 0) < queueStartedAt - 4000) continue;
+          if (!data.roster.some(p => p.id === myUid)) continue;
+          queueDone = true;
+          clearInterval(queueTimer);
+          queueTimer = null;
+          stopFirestoreQueueListeners();
+          void startOnlineMatch(data.roster, data.matchId, data.mode || mode, myUid, data.hostId || myUid, data.startAt || (Date.now() + 2500), true);
+          return;
+        }
+      }, err => console.warn('Quickplay matches listener warning:', err));
+
+      const entriesQuery = query(collection(db, 'quickplay', mode, 'entries'), where('mode', '==', mode), limit(12));
+      unsubQuickplayEntries = onSnapshot(entriesQuery, (snap) => {
+        if (queueDone || activeMatchId) return;
+        queueMap.clear();
+        const now = Date.now();
+        for (const d of snap.docs) {
+          const data = d.data();
+          if (data && data.uid && (data.expiresAt || 0) > now - 2000) {
+            queueMap.set(data.uid, data);
+          }
+        }
+        if (!queueMap.has(myUid)) {
+          queueMap.set(myUid, { uid: myUid, name: localDisplayName, brawler: myBrawler, mode, joinedAt: queueStartedAt, expiresAt: now + 25000 });
+        }
+      }, err => console.warn('Quickplay entries listener warning:', err));
+
+      const activeQueueList = () => {
+        const now = Date.now();
+        return [...queueMap.values()]
+          .filter(p => p && p.uid && (p.expiresAt || 0) > now - 2000)
+          .sort((a, b) => ((a.joinedAt || 0) - (b.joinedAt || 0)) || String(a.uid).localeCompare(String(b.uid)))
+          .slice(0, target);
+      };
+
+      let finalized = false;
+      const finalizeFirestoreQueue = async () => {
+        if (finalized || queueDone || activeMatchId) return;
+        const humans = activeQueueList();
+        if (humans.length < target && Date.now() < deadline) return;
+        if (!humans.some(p => p.uid === myUid)) {
+          humans.push({ uid: myUid, name: localDisplayName, brawler: myBrawler, joinedAt: queueStartedAt });
+        }
+        if (humans[0]?.uid !== myUid) {
+          $('mmTxt').textContent = 'WAITING FOR MATCH HOST…';
+          $('mmHint').textContent = 'The first player in the queue is starting the match…';
+          if (Date.now() >= deadline + 3200) {
+            finalized = true;
+            queueDone = true;
+            clearInterval(queueTimer);
+            queueTimer = null;
+            stopFirestoreQueueListeners();
+            startLoadingScreen(false);
+          }
+          return;
+        }
+        finalized = true;
+        queueDone = true;
+        clearInterval(queueTimer);
+        queueTimer = null;
+        const matchId = ('qp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6)).slice(0, 64);
+        const roster = humans.map((p, i) => ({
+          id: String(p.uid),
+          name: normalizeDisplayName(p.name, 'Player ' + (i + 1)),
+          brawler: normalizeBrawler(p.brawler),
+          bot: false,
+          team: 0,
+        }));
+        const botNames = ['Pip', 'Rex', 'Mochi', 'Zed', 'Bolt', 'Nova', 'Juno', 'Taco', 'Blaze', 'Jax', 'Vex', 'Zane'];
+        while (roster.length < target) {
+          const i = roster.length;
+          roster.push({
+            id: 'bot-' + matchId + '-' + i,
+            name: botNames[Math.floor(Math.random() * botNames.length)] + ' BOT',
+            brawler: randomBrawler(),
+            bot: true,
+            team: 0,
+          });
+        }
+        assignRosterTeams(roster, mode);
+        const startAt = Math.floor(Date.now() + 2500);
+        $('mmTxt').textContent = 'MATCH FOUND!';
+        $('mmHint').textContent = 'Starting with ' + humans.length + ' real player(s) and ' + (target - humans.length) + ' bots…';
+        try {
+          await createLiveMatchDoc({ matchId, mode, hostId: myUid, roster, startAt });
+          stopFirestoreQueueListeners();
+          await startOnlineMatch(roster, matchId, mode, myUid, myUid, startAt, true);
+        } catch (err) {
+          console.warn('Could not publish live match, launching local bots:', err);
+          stopFirestoreQueueListeners();
+          startLoadingScreen(false);
+        }
+      };
+
+      const updateQueueUI = () => {
+        if (queueDone || activeMatchId) return;
+        const list = activeQueueList();
+        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        if (!finalized) {
+          $('mmTxt').textContent = 'PLAYERS JOINED: ' + Math.min(target, list.length) + '/' + target + ' · ' + (list.length >= target ? 'STARTING NOW' : remaining + 's');
+        }
+        if (list.length >= target || Date.now() >= deadline) void finalizeFirestoreQueue();
+      };
+      updateQueueUI();
+      queueTimer = setInterval(updateQueueUI, 250);
+    }
+
     async function beginMatchmaking(mode) {
       cancelMatchmaking(false);
       queueMode = mode || 'knockout';
       queueDone = false;
       queueStartedAt = Date.now();
       show('mm');
-      $('mmTxt').textContent = 'CONNECTING TO PLAYERS…';
-      $('mmHint').textContent = 'Connecting to DaBrawl online matchmaking…';
-      // If the relay never connects, don't leave PLAY stuck on this screen.
-      let offlineFallbackStarted = false;
-      let relayFallbackTimer = setTimeout(() => startOfflineFallback(), 6000);
-      function startOfflineFallback(message = 'Online matchmaking is unavailable. Starting a match with bots…') {
-        if (offlineFallbackStarted || queueDone || activeMatchId) return;
-        offlineFallbackStarted = true;
-        queueDone = true;
-        clearTimeout(relayFallbackTimer);
-        clearInterval(queueTimer);
-        queueTimer = null;
-        if (queueRelay) {
-          const relay = queueRelay;
-          queueRelay = null;
-          relay.close();
-        }
-        $('mmTxt').textContent = 'STARTING OFFLINE MATCH…';
-        $('mmHint').textContent = message;
-        setTimeout(() => {
-          if ($('mm')?.classList.contains('on') && !activeMatchId) startLoadingScreen(false);
-        }, 350);
-      }
+      $('mmTxt').textContent = 'SEARCHING FOR PLAYERS…';
+      $('mmHint').textContent = 'Waiting up to 10 seconds for players before adding bots…';
       localDisplayName = normalizeDisplayName(currentUserProfile?.username || currentUser?.displayName, 'Brawler-' + clientId.slice(0, 4));
+
+      if (!canUseWsRelay()) {
+        await startFirestoreOrBotMatchmaking(queueMode);
+        return;
+      }
+
+      let wsSubscribed = false;
+      let fellBack = false;
+      const triggerFallback = () => {
+        if (fellBack || wsSubscribed || queueDone || activeMatchId) return;
+        fellBack = true;
+        void startFirestoreOrBotMatchmaking(queueMode);
+      };
+      const wsTimeout = setTimeout(triggerFallback, 1500);
+
       queueRelay = openRelayChannel('quickplay:' + queueMode, clientId);
       queueRelay.on('broadcast', 'match-start', ({ payload }) => {
         if (activeMatchId || !payload || !Array.isArray(payload.roster) || !payload.roster.some(p => p.id === clientId)) return;
+        clearTimeout(wsTimeout);
         queueDone = true;
-        clearTimeout(relayFallbackTimer);
         clearInterval(queueTimer);
         queueTimer = null;
-        void startOnlineMatch(payload.roster, payload.matchId, payload.mode, clientId, payload.hostId || payload.roster.find(p => !p.bot)?.id);
+        void startOnlineMatch(payload.roster, payload.matchId, payload.mode, clientId, payload.hostId || payload.roster.find(p => !p.bot)?.id, Date.now() + 2500, false);
       });
       queueRelay.on('error', () => {
-        startOfflineFallback('Could not reach the online match server. Starting a match with bots instead…');
+        clearTimeout(wsTimeout);
+        triggerFallback();
       });
       queueRelay.on('subscribed', () => {
-        clearTimeout(relayFallbackTimer);
+        if (fellBack || queueDone) return;
+        wsSubscribed = true;
+        clearTimeout(wsTimeout);
         queueRelay.track({ clientId, name: localDisplayName, brawler: localStorage.getItem('dabrawl_b') || 'kuku', joinedAt: queueStartedAt });
         $('mmHint').textContent = 'Waiting up to 10 seconds for real players. Bots fill every remaining slot.';
         const target = queueTarget();
@@ -6039,22 +7273,12 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
             const i = roster.length;
             roster.push({ id: 'bot-' + matchId + '-' + i, name: botNames[Math.floor(Math.random() * botNames.length)] + ' BOT', brawler: randomBrawler(), bot: true });
           }
-          if (queueMode === 'duel') roster.forEach((p, i) => { p.team = i; });
-          if (queueMode === 'showdown') roster.forEach((p, i) => { p.team = i; });
-          if (queueMode === 'duo') roster.forEach((p, i) => { p.team = Math.floor(i / 2); });
-          if (queueMode === 'knockout') {
-            const teams = [0, 0, 0, 1, 1, 1];
-            for (let i = teams.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [teams[i], teams[j]] = [teams[j], teams[i]];
-            }
-            roster.forEach((p, i) => { p.team = teams[i]; });
-          }
+          assignRosterTeams(roster, queueMode);
           const payload = { matchId, mode: queueMode, roster, hostId: clientId };
           $('mmTxt').textContent = 'MATCH FOUND!';
           $('mmHint').textContent = 'Starting with ' + humans.length + ' real player(s) and ' + (target - humans.length) + ' bots…';
           queueRelay.send('match-start', payload);
-          await startOnlineMatch(roster, matchId, queueMode);
+          await startOnlineMatch(roster, matchId, queueMode, clientId, clientId, Date.now() + 2500, false);
         };
         const update = () => {
           const count = queuePlayers().length;
@@ -6067,12 +7291,13 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       });
     }
 
-    async function startOnlineMatch(roster, matchId, mode, localId = clientId, hostId = localId, startAt = Date.now() + 2500) {
+    async function startOnlineMatch(roster, matchId, mode, localId = clientId, hostId = localId, startAt = Date.now() + 2500, forceFirestore = !canUseWsRelay()) {
       if (activeMatchId || !roster.some(p => p.id === localId)) return;
       activeMatchId = matchId;
       activePlayerId = localId;
       clearInterval(queueTimer);
       queueTimer = null;
+      stopFirestoreQueueListeners();
       if (queueRelay) { const old = queueRelay; queueRelay = null; setTimeout(() => old.close(), 600); }
       $('mmTxt').textContent = 'GET READY!';
       $('mmHint').textContent = 'Match found. Syncing players…';
@@ -6083,7 +7308,10 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       activeMatchHostId = hostId;
       activeMatchLocalId = localId;
 
-      matchRelay = openRelayChannel('match:' + matchId, localId);
+      const usingFirestore = !!(forceFirestore && db && currentUser);
+      matchRelay = usingFirestore
+        ? openFirestoreMatchChannel(matchId, localId, hostId, roster, mode, startAt)
+        : openRelayChannel('match:' + matchId, localId);
       matchRelay.on('broadcast', 'match-state', ({ payload }) => {
         if (Array.isArray(payload?.players)) {
           for (const player of payload.players) window.DaBrawlGame?.applyRemoteState(player);
@@ -6121,8 +7349,9 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
         }
         if (payload.action === 'rematch' && payload.matchId && Array.isArray(payload.roster)) {
           const next = { ...payload };
+          const wasFirestore = !!matchRelay?.isFirestore;
           await leaveMatch();
-          await startOnlineMatch(next.roster, next.matchId, next.mode, activeMatchLocalId, next.hostId, next.startAt);
+          await startOnlineMatch(next.roster, next.matchId, next.mode, activeMatchLocalId, next.hostId, next.startAt, wasFirestore);
         }
       });
       matchRelay.on('subscribed', () => {
@@ -6130,6 +7359,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
           if (!matchRelay || activeMatchId !== matchId) return;
           window.DaBrawlGame?.startNetworkGame(roster, matchId, mode, localId, hostId, startAt);
           clearInterval(stateTimer);
+          const syncIntervalMs = matchRelay.isFirestore ? 125 : 50;
           stateTimer = setInterval(() => {
             if (!matchRelay || activeMatchId !== matchId) return;
             const players = window.DaBrawlGame?.getNetworkStates?.() || [window.DaBrawlGame?.getLocalState()].filter(Boolean);
@@ -6138,8 +7368,8 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
               if (isNetworkHost) payload.world = window.DaBrawlGame?.getNetworkWorldState?.();
               matchRelay.send('match-state', payload);
             }
-          }, 50);
-        }, 500);
+          }, syncIntervalMs);
+        }, 450);
       });
     }
 
@@ -6154,9 +7384,13 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       const nextId = 'rematch-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
       const startAt = Date.now() + 3000;
       const payload = { action: 'rematch', matchId: nextId, mode: lastQueueMode, roster: activeMatchRoster, hostId: activeMatchHostId, startAt };
+      const wasFirestore = !!matchRelay.isFirestore;
+      if (wasFirestore) {
+        await createLiveMatchDoc({ matchId: nextId, mode: lastQueueMode, hostId: activeMatchHostId, roster: activeMatchRoster, startAt });
+      }
       matchRelay.send('match-control', payload);
       await leaveMatch();
-      await startOnlineMatch(payload.roster, payload.matchId, payload.mode, activeMatchLocalId, payload.hostId, payload.startAt);
+      await startOnlineMatch(payload.roster, payload.matchId, payload.mode, activeMatchLocalId, payload.hostId, payload.startAt, wasFirestore);
     }
 
     async function hostLeaveMatch() {
@@ -6194,6 +7428,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       queueDone = true;
       clearInterval(queueTimer);
       queueTimer = null;
+      stopFirestoreQueueListeners();
       if (queueRelay) { const old = queueRelay; queueRelay = null; old.close(); }
       if (returnMenu && document.getElementById('mm')?.classList.contains('on')) show('menu');
     }
@@ -6203,6 +7438,7 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
       stateTimer = null;
       clearInterval(queueTimer);
       queueTimer = null;
+      stopFirestoreQueueListeners();
       roomStartRequestedFor = null;
       activeMatchId = null;
       activePlayerId = clientId;
@@ -6243,10 +7479,13 @@ function ramuFireTrailVisual(x,y,angle=-Math.PI/2,scale=1,count=18){
     };
 
     // --- Event Bindings ---
-    el('accountCreateBtn').addEventListener('click', () => void authenticateUsernamePassword(true));
-    el('accountLoginBtn').addEventListener('click', () => void authenticateUsernamePassword(false));
-    el('settingsOpenAccount').addEventListener('click', () => show('onlineLobby'));
-    el('linkLegacyPasswordBtn').addEventListener('click', () => void setPasswordForCurrentAccount());
+    el('onlineLoginBtn').addEventListener('click', () => void submitNamePasswordAuth('login', 'onlineAuthName', 'onlineAuthPassword'));
+    el('onlineSignupBtn').addEventListener('click', () => void submitNamePasswordAuth('signup', 'onlineAuthName', 'onlineAuthPassword'));
+    el('onlineAuthPassword').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); void submitNamePasswordAuth('login', 'onlineAuthName', 'onlineAuthPassword'); } });
+    el('onlineSignOut').addEventListener('click', () => void signOutUser());
+    el('settingsLoginBtn').addEventListener('click', () => void submitNamePasswordAuth('login', 'settingsAuthName', 'settingsAuthPassword'));
+    el('settingsSignupBtn').addEventListener('click', () => void submitNamePasswordAuth('signup', 'settingsAuthName', 'settingsAuthPassword'));
+    el('settingsAuthPassword').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); void submitNamePasswordAuth('login', 'settingsAuthName', 'settingsAuthPassword'); } });
     el('settingsSignOut').addEventListener('click', () => void signOutUser());
     el('saveUsernameBtn').addEventListener('click', () => void updateUsernameHandle(el('onlineUsernameInput').value));
     el('settingsSaveUsername').addEventListener('click', () => void updateUsernameHandle(el('settingsUsername').value));

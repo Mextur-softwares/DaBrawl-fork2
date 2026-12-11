@@ -98,4 +98,20 @@ export const DIRTY_DOZEN_CASES = [
     payload: { ownerId: 'userA', createdAt: new Date(0) },
     expected: 'PERMISSION_DENIED',
   },
+  {
+    name: '13. Live Match Non-Participant Action Injection',
+    operation: 'create',
+    path: 'liveMatches/qp-123/actions/act1',
+    actor: 'userC',
+    payload: { senderId: 'userC', sentAt: 1000, payload: { type: 'atk' } },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '14. Quickplay Queue Entry Impersonation',
+    operation: 'create',
+    path: 'quickplay/knockout/entries/userA',
+    actor: 'userB',
+    payload: { uid: 'userA', name: 'Spoof', brawler: 'broly', mode: 'knockout', joinedAt: 1000, expiresAt: 26000 },
+    expected: 'PERMISSION_DENIED',
+  },
 ];

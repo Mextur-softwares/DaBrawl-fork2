@@ -21,7 +21,7 @@ service cloud.firestore {
     }
 
     function isValidBrawler(b) {
-      return b is string && b in ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker'];
+      return b is string && b in ['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker', 'broly'];
     }
 
     function isValidMode(m) {
@@ -40,9 +40,7 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Username/password accounts do not require a real email address or email verification.
-    // Every write below is still bound to request.auth.uid and validated document ownership.
-    function isAuthenticatedAccount() {
+    function isVerifiedUser() {
       return isSignedIn();
     }
 
@@ -54,7 +52,7 @@ service cloud.firestore {
         && isValidUsername(data.username)
         && data.trophies is int && data.trophies >= 0 && data.trophies <= 1000000
         && data.brawlerTrophies is map
-        && data.brawlerTrophies.keys().hasOnly(['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker'])
+        && data.brawlerTrophies.keys().hasOnly(['kuku', 'shachi', 'saiyan', 'deges', 'ramu', 'hacker', 'broly'])
         && isValidBrawler(data.selectedBrawler)
         && data.controlMode is string && data.controlMode in ['pc', 'mobile']
         && (!('mobileControlPositions' in data) || (
@@ -182,19 +180,82 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidQuickplayEntry(data, mode, userId) {
+      return data.keys().hasAll(['uid', 'name', 'brawler', 'mode', 'joinedAt', 'expiresAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'brawler', 'mode', 'joinedAt', 'expiresAt', 'updatedAt'])
+        && isValidId(data.uid) && data.uid == userId && data.uid == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 40
+        && isValidBrawler(data.brawler)
+        && isValidMode(data.mode) && data.mode == mode
+        && data.joinedAt is int && data.joinedAt >= 0
+        && data.expiresAt is int && data.expiresAt >= data.joinedAt
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLiveMatch(data, mId) {
+      return data.keys().hasAll(['matchId', 'mode', 'hostId', 'participantIds', 'roster', 'status', 'startAt', 'createdAtMs', 'world', 'result', 'control', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['matchId', 'mode', 'hostId', 'participantIds', 'roster', 'status', 'startAt', 'createdAtMs', 'world', 'result', 'control', 'createdAt', 'updatedAt'])
+        && data.matchId is string && data.matchId == mId && data.matchId.size() >= 1 && data.matchId.size() <= 64
+        && isValidMode(data.mode)
+        && isValidId(data.hostId)
+        && data.participantIds is list && data.participantIds.size() >= 1 && data.participantIds.size() <= 10
+        && isValidId(data.participantIds[0])
+        && data.hostId in data.participantIds
+        && data.roster is list && data.roster.size() >= 1 && data.roster.size() <= 10
+        && data.roster[0] is map
+        && data.roster[0].keys().hasAll(['id', 'name', 'brawler', 'bot', 'team'])
+        && data.roster[0].keys().hasOnly(['id', 'name', 'brawler', 'bot', 'team'])
+        && data.roster[0].id is string && data.roster[0].id.size() >= 1 && data.roster[0].id.size() <= 128
+        && data.roster[0].name is string && data.roster[0].name.size() >= 1 && data.roster[0].name.size() <= 40
+        && isValidBrawler(data.roster[0].brawler)
+        && data.roster[0].bot is bool
+        && data.roster[0].team is int
+        && data.status is string && data.status in ['active', 'ended']
+        && data.startAt is int && data.startAt >= 0
+        && data.createdAtMs is int && data.createdAtMs >= 0
+        && data.world is map
+        && data.result is map
+        && data.control is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isLiveMatchParticipant(mId) {
+      return exists(/databases/$(database)/documents/liveMatches/$(mId))
+        && request.auth.uid in get(/databases/$(database)/documents/liveMatches/$(mId)).data.participantIds;
+    }
+
+    function isValidLiveMatchState(data, sId) {
+      return data.keys().hasAll(['senderId', 'players', 'updatedAt'])
+        && data.keys().hasOnly(['senderId', 'players', 'updatedAt'])
+        && isValidId(data.senderId) && data.senderId == sId && data.senderId == request.auth.uid
+        && data.players is list && data.players.size() >= 1 && data.players.size() <= 10
+        && data.players[0] is map
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLiveMatchAction(data) {
+      return data.keys().hasAll(['senderId', 'sentAt', 'payload', 'createdAt'])
+        && data.keys().hasOnly(['senderId', 'sentAt', 'payload', 'createdAt'])
+        && isValidId(data.senderId) && data.senderId == request.auth.uid
+        && data.sentAt is int && data.sentAt >= 0
+        && data.payload is map
+        && data.createdAt is timestamp;
+    }
+
     // --- Collection Rules ---
 
     // Private user state & settings (PII / account isolated strictly to owner)
     match /users/{userId} {
       allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
       allow list: if false;
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidId(userId)
         && request.auth.uid == userId
         && isValidUserAccount(incoming(), userId)
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isAuthenticatedAccount()
+      allow update: if isVerifiedUser()
         && isValidId(userId)
         && request.auth.uid == userId
         && isValidUserAccount(incoming(), userId)
@@ -209,14 +270,14 @@ service cloud.firestore {
     match /playerProfiles/{userId} {
       allow get: if isSignedIn() && isValidId(userId);
       allow list: if isSignedIn() && existing().uid == request.auth.uid;
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidId(userId)
         && request.auth.uid == userId
         && isValidPlayerProfile(incoming(), userId)
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && incoming().lastSeenAt == request.time;
-      allow update: if isAuthenticatedAccount()
+      allow update: if isVerifiedUser()
         && isValidId(userId)
         && request.auth.uid == userId
         && isValidPlayerProfile(incoming(), userId)
@@ -232,12 +293,12 @@ service cloud.firestore {
     match /usernames/{username} {
       allow get: if isSignedIn() && isValidUsername(username);
       allow list: if false;
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidUsername(username)
         && isValidUsernameClaim(incoming(), username)
         && incoming().createdAt == request.time;
       allow update: if false;
-      allow delete: if isAuthenticatedAccount()
+      allow delete: if isVerifiedUser()
         && isValidUsername(username)
         && existing().uid == request.auth.uid;
     }
@@ -249,7 +310,7 @@ service cloud.firestore {
         && (existing().requesterId == request.auth.uid || existing().addresseeId == request.auth.uid);
       allow list: if isSignedIn()
         && (existing().requesterId == request.auth.uid || existing().addresseeId == request.auth.uid);
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidId(requestId)
         && isValidFriendRequest(incoming(), requestId)
         && incoming().requesterId == request.auth.uid
@@ -257,7 +318,7 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && exists(/databases/$(database)/documents/playerProfiles/$(incoming().addresseeId));
-      allow update: if isAuthenticatedAccount()
+      allow update: if isVerifiedUser()
         && isValidId(requestId)
         && isValidFriendRequest(incoming(), requestId)
         && existing().status == 'pending'
@@ -268,7 +329,7 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
-      allow delete: if isAuthenticatedAccount()
+      allow delete: if isVerifiedUser()
         && isValidId(requestId)
         && (existing().requesterId == request.auth.uid || existing().addresseeId == request.auth.uid);
     }
@@ -280,7 +341,7 @@ service cloud.firestore {
         && (existing().recipientId == request.auth.uid || existing().senderId == request.auth.uid);
       allow list: if isSignedIn()
         && (existing().recipientId == request.auth.uid || existing().senderId == request.auth.uid);
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidId(inviteId)
         && isValidRoomInvite(incoming())
         && incoming().senderId == request.auth.uid
@@ -288,7 +349,7 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && exists(/databases/$(database)/documents/rooms/$(incoming().roomCode));
-      allow update: if isAuthenticatedAccount()
+      allow update: if isVerifiedUser()
         && isValidId(inviteId)
         && isValidRoomInvite(incoming())
         && existing().status == 'pending'
@@ -301,7 +362,7 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
-      allow delete: if isAuthenticatedAccount()
+      allow delete: if isVerifiedUser()
         && isValidId(inviteId)
         && (existing().recipientId == request.auth.uid || existing().senderId == request.auth.uid);
     }
@@ -310,14 +371,14 @@ service cloud.firestore {
     match /rooms/{roomCode} {
       allow get: if isSignedIn() && isValidRoomCode(roomCode);
       allow list: if isSignedIn() && existing().hostId == request.auth.uid;
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidRoomCode(roomCode)
         && isValidGameRoom(incoming(), roomCode)
         && incoming().hostId == request.auth.uid
         && incoming().status == 'waiting'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isAuthenticatedAccount()
+      allow update: if isVerifiedUser()
         && isValidRoomCode(roomCode)
         && isValidGameRoom(incoming(), roomCode)
         && existing().status != 'disbanded'
@@ -331,7 +392,7 @@ service cloud.firestore {
           || incoming().diff(existing()).affectedKeys().hasOnly(['status', 'activeMatchId', 'matchRoster', 'matchStartAt', 'updatedAt'])
           || (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) && incoming().status == 'disbanded')
         );
-      allow delete: if isAuthenticatedAccount()
+      allow delete: if isVerifiedUser()
         && isValidRoomCode(roomCode)
         && existing().hostId == request.auth.uid;
 
@@ -345,7 +406,7 @@ service cloud.firestore {
           && isValidRoomCode(roomCode)
           && existing().roomCode == roomCode
           && exists(/databases/$(database)/documents/rooms/$(roomCode));
-        allow create: if isAuthenticatedAccount()
+        allow create: if isVerifiedUser()
           && isValidRoomCode(roomCode)
           && isValidId(playerId)
           && playerId == request.auth.uid
@@ -356,7 +417,7 @@ service cloud.firestore {
             (exists(/databases/$(database)/documents/rooms/$(roomCode)) && get(/databases/$(database)/documents/rooms/$(roomCode)).data.status == 'waiting')
             || (existsAfter(/databases/$(database)/documents/rooms/$(roomCode)) && getAfter(/databases/$(database)/documents/rooms/$(roomCode)).data.hostId == request.auth.uid)
           );
-        allow update: if isAuthenticatedAccount()
+        allow update: if isVerifiedUser()
           && isValidRoomCode(roomCode)
           && isValidId(playerId)
           && isValidRoomPlayer(incoming(), roomCode, playerId)
@@ -369,7 +430,7 @@ service cloud.firestore {
             (request.auth.uid == playerId && incoming().diff(existing()).affectedKeys().hasOnly(['characterId', 'isReady', 'displayName', 'updatedAt']))
             || (request.auth.uid == get(/databases/$(database)/documents/rooms/$(roomCode)).data.hostId && incoming().diff(existing()).affectedKeys().hasOnly(['isReady', 'updatedAt']))
           );
-        allow delete: if isAuthenticatedAccount()
+        allow delete: if isVerifiedUser()
           && isValidRoomCode(roomCode)
           && isValidId(playerId)
           && (
@@ -388,7 +449,7 @@ service cloud.firestore {
           && isValidRoomCode(roomCode)
           && existing().userId is string
           && exists(/databases/$(database)/documents/rooms/$(roomCode)/players/$(request.auth.uid));
-        allow create: if isAuthenticatedAccount()
+        allow create: if isVerifiedUser()
           && isValidRoomCode(roomCode)
           && isValidId(messageId)
           && isValidChatMessage(incoming())
@@ -405,7 +466,7 @@ service cloud.firestore {
         && request.auth.uid in existing().participants;
       allow list: if isSignedIn()
         && request.auth.uid in existing().participants;
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidId(pairId)
         && isValidFriendChat(incoming(), pairId)
         && request.auth.uid in incoming().participants
@@ -413,7 +474,7 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && exists(/databases/$(database)/documents/friendRequests/$(pairId))
         && get(/databases/$(database)/documents/friendRequests/$(pairId)).data.status == 'accepted';
-      allow update: if isAuthenticatedAccount()
+      allow update: if isVerifiedUser()
         && isValidId(pairId)
         && isValidFriendChat(incoming(), pairId)
         && request.auth.uid in existing().participants
@@ -432,7 +493,7 @@ service cloud.firestore {
           && isValidId(pairId)
           && existing().userId is string
           && request.auth.uid in get(/databases/$(database)/documents/friendChats/$(pairId)).data.participants;
-        allow create: if isAuthenticatedAccount()
+        allow create: if isVerifiedUser()
           && isValidId(pairId)
           && isValidId(messageId)
           && isValidChatMessage(incoming())
@@ -452,11 +513,123 @@ service cloud.firestore {
         && existing().ownerId == request.auth.uid;
       allow list: if isSignedIn()
         && existing().ownerId == request.auth.uid;
-      allow create: if isAuthenticatedAccount()
+      allow create: if isVerifiedUser()
         && isValidId(matchId)
         && isValidMatchResult(incoming())
         && incoming().createdAt == request.time;
       allow update, delete: if false;
+    }
+
+    // Quickplay matchmaking queue partitioned by mode
+    match /quickplay/{mode}/entries/{userId} {
+      allow get: if isSignedIn()
+        && isValidMode(mode)
+        && isValidId(userId);
+      allow list: if isSignedIn()
+        && isValidMode(mode)
+        && existing().mode == mode
+        && existing().uid is string;
+      allow create: if isVerifiedUser()
+        && isValidMode(mode)
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidQuickplayEntry(incoming(), mode, userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidMode(mode)
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidQuickplayEntry(incoming(), mode, userId)
+        && incoming().uid == existing().uid
+        && incoming().mode == existing().mode
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'brawler', 'joinedAt', 'expiresAt', 'updatedAt']);
+      allow delete: if isVerifiedUser()
+        && isValidMode(mode)
+        && isValidId(userId)
+        && existing().uid == request.auth.uid;
+    }
+
+    // Serverless live match sessions for static hosting (e.g. GitHub Pages)
+    match /liveMatches/{matchId} {
+      allow get: if isSignedIn()
+        && isValidId(matchId)
+        && request.auth.uid in existing().participantIds;
+      allow list: if isSignedIn()
+        && request.auth.uid in existing().participantIds
+        && existing().status is string;
+      allow create: if isVerifiedUser()
+        && isValidId(matchId)
+        && isValidLiveMatch(incoming(), matchId)
+        && incoming().hostId == request.auth.uid
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(matchId)
+        && isValidLiveMatch(incoming(), matchId)
+        && request.auth.uid == existing().hostId
+        && incoming().matchId == existing().matchId
+        && incoming().mode == existing().mode
+        && incoming().hostId == existing().hostId
+        && incoming().participantIds == existing().participantIds
+        && incoming().roster == existing().roster
+        && incoming().startAt == existing().startAt
+        && incoming().createdAtMs == existing().createdAtMs
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (existing().status == 'active' && incoming().status == 'active' && incoming().diff(existing()).affectedKeys().hasOnly(['world', 'updatedAt']))
+          || (existing().status == 'active' && incoming().status == 'ended' && incoming().diff(existing()).affectedKeys().hasOnly(['result', 'status', 'updatedAt']))
+          || (incoming().status == existing().status && incoming().diff(existing()).affectedKeys().hasOnly(['control', 'updatedAt']))
+        );
+      allow delete: if false;
+
+      match /states/{senderId} {
+        allow get: if isSignedIn()
+          && isValidId(matchId)
+          && isValidId(senderId)
+          && isLiveMatchParticipant(matchId);
+        allow list: if isSignedIn()
+          && isValidId(matchId)
+          && existing().senderId is string
+          && isLiveMatchParticipant(matchId);
+        allow create: if isVerifiedUser()
+          && isValidId(matchId)
+          && isValidId(senderId)
+          && senderId == request.auth.uid
+          && isValidLiveMatchState(incoming(), senderId)
+          && incoming().updatedAt == request.time
+          && isLiveMatchParticipant(matchId);
+        allow update: if isVerifiedUser()
+          && isValidId(matchId)
+          && isValidId(senderId)
+          && senderId == request.auth.uid
+          && isValidLiveMatchState(incoming(), senderId)
+          && incoming().senderId == existing().senderId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['players', 'updatedAt'])
+          && isLiveMatchParticipant(matchId);
+        allow delete: if false;
+      }
+
+      match /actions/{actionId} {
+        allow get: if isSignedIn()
+          && isValidId(matchId)
+          && isValidId(actionId)
+          && isLiveMatchParticipant(matchId);
+        allow list: if isSignedIn()
+          && isValidId(matchId)
+          && existing().senderId is string
+          && isLiveMatchParticipant(matchId);
+        allow create: if isVerifiedUser()
+          && isValidId(matchId)
+          && isValidId(actionId)
+          && isValidLiveMatchAction(incoming())
+          && incoming().createdAt == request.time
+          && isLiveMatchParticipant(matchId);
+        allow update, delete: if false;
+      }
     }
   }
 }
